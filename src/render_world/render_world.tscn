@@ -1,0 +1,25 @@
+[gd_scene format=4 uid="uid://bkfcby6pjot5a"]
+
+[ext_resource type="Script" uid="uid://cem5orqhb2oen" path="res://src/render_world/render_world.gd" id="1_6ass3"]
+[ext_resource type="Shader" uid="uid://dprcdd00hjlc6" path="res://assets/shaders/ray_tracing.gdshader" id="2_mekx6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mf2ua"]
+render_priority = 0
+shader = ExtResource("2_mekx6")
+shader_parameter/spheres = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/object_count = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_6qr6q"]
+material = SubResource("ShaderMaterial_mf2ua")
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="RenderWorld" type="Node3D" unique_id=1467625831]
+script = ExtResource("1_6ass3")
+
+[node name="RenderTarget" type="MeshInstance3D" parent="." unique_id=1463058023]
+unique_name_in_owner = true
+extra_cull_margin = 10.0
+mesh = SubResource("QuadMesh_6qr6q")
+
+[node name="ObjectAnchor" type="Node3D" parent="." unique_id=761933022]

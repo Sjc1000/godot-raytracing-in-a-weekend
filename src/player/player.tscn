@@ -1,18 +1,8 @@
 [gd_scene format=3 uid="uid://lrgji3d2xdfg"]
 
 [ext_resource type="Script" uid="uid://dlugo6tpbjsbo" path="res://src/player/player.gd" id="1_4anbu"]
-[ext_resource type="Shader" uid="uid://dprcdd00hjlc6" path="res://assets/shaders/ray_tracing.gdshader" id="2_rxibo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qnmj6"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mf2ua"]
-render_priority = 0
-shader = ExtResource("2_rxibo")
-
-[sub_resource type="QuadMesh" id="QuadMesh_4anbu"]
-material = SubResource("ShaderMaterial_mf2ua")
-flip_faces = true
-size = Vector2(2, 2)
 
 [node name="Player" type="CharacterBody3D" unique_id=1604476955]
 script = ExtResource("1_4anbu")
@@ -30,6 +20,6 @@ unique_name_in_owner = true
 [node name="Camera3D" type="Camera3D" parent="HGimbal/VGimbal" unique_id=1319838986]
 unique_name_in_owner = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="HGimbal/VGimbal/Camera3D" unique_id=801144431]
-extra_cull_margin = 10.0
-mesh = SubResource("QuadMesh_4anbu")
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="HGimbal/VGimbal/Camera3D" unique_id=742673002]
+update_rotation = false
+update_scale = false

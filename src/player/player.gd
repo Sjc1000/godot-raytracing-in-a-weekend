@@ -1,12 +1,12 @@
 extends CharacterBody3D
 
+
 @onready var h_gimbal: Node3D = %HGimbal
 @onready var v_gimbal: Node3D = %VGimbal
 @onready var camera_3d: Camera3D = %Camera3D
 
 
-
-const SPEED = 0.5
+const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 
@@ -22,9 +22,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := (camera_3d.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED

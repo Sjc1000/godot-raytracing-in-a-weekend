@@ -1,7 +1,16 @@
 [gd_scene format=3 uid="uid://bpux2nuhbt88c"]
 
 [ext_resource type="PackedScene" uid="uid://lrgji3d2xdfg" path="res://src/player/player.tscn" id="1_3eh75"]
+[ext_resource type="PackedScene" uid="uid://bkfcby6pjot5a" path="res://src/render_world/render_world.tscn" id="2_3s6yk"]
 
 [node name="Main" type="Node3D" unique_id=590892101]
 
 [node name="Player" parent="." unique_id=1604476955 instance=ExtResource("1_3eh75")]
+
+[node name="RemoteTransform3D" parent="Player/HGimbal/VGimbal/Camera3D" parent_id_path=PackedInt32Array(1604476955, 1319838986) index="0" unique_id=742673002]
+remote_path = NodePath("../../../../../RenderWorld/RenderTarget")
+
+[node name="RenderWorld" parent="." unique_id=1467625831 instance=ExtResource("2_3s6yk")]
+
+[editable path="Player"]
+[editable path="RenderWorld"]
