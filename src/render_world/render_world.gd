@@ -12,7 +12,7 @@ func _ready() -> void:
 	
 	var data := WorldData.new()
 	
-	for object: MeshInstance3DRT in object_anchor.get_children():
+	for object: RTMeshInstance3D in object_anchor.get_children():
 		object.set_data(data)
 
 	shader.set_shader_parameter("object_count", data.object_count)

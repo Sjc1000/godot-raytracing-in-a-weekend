@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cem5orqhb2oen" path="res://src/render_world/render_world.gd" id="1_6ass3"]
 [ext_resource type="Shader" uid="uid://dprcdd00hjlc6" path="res://assets/shaders/ray_tracing.gdshader" id="2_mekx6"]
-[ext_resource type="Script" uid="uid://d3f837dku453m" path="res://src/render_world/objects/sphere.gd" id="3_6qr6q"]
+[ext_resource type="Script" uid="uid://d3f837dku453m" path="res://src/render_world/rt_mesh_instance_3d.gd" id="3_6qr6q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mf2ua"]
 render_priority = 0
@@ -33,13 +33,13 @@ mesh = SubResource("QuadMesh_6qr6q")
 [node name="ObjectAnchor" type="Node3D" parent="." unique_id=761933022]
 unique_name_in_owner = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1900236317]
+[node name="RTMeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1651536839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 mesh = SubResource("SphereMesh_rcnuk")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor" unique_id=518540117]
+[node name="RTMeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1155215361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100.5, -1)
 mesh = SubResource("SphereMesh_6qr6q")
 script = ExtResource("3_6qr6q")
