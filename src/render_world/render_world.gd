@@ -3,11 +3,17 @@ class_name RenderWorld
 
 
 @onready var shader: ShaderMaterial = %RenderTarget.mesh.material
+@onready var object_anchor: Node3D = %ObjectAnchor
+@onready var render_target: MeshInstance3D = %RenderTarget
 
 
 func _ready() -> void:
-	shader.set_shader_parameter("object_count", 2)
-	shader.set_shader_parameter("spheres", [
-		Vector4(0.0, 0.0, -1.0, 0.5),
-		Vector4(0.0, -100.5, -1.0, 100.0),
-	])
+	render_target.visible = true
+	
+	var data := WorldData.new()
+	
+	for object: MeshInstance3DRT in object_anchor.get_children():
+		object.set_data(data)
+
+	shader.set_shader_parameter("object_count", data.object_count)
+	shader.set_shader_parameter("spheres", data.spheres)
