@@ -15,5 +15,12 @@ func _ready() -> void:
 	for object: RTMeshInstance3D in object_anchor.get_children():
 		object.set_data(data)
 
-	shader.set_shader_parameter("object_count", data.object_count)
+	shader.set_shader_parameter("object_count", data.objects.size())
+	shader.set_shader_parameter("objects", data.objects)
+	shader.set_shader_parameter("colours", data.colours)
 	shader.set_shader_parameter("spheres", data.spheres)
+
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("toggle_render_world"):
+		render_target.visible = not render_target.visible

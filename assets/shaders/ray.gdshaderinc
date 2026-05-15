@@ -1,0 +1,29 @@
+struct Ray {
+	vec3 origin;
+	vec3 direction;
+};
+
+
+vec3 at(Ray ray, float t) {
+	return ray.origin + t * ray.direction;
+}
+
+//Ray get_ray(ivec2 coords) {
+	//vec3 direction = normalize(camera.xyz);
+	//vec3 position = CAMERA_POSITION_WORLD;
+	//Ray ray = Ray(position, direction);
+//}
+
+struct HitRecord {
+	vec3 point;
+	vec3 normal;
+	vec3 colour;
+	float t;
+	bool front_face;
+};
+
+// outward_normal is assumed to be normalized / have unit length
+void set_face_normal(inout HitRecord hit, Ray ray, vec3 outward_normal) {
+	hit.front_face = dot(ray.direction, outward_normal) < 0.0;
+	hit.normal = hit.front_face ? outward_normal : -outward_normal;
+}
