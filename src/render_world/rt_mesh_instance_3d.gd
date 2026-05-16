@@ -18,6 +18,13 @@ func set_sphere_data(world_data: WorldData) -> void:
 	else:
 		colour_index = world_data.colours.size()
 		world_data.colours.push_back(mesh.material.albedo_color)
+		world_data.emission_colours.push_back(mesh.material.emission)
+		
+		if mesh.material.emission_enabled:
+			world_data.emission_strengths.push_back(mesh.material.emission_energy_multiplier)
+		else:
+			world_data.emission_strengths.push_back(0.0)
+		
 		world_data.visited_materials.set(mesh.material, colour_index)
 	
 	world_data.spheres.push_back(Vector4(global_position.x, global_position.y, global_position.z, mesh.radius))

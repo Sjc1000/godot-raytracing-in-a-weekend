@@ -14,10 +14,16 @@ vec3 at(Ray ray, float t) {
 	//Ray ray = Ray(position, direction);
 //}
 
+struct Material {
+	vec3 colour;
+	vec3 emission_colour;
+	float emission_strength;
+};
+
 struct HitRecord {
 	vec3 point;
 	vec3 normal;
-	vec3 colour;
+	Material material;
 	float t;
 	bool front_face;
 };

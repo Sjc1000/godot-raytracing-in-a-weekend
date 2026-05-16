@@ -22,7 +22,12 @@ vec3 rand_direction(inout uint seed) {
 
 vec3 rand_hemisphere_direction(inout uint seed, vec3 normal) {
 	vec3 dir = rand_direction(seed);
-	return dir * sign(dot(normal, dir));
+	if (dot(dir, normal) > 0.0) {
+		return dir;
+	} else {
+		return -dir;
+	}
+	//return dir * sign(dot(normal, dir));
 }
 
 float rand_range(inout uint seed, float min, float max) {
@@ -30,8 +35,8 @@ float rand_range(inout uint seed, float min, float max) {
 }
 
 
-vec3 rand_sample_square(inout uint seed) {
-	return vec3(rand(seed) - 0.5, rand(seed) - 0.5, 0.0);
+vec2 rand_sample_square(inout uint seed) {
+	return vec2(rand(seed) - 0.5, rand(seed) - 0.5);
 }
 
 vec3 rand_vec(inout uint seed, float min, float max) {

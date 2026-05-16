@@ -2,14 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dlugo6tpbjsbo" path="res://src/player/player.gd" id="1_4anbu"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qnmj6"]
-
 [node name="Player" type="CharacterBody3D" unique_id=1604476955]
 script = ExtResource("1_4anbu")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1697806915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_qnmj6")
 
 [node name="HGimbal" type="Node3D" parent="." unique_id=1831563572]
 unique_name_in_owner = true
