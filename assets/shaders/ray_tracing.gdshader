@@ -6,7 +6,7 @@ render_mode unshaded, fog_disabled;
 #include "res://assets/shaders/rand.gdshaderinc"
 
 const int MAX_BOUNCE = 2;
-const int NUM_RAYS_PER_PIXEL = 5;
+const int NUM_RAYS_PER_PIXEL = 2;
 
 const vec3 SUN_DIRECTION = vec3(1.0, 1.0, 0.0);
 //const float SUN_FOCUS = 0.5;
@@ -15,16 +15,16 @@ const vec3 SUN_DIRECTION = vec3(1.0, 1.0, 0.0);
 //const vec3 SKY_COLOUR_ZENITH = vec3(0.0, 0.0, 1.0);
 
 
-const int KIND_SPHERE = 0;
+const int OBJECT_SPHERE = 0;
 
+const int MATERIAL_LAMBERTIAN = 0;
 
 // (position, radius)
 uniform vec4 spheres[10];
 
-// (kind, object_index, material_index)
+// (kind, object_index, material_index, material_kind)
 uniform ivec3 objects[10];
 uniform int object_count;
-
 
 uniform vec3 colours[10];
 uniform vec3 emission_colours[10];
@@ -74,9 +74,11 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 	for (int i = 0; i < object_count; i++) {
 		int kind = objects[i].x;
 		int data_ind = objects[i].y;
-		int colour_ind = objects[i].z;
+		int material_ind = objects[i].z;
+		int material_kind = MATERIAL_LAMBERTIAN;
+		// int material_kind = objects[i].w;
 		
-		if (kind == KIND_SPHERE) {
+		if (kind == OBJECT_SPHERE) {
 			vec3 center = spheres[data_ind].xyz;
 			float radius = spheres[data_ind].w;
 		
@@ -84,12 +86,8 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 				hit_anything = true;
 				closest_so_far = temp_rec.t;
 				hit = temp_rec;
-				
-				hit.material = Material(
-					colours[colour_ind],
-					emission_colours[colour_ind],
-					emission_strengths[colour_ind]
-				);
+				hit.material_kind = material_kind;
+				hit.material_index = material_ind;
 			}
 		}
 	}
@@ -98,6 +96,30 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 
 vec3 environment_light(Ray ray) {
 	return vec3(1.0, 1.0, 1.0);
+}
+
+bool near_zero(vec3 v) {
+	float s = 1e-8;
+	return (abs(v.x) < s) && (abs(v.y) < s) && (abs(v.z) < s);
+}
+
+bool scatter_lambertian(inout Ray ray, inout Ray scatter, inout HitRecord hit, inout vec3 attenutation, inout vec3 emitted, inout uint seed) {
+	scatter.origin = hit.point;
+	scatter.direction = hit.normal + rand_direction(seed);
+	//scatter.direction = rand_hemisphere_direction(seed, hit.normal);
+	if (near_zero(scatter.direction)) {
+		scatter.direction = hit.normal;
+	}
+	attenutation = colours[hit.material_index];
+	emitted = emission_colours[hit.material_index] * emission_strengths[hit.material_index];
+	return true;
+}
+
+bool scatter_ray(inout Ray ray, inout Ray scatter, inout HitRecord hit, inout vec3 attenuation, inout vec3 emitted, uint seed) {
+	switch (hit.material_kind) {
+		case MATERIAL_LAMBERTIAN:
+			return scatter_lambertian(ray, scatter, hit, attenuation, emitted, seed);
+	}
 }
 
 vec3 ray_colour(inout uint seed, Ray ray) {
@@ -109,26 +131,15 @@ vec3 ray_colour(inout uint seed, Ray ray) {
 		Interval interval = interval_default();
 		
 		if (hit_world(ray, interval, hit)) {
-			//if (i == MAX_BOUNCE) {
-				//return vec3(0.0, 0.0, 0.0);
-			//}
-			ray.origin = hit.point;
-			ray.direction = rand_hemisphere_direction(seed, hit.normal);
+			vec3 attenuation;
+			vec3 emitted;
+			Ray scatter;
+			scatter_ray(ray, scatter, hit, attenuation, emitted, seed);
 			
-			Material material = hit.material;
-			vec3 emitted = material.emission_colour * material.emission_strength;
+			ray = scatter;
 			incoming_light += emitted * ray_colour;
-			ray_colour *= material.colour;
-			//return material.colour;
+			ray_colour *= attenuation;
 		} else {
-			//if (i == 0) {
-			//	incoming_light += ray_colour * environment_light(ray);
-			//} else {
-			//float sun_dot = dot(ray.direction, SUN_DIRECTION);
-			//if (sun_dot > 1.0) {
-				//incoming_light += ray_colour * environment_light(ray) * 0.001;
-			//}
-			//}
 			break;
 		}
 	}
