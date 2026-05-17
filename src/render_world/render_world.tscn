@@ -29,7 +29,7 @@ albedo_color = Color(0, 0, 1, 1)
 material = SubResource("StandardMaterial3D_6qr6q")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcnuk"]
-albedo_color = Color(0, 0, 1, 1)
+albedo_color = Color(0, 1, 0, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_6qr6q"]
 material = SubResource("StandardMaterial3D_rcnuk")
@@ -40,10 +40,11 @@ height = 200.0
 albedo_color = Color(0, 0, 0, 1)
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 0.1
 
 [sub_resource type="SphereMesh" id="SphereMesh_pufi3"]
 material = SubResource("StandardMaterial3D_x8r66")
+radius = 2.0
+height = 4.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj33b"]
 albedo_color = Color(1, 0, 1, 1)
@@ -105,7 +106,7 @@ remote_path = NodePath("../../../../../RenderTarget")
 unique_name_in_owner = true
 
 [node name="RTMeshInstance3D" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1651536839]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7033595, 1.1920929e-07, -1.6265568)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8384545, 1.1920929e-07, -1.6265568)
 mesh = SubResource("SphereMesh_rcnuk")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
@@ -115,27 +116,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100.5, -1)
 mesh = SubResource("SphereMesh_6qr6q")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
+metadata/_edit_lock_ = true
 
 [node name="RTMeshInstance3D4" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1590445358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61974335, 2.3655598, -0.741256)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20287609, 4.3548107, 2.432149)
 mesh = SubResource("SphereMesh_pufi3")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
 [node name="RTMeshInstance3D3" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=181085818]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0095968, 0, -1.2330537)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8930743, 0, -1.2330537)
 mesh = SubResource("SphereMesh_fj33b")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
 [node name="RTMeshInstance3D5" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=2014997867]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48859215, 0.664045, -1.6783968)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83634466, 0.3441205, -1.6783968)
 mesh = SubResource("SphereMesh_650ys")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
 [node name="RTMeshInstance3D6" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1975175988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7607373, -0.10903382, -2.6476579)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2054832, 0.3689239, -1.6863937)
 mesh = SubResource("SphereMesh_af4nv")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
