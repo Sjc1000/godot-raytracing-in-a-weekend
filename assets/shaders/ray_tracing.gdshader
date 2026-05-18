@@ -37,9 +37,9 @@ uniform vec3 planes[MAX_OBJECT_COUNT * 3];
 uniform ivec4 objects[MAX_OBJECT_COUNT];
 uniform int object_count;
 
-uniform vec3 colours[10];
-uniform vec3 emission_colours[10];
-uniform float emission_strengths[10];
+uniform vec3 colours[MAX_OBJECT_COUNT];
+uniform vec3 emission_colours[MAX_OBJECT_COUNT];
+uniform float emission_strengths[MAX_OBJECT_COUNT];
 
 uniform sampler2D previous;
 uniform int rendered_frames;
