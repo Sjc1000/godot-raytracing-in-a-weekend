@@ -64,6 +64,7 @@ radius = 1.0
 height = 2.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj33b"]
+cull_mode = 2
 
 [sub_resource type="QuadMesh" id="QuadMesh_fj33b"]
 material = SubResource("StandardMaterial3D_fj33b")
@@ -146,7 +147,7 @@ mesh = SubResource("SphereMesh_af4nv")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
-[node name="RTMeshInstance3D3" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=24543178]
+[node name="Plane" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=24543178]
 transform = Transform3D(-0.89455175, -0.22425371, 0.38663596, -0.02593909, 0.8896154, 0.45597345, -0.44621104, 0.3978629, -0.80162394, 0, 3.2432861, 7.819687)
 mesh = SubResource("QuadMesh_fj33b")
 script = ExtResource("3_6qr6q")
