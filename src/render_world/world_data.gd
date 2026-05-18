@@ -3,14 +3,25 @@ class_name WorldData
 
 enum ObjectKind {
 	Sphere = 0,
+	Plane = 1,
 }
+
+#enum MaterialKind {
+	#Lambertian = 0,
+	#Metal = 1,
+	#Emissive = 2,
+#}
 
 
 @export var object_count: int
+
+# (object_kind, object_index, material_index)
 @export var objects: Array[Vector3i]
 
 # Object Data
 @export var spheres: Array[Vector4]
+
+@export var planes: Array[Vector3]
 
 # Material Data
 @export var colours: Array[Color]

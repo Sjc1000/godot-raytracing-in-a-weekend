@@ -20,9 +20,11 @@ func _ready() -> void:
 	for object: RTMeshInstance3D in object_anchor.get_children():
 		object.set_data(data)
 
+	#print(data)
 	shader.set_shader_parameter("object_count", data.objects.size())
 	shader.set_shader_parameter("objects", data.objects)
 	shader.set_shader_parameter("spheres", data.spheres)
+	shader.set_shader_parameter("planes", data.planes)
 	
 	shader.set_shader_parameter("colours", data.colours)
 	shader.set_shader_parameter("emission_colours", data.emission_colours)

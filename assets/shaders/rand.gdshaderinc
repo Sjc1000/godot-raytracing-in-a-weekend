@@ -13,7 +13,7 @@ float rand_normal_dist(inout uint seed) {
 	return rho * cos(theta);
 }
 
-vec3 rand_direction(inout uint seed) {
+vec3 rand_unit_vector(inout uint seed) {
 	float x = rand_normal_dist(seed);
 	float y = rand_normal_dist(seed);
 	float z = rand_normal_dist(seed);
@@ -21,7 +21,7 @@ vec3 rand_direction(inout uint seed) {
 }
 
 vec3 rand_hemisphere_direction(inout uint seed, vec3 normal) {
-	vec3 dir = rand_direction(seed);
+	vec3 dir = rand_unit_vector(seed);
 	if (dot(dir, normal) > 0.0) {
 		return dir;
 	} else {

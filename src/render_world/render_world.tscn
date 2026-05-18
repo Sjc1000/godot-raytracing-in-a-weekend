@@ -10,6 +10,7 @@
 render_priority = 0
 shader = ExtResource("2_mekx6")
 shader_parameter/spheres = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/planes = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/objects = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/object_count = 0
 shader_parameter/colours = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -39,22 +40,15 @@ height = 200.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x8r66"]
 albedo_color = Color(0, 0, 0, 1)
 emission_enabled = true
-emission = Color(1, 1, 1, 1)
+emission = Color(0.93813705, 0.93813705, 0.8911433, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_pufi3"]
 material = SubResource("StandardMaterial3D_x8r66")
 radius = 2.0
 height = 4.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj33b"]
-albedo_color = Color(1, 0, 1, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_fj33b"]
-material = SubResource("StandardMaterial3D_fj33b")
-radius = 1.0
-height = 2.0
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pufi3"]
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_650ys"]
 material = SubResource("StandardMaterial3D_pufi3")
@@ -68,6 +62,23 @@ albedo_color = Color(1, 1, 0, 1)
 material = SubResource("StandardMaterial3D_650ys")
 radius = 1.0
 height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj33b"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_fj33b"]
+material = SubResource("StandardMaterial3D_fj33b")
+size = Vector2(10, 5)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fj33b"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_x8r66"]
+sky_material = SubResource("ProceduralSkyMaterial_fj33b")
+
+[sub_resource type="Environment" id="Environment_pufi3"]
+background_mode = 2
+sky = SubResource("Sky_x8r66")
 
 [node name="RenderWorld" type="SubViewportContainer" unique_id=1743331365]
 anchors_preset = 15
@@ -106,7 +117,7 @@ remote_path = NodePath("../../../../../RenderTarget")
 unique_name_in_owner = true
 
 [node name="RTMeshInstance3D" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1651536839]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8384545, 1.1920929e-07, -1.6265568)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010257244, 0.45334214, -1.6265568)
 mesh = SubResource("SphereMesh_rcnuk")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
@@ -116,31 +127,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100.5, -1)
 mesh = SubResource("SphereMesh_6qr6q")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
-metadata/_edit_lock_ = true
 
 [node name="RTMeshInstance3D4" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1590445358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20287609, 4.3548107, 2.432149)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20287609, 7.570113, -1.2607043)
 mesh = SubResource("SphereMesh_pufi3")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
-[node name="RTMeshInstance3D3" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=181085818]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8930743, 0, -1.2330537)
-mesh = SubResource("SphereMesh_fj33b")
-script = ExtResource("3_6qr6q")
-metadata/_custom_type_script = "uid://d3f837dku453m"
-
 [node name="RTMeshInstance3D5" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=2014997867]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83634466, 0.3441205, -1.6783968)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5488634, 0.3441205, -1.6783968)
 mesh = SubResource("SphereMesh_650ys")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
 [node name="RTMeshInstance3D6" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1975175988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2054832, 0.3689239, -1.6863937)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2927063, 0.3689239, -1.6863937)
 mesh = SubResource("SphereMesh_af4nv")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
+
+[node name="RTMeshInstance3D3" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=24543178]
+transform = Transform3D(-0.89455175, -0.22425371, 0.38663596, -0.02593909, 0.8896154, 0.45597345, -0.44621104, 0.3978629, -0.80162394, 0, 3.2432861, 7.819687)
+mesh = SubResource("QuadMesh_fj33b")
+script = ExtResource("3_6qr6q")
+metadata/_custom_type_script = "uid://d3f837dku453m"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport" unique_id=211972624]
+environment = SubResource("Environment_pufi3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport" unique_id=1162582089]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 
 [connection signal="visibility_changed" from="SubViewport/RenderTarget" to="SubViewport/Player" method="_on_render_target_visibility_changed"]
 

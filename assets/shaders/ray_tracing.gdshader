@@ -6,7 +6,9 @@ render_mode unshaded, fog_disabled;
 #include "res://assets/shaders/rand.gdshaderinc"
 
 const int MAX_BOUNCE = 2;
-const int NUM_RAYS_PER_PIXEL = 2;
+const int NUM_RAYS_PER_PIXEL = 1;
+
+const float RAY_POS_NORMAL_NUDGE = 0.001;
 
 const vec3 SUN_DIRECTION = vec3(1.0, 1.0, 0.0);
 //const float SUN_FOCUS = 0.5;
@@ -16,14 +18,23 @@ const vec3 SUN_DIRECTION = vec3(1.0, 1.0, 0.0);
 
 
 const int OBJECT_SPHERE = 0;
+const int OBJECT_PLANE = 1;
 
 const int MATERIAL_LAMBERTIAN = 0;
+const int MATERIAL_METAL = 1;
+const int MATERIAL_EMISSIVE = 2;
 
-// (position, radius)
-uniform vec4 spheres[10];
+const int MAX_OBJECT_COUNT = 10;
 
-// (kind, object_index, material_index, material_kind)
-uniform ivec3 objects[10];
+// [(position, radius), ...]
+uniform vec4 spheres[MAX_OBJECT_COUNT];
+
+// These values are packed into a flat array.
+// [q, u, v, ...]
+uniform vec3 planes[MAX_OBJECT_COUNT * 3];
+
+// (object_kind, object_index, material_index, material_kind)
+uniform ivec4 objects[MAX_OBJECT_COUNT];
 uniform int object_count;
 
 uniform vec3 colours[10];
@@ -66,6 +77,56 @@ bool hit_sphere(vec3 center, float radius, Ray ray, Interval interval, inout Hit
 	return true;
 }
 
+
+bool plane_is_interior(float a, float b, inout HitRecord hit) {
+	Interval unit_interval = Interval(0.0, 1.0);
+	
+	if (!interval_contains(unit_interval, a) || !interval_contains(unit_interval, b)) {
+		return false;
+	}
+	
+	hit.u = a;
+	hit.v = b;
+	return true;
+}
+
+bool hit_plane(vec3 q, vec3 u, vec3 v, vec3 w, vec3 normal, float d, Ray ray, Interval interval, inout HitRecord hit) {
+	float denom = dot(normal, ray.direction);
+	
+	if (abs(denom) < 1e-8) {
+		return false;
+	}
+	
+	float t = (d - dot(normal, ray.origin)) / denom;
+	if (!interval_contains(interval, t)) {
+		return false;
+	}
+	
+	vec3 intersection = at(ray, t);
+	vec3 planar_hit_vector = intersection - q;
+	float alpha = dot(w, cross(planar_hit_vector, v));
+	float beta = dot(w, cross(u, planar_hit_vector));
+	
+	if (!plane_is_interior(alpha, beta, hit)) {
+		return false;
+	}
+	
+	hit.t = t;
+	hit.point = intersection;
+	set_face_normal(hit, ray, normal);
+	return true;
+}
+
+
+
+Material material_from_index(int index) {
+	Material material;
+	material.colour = colours[index];
+	material.emission_colour = emission_colours[index];
+	material.emission_strength = emission_strengths[index];
+	return material;
+}
+
 bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 	HitRecord temp_rec;
 	bool hit_anything = false;
@@ -75,21 +136,32 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 		int kind = objects[i].x;
 		int data_ind = objects[i].y;
 		int material_ind = objects[i].z;
-		int material_kind = MATERIAL_LAMBERTIAN;
-		// int material_kind = objects[i].w;
 		
-		if (kind == OBJECT_SPHERE) {
-			vec3 center = spheres[data_ind].xyz;
-			float radius = spheres[data_ind].w;
-		
-			if (hit_sphere(center, radius, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
-				hit_anything = true;
-				closest_so_far = temp_rec.t;
-				hit = temp_rec;
-				hit.material_kind = material_kind;
-				hit.material_index = material_ind;
-			}
-		}
+		switch (kind) {
+			case OBJECT_SPHERE:
+				vec3 center = spheres[data_ind].xyz;
+				float radius = spheres[data_ind].w;
+				if (hit_sphere(center, radius, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
+					hit_anything = true;
+					closest_so_far = temp_rec.t;
+					hit = temp_rec;
+					hit.material = material_from_index(material_ind);
+				}
+			case OBJECT_PLANE:
+				vec3 q = planes[data_ind];
+				vec3 u = planes[data_ind + 1];
+				vec3 v = planes[data_ind + 2];
+				vec3 n = cross(u, v);
+				vec3 normal = normalize(n);
+				vec3 w = n / dot(n, n);
+				float d = dot(normal, q);
+				if (hit_plane(q, u, v, w, normal, d, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
+					hit_anything = true;
+					closest_so_far = temp_rec.t;
+					hit = temp_rec;
+					hit.material = material_from_index(material_ind);
+				}
+		};
 	}
 	return hit_anything;
 }
@@ -103,50 +175,33 @@ bool near_zero(vec3 v) {
 	return (abs(v.x) < s) && (abs(v.y) < s) && (abs(v.z) < s);
 }
 
-bool scatter_lambertian(inout Ray ray, inout Ray scatter, inout HitRecord hit, inout vec3 attenutation, inout vec3 emitted, inout uint seed) {
-	scatter.origin = hit.point;
-	scatter.direction = hit.normal + rand_direction(seed);
-	//scatter.direction = rand_hemisphere_direction(seed, hit.normal);
-	if (near_zero(scatter.direction)) {
-		scatter.direction = hit.normal;
-	}
-	attenutation = colours[hit.material_index];
-	emitted = emission_colours[hit.material_index] * emission_strengths[hit.material_index];
-	return true;
-}
 
-bool scatter_ray(inout Ray ray, inout Ray scatter, inout HitRecord hit, inout vec3 attenuation, inout vec3 emitted, uint seed) {
-	switch (hit.material_kind) {
-		case MATERIAL_LAMBERTIAN:
-			return scatter_lambertian(ray, scatter, hit, attenuation, emitted, seed);
-	}
-}
 
 vec3 ray_colour(inout uint seed, Ray ray) {
-	vec3 ray_colour = vec3(1.0);
-	vec3 incoming_light = vec3(0.0);
+	vec3 colour = vec3(0.0);
+	vec3 throughput = vec3(1.0);
 	
 	for (int i = 0; i <= MAX_BOUNCE; i++) {
 		HitRecord hit;
 		Interval interval = interval_default();
 		
-		if (hit_world(ray, interval, hit)) {
-			vec3 attenuation;
-			vec3 emitted;
-			Ray scatter;
-			scatter_ray(ray, scatter, hit, attenuation, emitted, seed);
-			
-			ray = scatter;
-			incoming_light += emitted * ray_colour;
-			ray_colour *= attenuation;
-		} else {
+		if (!hit_world(ray, interval, hit)) {
 			break;
 		}
+		
+		ray.origin = at(ray, hit.t) + hit.normal * RAY_POS_NORMAL_NUDGE;
+		ray.direction = normalize(hit.normal + rand_unit_vector(seed));
+		
+		Material material = hit.material;
+		
+		vec3 emission = material.emission_colour * material.emission_strength;
+		colour += emission * throughput;
+		throughput *= material.colour;
+		//return material.colour;
 	}
-
-	return incoming_light;
+	
+	return colour;
 }
-
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 1.0, 1.0);
@@ -193,16 +248,17 @@ void fragment() {
 		
 		Ray ray = Ray(position, direction);
 		
-		total_light += ray_colour(seed, ray) * sample_scale;
+		total_light += ray_colour(seed, ray);
 	}
 	
-	vec4 new = vec4(total_light, 1.0);
-	vec4 old = texture(previous, SCREEN_UV.xy);
 	
-	float weight = 200.0 / float(rendered_frames);
-	vec4 average = old * (200.0 - weight) + new * weight;
+	vec3 new = total_light;
+	vec3 old = texture(previous, SCREEN_UV.xy).rgb;
+
+	vec3 avg = mix(old, new, 1.0 / float(rendered_frames + 1));
+	ALBEDO = avg;
 	
-	//ALBEDO = new.rgb;
-	ALBEDO = average.rgb;
-	//ALPHA = average.a;
+	//float weight = 1.0 / float(rendered_frames);
+	//vec3 average = old * (1.0 - weight) + new * weight;
+	//ALBEDO = average;
 }
