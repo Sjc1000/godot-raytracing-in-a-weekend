@@ -37,7 +37,8 @@ func _physics_process(_delta: float) -> void:
 	if locked: return
 	
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction := (camera_3d.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var updown := Input.get_axis("move_down", "move_up")
+	var direction := (camera_3d.global_basis * Vector3(input_dir.x, updown, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
