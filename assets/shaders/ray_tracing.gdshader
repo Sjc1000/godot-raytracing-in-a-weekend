@@ -24,7 +24,7 @@ const int MATERIAL_LAMBERTIAN = 0;
 const int MATERIAL_METAL = 1;
 const int MATERIAL_EMISSIVE = 2;
 
-const int MAX_OBJECT_COUNT = 10;
+const int MAX_OBJECT_COUNT = 256;
 
 // [(position, radius), ...]
 uniform vec4 spheres[MAX_OBJECT_COUNT];
@@ -128,9 +128,9 @@ Material material_from_index(int index) {
 }
 
 bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
-	HitRecord temp_rec;
 	bool hit_anything = false;
 	float closest_so_far = interval.tmax;
+	HitRecord temp_rec;
 	
 	for (int i = 0; i < object_count; i++) {
 		int kind = objects[i].x;
@@ -147,6 +147,7 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 					hit = temp_rec;
 					hit.material = material_from_index(material_ind);
 				}
+				break;
 			case OBJECT_PLANE:
 				vec3 q = planes[data_ind];
 				vec3 u = planes[data_ind + 1];
@@ -161,6 +162,7 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 					hit = temp_rec;
 					hit.material = material_from_index(material_ind);
 				}
+				break;
 		};
 	}
 	return hit_anything;

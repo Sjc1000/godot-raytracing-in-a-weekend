@@ -37,16 +37,6 @@ material = SubResource("StandardMaterial3D_rcnuk")
 radius = 100.0
 height = 200.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x8r66"]
-albedo_color = Color(0, 0, 0, 1)
-emission_enabled = true
-emission = Color(0.93813705, 0.93813705, 0.8911433, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_pufi3"]
-material = SubResource("StandardMaterial3D_x8r66")
-radius = 2.0
-height = 4.0
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pufi3"]
 albedo_color = Color(1, 0, 0, 1)
 
@@ -54,6 +44,23 @@ albedo_color = Color(1, 0, 0, 1)
 material = SubResource("StandardMaterial3D_pufi3")
 radius = 1.0
 height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj33b"]
+cull_mode = 2
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fj33b"]
+material = SubResource("StandardMaterial3D_fj33b")
+size = Vector2(10, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1f5jo"]
+cull_mode = 2
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_x8r66"]
+material = SubResource("StandardMaterial3D_1f5jo")
+size = Vector2(10, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_650ys"]
 albedo_color = Color(1, 1, 0, 1)
@@ -63,12 +70,45 @@ material = SubResource("StandardMaterial3D_650ys")
 radius = 1.0
 height = 2.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj33b"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nux0i"]
 cull_mode = 2
 
-[sub_resource type="QuadMesh" id="QuadMesh_fj33b"]
-material = SubResource("StandardMaterial3D_fj33b")
-size = Vector2(10, 5)
+[sub_resource type="QuadMesh" id="QuadMesh_1f5jo"]
+material = SubResource("StandardMaterial3D_nux0i")
+size = Vector2(10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_af4nv"]
+cull_mode = 2
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.1
+
+[sub_resource type="QuadMesh" id="QuadMesh_nux0i"]
+material = SubResource("StandardMaterial3D_af4nv")
+size = Vector2(5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iefby"]
+cull_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_uf6yf"]
+material = SubResource("StandardMaterial3D_iefby")
+size = Vector2(10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ro8rb"]
+cull_mode = 2
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_f0oex"]
+material = SubResource("StandardMaterial3D_ro8rb")
+size = Vector2(10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v3f22"]
+cull_mode = 2
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fbc06"]
+material = SubResource("StandardMaterial3D_v3f22")
+size = Vector2(10, 10)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fj33b"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -119,6 +159,7 @@ unique_name_in_owner = true
 
 [node name="RTMeshInstance3D" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1651536839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010257244, 0.45334214, -1.6265568)
+visible = false
 mesh = SubResource("SphereMesh_rcnuk")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
@@ -129,27 +170,57 @@ mesh = SubResource("SphereMesh_6qr6q")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
-[node name="RTMeshInstance3D4" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1590445358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20287609, 7.570113, -1.2607043)
-mesh = SubResource("SphereMesh_pufi3")
-script = ExtResource("3_6qr6q")
-metadata/_custom_type_script = "uid://d3f837dku453m"
-
 [node name="RTMeshInstance3D5" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=2014997867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5488634, 0.3441205, -1.6783968)
 mesh = SubResource("SphereMesh_650ys")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
+[node name="Plane" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=24543178]
+transform = Transform3D(-0.89455175, -0.22425371, 0.38663596, -0.02593909, 0.8896154, 0.45597345, -0.44621104, 0.3978629, -0.80162394, 0, 3.2432861, 7.819687)
+mesh = SubResource("QuadMesh_fj33b")
+script = ExtResource("3_6qr6q")
+metadata/_custom_type_script = "uid://d3f837dku453m"
+
+[node name="Plane2" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=36292010]
+transform = Transform3D(-4.3711385e-08, -1.0000001, 0, 0.99999994, -4.3711392e-08, 0, 0, 0, 1, 8, 5, 5)
+mesh = SubResource("QuadMesh_x8r66")
+script = ExtResource("3_6qr6q")
+metadata/_custom_type_script = "uid://d3f837dku453m"
+
 [node name="RTMeshInstance3D6" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1975175988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2927063, 0.3689239, -1.6863937)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2927063, 14.10222, -1.6863937)
 mesh = SubResource("SphereMesh_af4nv")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
-[node name="Plane" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=24543178]
-transform = Transform3D(-0.89455175, -0.22425371, 0.38663596, -0.02593909, 0.8896154, 0.45597345, -0.44621104, 0.3978629, -0.80162394, 0, 3.2432861, 7.819687)
-mesh = SubResource("QuadMesh_fj33b")
+[node name="Plane3" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1791290690]
+transform = Transform3D(-4.3711385e-08, -1.0000001, 0, -4.3711385e-08, 1.9106857e-15, 1, -0.99999994, 4.3711392e-08, -4.371139e-08, 8, 10, 0)
+mesh = SubResource("QuadMesh_1f5jo")
+script = ExtResource("3_6qr6q")
+metadata/_custom_type_script = "uid://d3f837dku453m"
+
+[node name="Plane7" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=293906594]
+transform = Transform3D(-4.3711385e-08, -1.0000001, 0, -4.3711385e-08, 1.9106857e-15, 1, -0.99999994, 4.3711392e-08, -4.371139e-08, 8, 9.923096, 0)
+mesh = SubResource("QuadMesh_nux0i")
+script = ExtResource("3_6qr6q")
+metadata/_custom_type_script = "uid://d3f837dku453m"
+
+[node name="Plane4" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=62823250]
+transform = Transform3D(-4.3711385e-08, -1.0000001, 0, -4.3711385e-08, 1.9106857e-15, 1, -0.99999994, 4.3711392e-08, -4.371139e-08, 8, 0, 0)
+mesh = SubResource("QuadMesh_uf6yf")
+script = ExtResource("3_6qr6q")
+metadata/_custom_type_script = "uid://d3f837dku453m"
+
+[node name="Plane5" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1674787283]
+transform = Transform3D(4.371138e-08, -4.3711392e-08, 1, -4.371138e-08, -1.0000001, -4.371139e-08, 0.99999994, -4.3711385e-08, -4.371139e-08, 13, 5, 0)
+mesh = SubResource("QuadMesh_f0oex")
+script = ExtResource("3_6qr6q")
+metadata/_custom_type_script = "uid://d3f837dku453m"
+
+[node name="Plane6" type="MeshInstance3D" parent="SubViewport/ObjectAnchor" unique_id=1746259589]
+transform = Transform3D(4.371139e-08, 4.371139e-08, -1, -4.371138e-08, -1.0000001, -4.371139e-08, -0.99999994, 4.3711392e-08, -4.371139e-08, 3, 5, 0)
+mesh = SubResource("QuadMesh_fbc06")
 script = ExtResource("3_6qr6q")
 metadata/_custom_type_script = "uid://d3f837dku453m"
 
