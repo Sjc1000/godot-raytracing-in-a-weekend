@@ -13,7 +13,6 @@ enum ObjectKind {
 #}
 
 
-@export var object_count: int
 
 # (object_kind, object_index, material_index)
 @export var objects: Array[Vector3i]

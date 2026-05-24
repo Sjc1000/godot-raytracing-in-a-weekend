@@ -7,9 +7,36 @@ float rand(inout uint seed) {
 	return float(result) / 4294967295.0;
 }
 
+
+uint wang_hash(inout uint seed)
+{
+    seed = uint(seed ^ uint(61)) ^ uint(seed >> uint(16));
+    seed *= uint(9);
+    seed = seed ^ (seed >> uint(4));
+    seed *= uint(0x27d4eb2d);
+    seed = seed ^ (seed >> uint(15));
+    return seed;
+}
+ 
+float rand_wang(inout uint seed)
+{
+    return float(wang_hash(seed)) / 4294967296.0;
+}
+
+vec3 rand_unit_vector_wang(inout uint seed)
+{
+    float z = rand_wang(seed) * 2.0f - 1.0f;
+    float a = rand_wang(seed) * PI * 2.0;
+    float r = sqrt(1.0f - z * z);
+    float x = r * cos(a);
+    float y = r * sin(a);
+    return vec3(x, y, z);
+}
+
+
 float rand_normal_dist(inout uint seed) {
-	float theta = 2.0 * PI * rand(seed);
-	float rho = sqrt(-2.0 * log(rand(seed)));
+	float theta = 2.0 * PI * rand_wang(seed);
+	float rho = sqrt(-2.0 * log(rand_wang(seed)));
 	return rho * cos(theta);
 }
 

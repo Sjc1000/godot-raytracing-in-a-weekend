@@ -16,6 +16,7 @@ const vec3 SUN_DIRECTION = vec3(1.0, 1.0, 0.0);
 //const vec3 SKY_COLOUR_HORIZON = vec3(1.0, 0.0, 0.0);
 //const vec3 SKY_COLOUR_ZENITH = vec3(0.0, 0.0, 1.0);
 
+uniform bool pause = false;
 
 const int OBJECT_SPHERE = 0;
 const int OBJECT_PLANE = 1;
@@ -25,6 +26,7 @@ const int MATERIAL_METAL = 1;
 const int MATERIAL_EMISSIVE = 2;
 
 const int MAX_OBJECT_COUNT = 256;
+
 
 // [(position, radius), ...]
 uniform vec4 spheres[MAX_OBJECT_COUNT];
@@ -41,8 +43,9 @@ uniform vec3 colours[MAX_OBJECT_COUNT];
 uniform vec3 emission_colours[MAX_OBJECT_COUNT];
 uniform float emission_strengths[MAX_OBJECT_COUNT];
 
-uniform sampler2D previous;
-uniform int rendered_frames;
+//uniform sampler2D previous;
+uniform sampler2D screen : hint_screen_texture;
+uniform int rendered_frames = 1;
 
 
 float length_squared(vec3 v) {
@@ -168,8 +171,14 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 	return hit_anything;
 }
 
+
+    //vec3 unit_direction = unit_vector(r.direction());
+    //auto a = 0.5*(unit_direction.y() + 1.0);
+    //return (1.0-a)*color(1.0, 1.0, 1.0) + a*color(0.5, 0.7, 1.0);
 vec3 environment_light(Ray ray) {
-	return vec3(1.0, 1.0, 1.0);
+	vec3 unit_direction = normalize(ray.direction);
+	float a = 0.5 * (unit_direction.y + 1.0);
+	return vec3(0.5, 0.7, 1.0);
 }
 
 bool near_zero(vec3 v) {
@@ -188,17 +197,22 @@ vec3 ray_colour(inout uint seed, Ray ray) {
 		Interval interval = interval_default();
 		
 		if (!hit_world(ray, interval, hit)) {
+			colour += environment_light(ray) * throughput;
 			break;
 		}
 		
 		ray.origin = at(ray, hit.t) + hit.normal * RAY_POS_NORMAL_NUDGE;
-		ray.direction = normalize(hit.normal + rand_unit_vector(seed));
+		//ray.direction = normalize(hit.normal + rand_unit_vector_wang(seed));
+		ray.direction = rand_hemisphere_direction(seed, hit.normal);
 		
 		Material material = hit.material;
 		
 		vec3 emission = material.emission_colour * material.emission_strength;
 		colour += emission * throughput;
 		throughput *= material.colour;
+		
+		//float p = max(throughput.r, max(throughput.g, throughput.b));
+		//throughput *= 1.0 / p;
 		//return material.colour;
 	}
 	
@@ -228,39 +242,66 @@ mat4 add_jitter_offset(mat4 matrix, vec2 offset) {
 	return matrix;
 }
 
+// Paniq's ACES fitted from https://github.com/TheRealMJP/BakingLab/blob/master/BakingLab/ACES.hlsl
+vec3 ACESFitted(vec3 color) {
+	// sRGB => XYZ => D65_2_D60 => AP1 => RRT_SAT
+    color *= mat3(
+       vec3( 0.59719, 0.35458, 0.04823),
+       vec3( 0.07600, 0.90834, 0.01566),
+       vec3( 0.02840, 0.13383, 0.83777)
+    );
+    // Apply RRT and ODT
+    vec3 a = color * (color + 0.0245786) - 0.000090537;
+    vec3 b = color * (0.983729 * color + 0.4329510) + 0.238081;
+    color  = a / b;
+	// ODT_SAT => XYZ => D60_2_D65 => sRGB
+    color *= mat3(
+        vec3( 1.60475, -0.53108, -0.07367),
+        vec3(-0.10208,  1.10813, -0.00605),
+        vec3(-0.00327, -0.07276,  1.07602)
+    );
+    // Clamp to [0, 1]
+    return clamp(color, 0.0, 1.0);
+}
 
 void fragment() {
-	vec2 uv = SCREEN_UV * 2.0 - 1.0;
+	
+		vec2 uv = SCREEN_UV * 2.0 - 1.0;
 
-	mat4 projection = INV_PROJECTION_MATRIX;
-	mat4 view = INV_VIEW_MATRIX;
-	
-	uint seed = pixel_index(UV, VIEWPORT_SIZE) + uint(rendered_frames) * uint(TIME * 100.0);
-	
-	vec3 total_light = vec3(0.0);
-	float sample_scale = 1.0 / float(NUM_RAYS_PER_PIXEL);
-	
-	for (int i = 0; i < NUM_RAYS_PER_PIXEL; i++) {
-		mat4 jittered_projection = add_jitter_offset(projection, rand_sample_square(seed) * 0.002);
-		//mat4 jittered_view = add_jitter_offset(view, rand_sample_square(seed));
-		//vec4 camera = jittered_view * projection * vec4(uv, 0.0, 1.0);
-		vec4 camera = view * jittered_projection * vec4(uv, 0.0, 1.0);
-		vec3 direction = normalize(camera.xyz);
-		vec3 position = CAMERA_POSITION_WORLD;
+		mat4 projection = INV_PROJECTION_MATRIX;
+		mat4 view = INV_VIEW_MATRIX;
 		
-		Ray ray = Ray(position, direction);
+		uint seed = pixel_index(UV, VIEWPORT_SIZE) + uint(rendered_frames) * uint(719393);
 		
-		total_light += ray_colour(seed, ray);
-	}
-	
-	
-	vec3 new = total_light;
-	vec3 old = texture(previous, SCREEN_UV.xy).rgb;
+		vec3 total_light = vec3(0.0);
+		float sample_scale = 1.0 / float(NUM_RAYS_PER_PIXEL);
+		
+		for (int i = 0; i < NUM_RAYS_PER_PIXEL; i++) {
+			mat4 jittered_projection = add_jitter_offset(projection, rand_sample_square(seed) * 0.002);
+			//mat4 jittered_view = add_jitter_offset(view, rand_sample_square(seed));
+			//vec4 camera = jittered_view * projection * vec4(uv, 0.0, 1.0);
+			vec4 camera = view * projection * vec4(uv, 0.0, 1.0);
+			vec3 direction = normalize(camera.xyz);
+			vec3 position = CAMERA_POSITION_WORLD;
+			
+			Ray ray = Ray(position, direction, vec3(1.0));
+			
+			total_light += ray_colour(seed, ray) * sample_scale;
+			//total_light = min(total_light, vec3(1.0));
+		}
+		
+		
+		vec3 new = ACESFitted(total_light);
+		vec3 old = texture(screen, SCREEN_UV).rgb;
 
-	vec3 avg = mix(old, new, 1.0 / float(rendered_frames + 1));
-	ALBEDO = avg;
-	
-	//float weight = 1.0 / float(rendered_frames);
-	//vec3 average = old * (1.0 - weight) + new * weight;
-	//ALBEDO = average;
+		vec3 avg = mix(old, new, 1.0 / float(rendered_frames));
+		ALBEDO = avg;
+		//ALPHA = 1.0;
+
+		
+		//float weight = 1.0 / float(rendered_frames + 1);
+		//vec3 average = old * (1.0 - weight) + new * weight;
+		//ALBEDO = clamp(average, vec3(0.0), vec3(1.0));
+		//ALPHA = 1.0;
+
 }

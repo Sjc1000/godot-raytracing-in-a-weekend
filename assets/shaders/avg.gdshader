@@ -1,7 +1,10 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled;
 
-uniform sampler2D view;
+uniform sampler2D view : hint_screen_texture;
+uniform sampler2D previous;
+
+uniform int rendered_frames;
 
 
 void vertex() {
@@ -9,9 +12,10 @@ void vertex() {
 }
 
 void fragment() {
-	//ALBEDO = vec3(1.0, 0.0, 0.0);
+
+
 	ALBEDO = texture(view, SCREEN_UV).rgb;
-	ALPHA = 1.0;
+	//ALPHA = 1.0;
 }
 
 //void light() {

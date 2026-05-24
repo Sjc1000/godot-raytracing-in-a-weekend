@@ -4,24 +4,12 @@ extends CharacterBody3D
 @onready var h_gimbal: Node3D = %HGimbal
 @onready var v_gimbal: Node3D = %VGimbal
 @onready var camera_3d: Camera3D = %Camera3D
-@onready var render_target: MeshInstance3D = %RenderTarget
+
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-
-var locked := false:
-	set(new):
-		locked = new
-		
-		if not locked:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-#
-func _ready() -> void:
-	locked = true
+var locked := true
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -48,8 +36,5 @@ func _physics_process(_delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 
+	#print(velocity)
 	move_and_slide()
-
-
-func _on_render_target_visibility_changed() -> void:
-	locked = render_target.visible

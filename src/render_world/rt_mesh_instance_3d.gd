@@ -3,13 +3,13 @@ class_name RTMeshInstance3D
 
 func set_data(world_data: WorldData) -> void:
 	# Skip hidden objects
-	if not visible: return
+	#if not visible: return
 	
 	if mesh is SphereMesh:
 		# Note: We could just use 'mesh' again inside the function
 		# Doing this allows for type hints
 		set_sphere_data(world_data, mesh)
-	if mesh is PlaneMesh:
+	elif mesh is PlaneMesh:
 		set_plane_data(world_data, mesh)
 	else:
 		push_warning("Unknown mesh kind: %s" % [mesh])
