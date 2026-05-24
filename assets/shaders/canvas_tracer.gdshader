@@ -30,6 +30,10 @@ uniform vec3 colours[MAX_OBJECT_COUNT];
 uniform vec3 emission_colours[MAX_OBJECT_COUNT];
 uniform float emission_strengths[MAX_OBJECT_COUNT];
 
+uniform float percent_specular[MAX_OBJECT_COUNT];
+uniform float roughness[MAX_OBJECT_COUNT];
+//uniform vec3 specular_colour[MAX_OBJECT_COUNT];
+
 
 uniform vec3 camera_position = vec3(0.0, 0.0, 4.0);
 uniform mat3 camera_rotation = mat3(1);
@@ -59,24 +63,8 @@ struct Camera {
 	float focus;
 };
 
-struct Random {
-	float seed;
-	float value;
-};
-
-float hash(vec3 x) {
-    uvec3 p = floatBitsToUint(x);
-    p = 1103515245U * ((p.xyz >> 1U) ^ (p.yzx));
-    uint h32 = 1103515245U * ((p.x ^ p.z) ^ (p.y >> 3U));
-    uint n = h32 ^ (h32 >> 16U);
-    return float(n) * (1.0 / float(0x7fffffff));
-}
 
 
-float noise(inout Random r) {
-    r.value = fract(sin(r.seed++)*43758.5453123);
-    return r.value;
-}
 
 mat3 TBN(vec3 N) {
     float s = sign(sign(N.z) + 0.5);
@@ -204,6 +192,8 @@ Material material_from_index(int index) {
 	material.colour = colours[index];
 	material.emission_colour = emission_colours[index];
 	material.emission_strength = emission_strengths[index];
+	material.percent_specular = percent_specular[index];
+	material.roughness = roughness[index];
 	return material;
 }
 
@@ -248,10 +238,14 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 	return hit_anything;
 }
 
+    //vec3 unit_direction = unit_vector(r.direction());
+    //auto a = 0.5*(unit_direction.y() + 1.0);
+    //return (1.0-a)*color(1.0, 1.0, 1.0) + a*color(0.5, 0.7, 1.0);
+
 vec3 environment_light(Ray ray) {
 	vec3 unit_direction = normalize(ray.direction);
 	float a = 0.5 * (unit_direction.y + 1.0);
-	return vec3(0.5, 0.7, 1.0);
+	return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0);
 }
 
 vec3 ray_colour(inout Random rand, Ray ray) {
@@ -268,15 +262,22 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 		}
 		
 		ray.origin = at(ray, hit.t) + hit.normal * RAY_POS_NORMAL_NUDGE;
-		ray.direction = hemispheric_sampling(hit.normal, rand);
+		
+		Material material = hit.material;
+		float do_specular = noise(rand) < material.percent_specular ? 1.0 : 0.0;
+		
+		vec3 diffuse_dir = hemispheric_sampling(hit.normal, rand);
+		vec3 specular_dir = reflect(ray.direction, hit.normal);
+		specular_dir = normalize(mix(specular_dir, diffuse_dir, material.roughness));
+		
+		ray.direction = mix(diffuse_dir, specular_dir, do_specular);
 		//ray.direction = normalize(hit.normal + rand_unit_vector_wang(seed));
 		//ray.direction = rand_hemisphere_direction(seed, hit.normal);
 		
-		Material material = hit.material;
 		
 		vec3 emission = material.emission_colour * material.emission_strength;
 		colour += emission * throughput;
-		throughput *= material.colour;
+		throughput *= material.colour; // mix(material.colour, material.specular_colour, do_specular);
 	}
 	
 	return colour;

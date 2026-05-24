@@ -19,6 +19,9 @@ struct Material {
 	vec3 colour;
 	vec3 emission_colour;
 	float emission_strength;
+	float percent_specular;
+	float roughness;
+	vec3 specular_colour;
 };
 
 struct HitRecord {

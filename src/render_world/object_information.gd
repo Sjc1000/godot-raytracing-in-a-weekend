@@ -24,6 +24,8 @@ func set_object_uniforms():
 	shader.set_shader_parameter("colours", world.colours)
 	shader.set_shader_parameter("emission_colours", world.emission_colours)
 	shader.set_shader_parameter("emission_strengths", world.emission_strengths)
+	shader.set_shader_parameter("percent_specular", world.percent_specular)
+	shader.set_shader_parameter("roughness", world.roughness)
 
 
 func get_world_data() -> WorldData:
@@ -90,6 +92,8 @@ func set_material_data(world_data: WorldData, material: StandardMaterial3D) -> i
 		material_index = world_data.colours.size()
 		world_data.colours.push_back(material.albedo_color)
 		world_data.emission_colours.push_back(material.emission)
+		world_data.percent_specular.push_back(material.metallic)
+		world_data.roughness.push_back(material.roughness)
 		
 		if material.emission_enabled:
 			world_data.emission_strengths.push_back(material.emission_energy_multiplier)

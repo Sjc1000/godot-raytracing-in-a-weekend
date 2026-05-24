@@ -28,5 +28,7 @@ enum ObjectKind {
 @export var emission_colours: Array[Color]
 @export var emission_strengths: Array[float]
 
+@export var percent_specular: Array[float]
+@export var roughness: Array[float]
 
 var visited_materials: Dictionary[StandardMaterial3D, int]

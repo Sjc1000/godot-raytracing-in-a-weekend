@@ -47,6 +47,32 @@ vec3 rand_unit_vector(inout uint seed) {
 	return normalize(vec3(x, y, z));
 }
 
+struct Random {
+	float seed;
+	float value;
+};
+
+float hash(vec3 x) {
+    uvec3 p = floatBitsToUint(x);
+    p = 1103515245U * ((p.xyz >> 1U) ^ (p.yzx));
+    uint h32 = 1103515245U * ((p.x ^ p.z) ^ (p.y >> 3U));
+    uint n = h32 ^ (h32 >> 16U);
+    return float(n) * (1.0 / float(0x7fffffff));
+}
+
+
+float noise(inout Random r) {
+    r.value = fract(sin(r.seed++)*43758.5453123);
+    return r.value;
+}
+
+vec3 rand_unit_vector(inout Random seed) {
+	float x = noise(seed);
+	float y = noise(seed);
+	float z = noise(seed);
+	return normalize(vec3(x, y, z));
+}
+
 vec3 rand_hemisphere_direction(inout uint seed, vec3 normal) {
 	vec3 dir = rand_unit_vector(seed);
 	if (dot(dir, normal) > 0.0) {
