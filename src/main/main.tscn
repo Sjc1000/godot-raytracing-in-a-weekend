@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bkfcby6pjot5a" path="res://src/render_world/render_world.tscn" id="2_3s6yk"]
 [ext_resource type="PackedScene" uid="uid://lrgji3d2xdfg" path="res://src/player/player.tscn" id="2_ab7mr"]
+[ext_resource type="PackedScene" uid="uid://dtvi7ovkn51fq" path="res://src/ui/ui.tscn" id="2_djufw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj33b"]
 bg_color = Color(0, 0, 0, 1)
@@ -78,7 +79,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
-mouse_filter = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_fj33b")
 
 [node name="RenderWorld" parent="PanelContainer" unique_id=1467625831 instance=ExtResource("2_3s6yk")]
@@ -93,11 +94,15 @@ camera = NodePath("../../../../../Player/HGimbal/VGimbal/Camera3D")
 [node name="object_information" parent="PanelContainer/RenderWorld/SubViewport/RenderTarget" index="1" unique_id=631112924 node_paths=PackedStringArray("object_anchor")]
 object_anchor = NodePath("../../../../../ObjectAnchor")
 
+[node name="Ui" parent="PanelContainer/RenderWorld" unique_id=1333882891 node_paths=PackedStringArray("raytrace_viewport") instance=ExtResource("2_djufw")]
+layout_mode = 2
+raytrace_viewport = NodePath("../SubViewport")
+
 [node name="Player" parent="." unique_id=1604476955 instance=ExtResource("2_ab7mr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2557647, 8.82988)
 
 [node name="Camera3D" parent="Player/HGimbal/VGimbal" parent_id_path=PackedInt32Array(1604476955, 1751187373) index="0" unique_id=1319838986]
-transform = Transform3D(0.9523958, 0.062083106, -0.298476, 0, 0.97904545, 0.20364176, 0.30486432, -0.19394755, 0.9324388, -2.960298, 5.491518, 2.7696953)
+transform = Transform3D(-0.85035235, -0.11613392, -0.5132386, 0, 0.9753424, -0.22069722, 0.52621377, -0.18767041, -0.8293847, -3.3577719, 0.4740908, -13.258274)
 current = true
 
 [node name="ObjectAnchor" type="Node3D" parent="." unique_id=2031808315]

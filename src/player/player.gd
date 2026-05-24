@@ -13,7 +13,7 @@ var locked := true
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if locked: return
+	if locked:return
 	
 	if event is InputEventMouseMotion:
 		h_gimbal.rotate_y(-event.relative.x * 0.002)

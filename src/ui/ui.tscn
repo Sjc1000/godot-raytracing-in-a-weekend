@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dtvi7ovkn51fq"]
+
+[ext_resource type="Script" uid="uid://ccvll0nk847uq" path="res://src/ui/ui.gd" id="1_sp1ie"]
+
+[node name="Ui" type="Control" unique_id=1333882891]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_sp1ie")
+
+[node name="Sidebar" type="MarginContainer" parent="." unique_id=792397888]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 275.0
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PanelContainer" type="PanelContainer" parent="Sidebar" unique_id=49864551]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Sidebar/PanelContainer" unique_id=743835111]
+layout_mode = 2
+alignment = 2
+
+[node name="Body" type="Control" parent="Sidebar/PanelContainer/VBoxContainer" unique_id=1724782997]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Footer" type="Control" parent="Sidebar/PanelContainer/VBoxContainer" unique_id=514699507]
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Snapshot" type="Button" parent="Sidebar/PanelContainer/VBoxContainer/Footer" unique_id=566370461]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Save Image"
+
+[node name="HideTimer" type="Timer" parent="." unique_id=984647576]
+unique_name_in_owner = true
+wait_time = 5.0
+autostart = true
+
+[connection signal="pressed" from="Sidebar/PanelContainer/VBoxContainer/Footer/Snapshot" to="." method="_on_snapshot_pressed"]
+[connection signal="timeout" from="HideTimer" to="." method="_on_hide_timer_timeout"]
