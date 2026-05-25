@@ -5,7 +5,7 @@ extends Node
 @onready var color_rect: ColorRect = %RenderTarget
 @onready var shader: ShaderMaterial = %RenderTarget.material
 
-@export var object_anchor: Node3D
+@export var scene_anchor: Node3D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -30,11 +30,15 @@ func set_object_uniforms():
 
 func get_world_data() -> WorldData:
 	var world := WorldData.new()
-	
-	for obj in object_anchor.get_children():
+	walk_world_recursive(world, scene_anchor)
+	return world
+
+func walk_world_recursive(world: WorldData, node: Node3D) -> void:
+	for obj in node.get_children():
 		if obj is MeshInstance3D:
 			set_object_uniform(world, obj)
-	return world
+		if obj is Node3D:
+			walk_world_recursive(world, obj)
 
 
 func set_object_uniform(world: WorldData, instance: MeshInstance3D):
@@ -53,6 +57,8 @@ func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: Plane
 	var size: Vector2 = data.size
 	var half_size: Vector2 = size / 2.0
 	
+	# WARNING: Currently only 'Face Z' orientation works.
+	# TODO: Support different orientation options.
 	
 	# Global position of bottom left
 	var q: Vector3 = instance.to_global(Vector3(-half_size.x, -half_size.y, 0.0))

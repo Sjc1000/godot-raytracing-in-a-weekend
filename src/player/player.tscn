@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dlugo6tpbjsbo" path="res://src/player/player.gd" id="1_4anbu"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4anbu"]
+
 [node name="Player" type="CharacterBody3D" unique_id=1604476955]
 script = ExtResource("1_4anbu")
 
@@ -13,5 +15,10 @@ unique_name_in_owner = true
 
 [node name="Camera3D" type="Camera3D" parent="HGimbal/VGimbal" unique_id=1319838986]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49889302, 0)
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=50545487]
+shape = SubResource("CapsuleShape3D_4anbu")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

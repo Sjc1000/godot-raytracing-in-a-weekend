@@ -4,7 +4,7 @@ shader_type canvas_item;
 #include "interval.gdshaderinc"
 #include "rand.gdshaderinc"
 
-const int MAX_BOUNCE = 2;
+const int MAX_BOUNCE = 3;
 const float RAY_POS_NORMAL_NUDGE = 0.01;
 
 
@@ -152,6 +152,10 @@ bool plane_is_interior(float a, float b, inout HitRecord hit) {
 	if (!interval_contains(unit_interval, a) || !interval_contains(unit_interval, b)) {
 		return false;
 	}
+	// TODO: Use this in another primitive
+	//if ((a > 0.2 && a < 0.8) && (b > 0.2 && b < 0.8)) {
+		//return false;
+	//}
 	
 	hit.u = a;
 	hit.v = b;
@@ -257,7 +261,7 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 		Interval interval = interval_default();
 		
 		if (!hit_world(ray, interval, hit)) {
-			colour += environment_light(ray) * throughput;
+			colour += environment_light(ray) * throughput * 0.1;
 			break;
 		}
 		

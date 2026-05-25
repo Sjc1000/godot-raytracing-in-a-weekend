@@ -2,110 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c0or4p55jr4aj" path="res://src/main/world_manager.gd" id="1_djufw"]
 [ext_resource type="PackedScene" uid="uid://bkfcby6pjot5a" path="res://src/render_world/render_world.tscn" id="2_3s6yk"]
-[ext_resource type="PackedScene" uid="uid://lrgji3d2xdfg" path="res://src/player/player.tscn" id="2_ab7mr"]
 [ext_resource type="PackedScene" uid="uid://dtvi7ovkn51fq" path="res://src/ui/ui.tscn" id="2_djufw"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3s6yk"]
-metallic = 1.0
-roughness = 0.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_584bw"]
-material = SubResource("StandardMaterial3D_3s6yk")
-radius = 1.0
-height = 2.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2nke2"]
-albedo_color = Color(0.7165437, 0.37098396, 0.7832935, 1)
-metallic = 1.0
-roughness = 0.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_km7bn"]
-material = SubResource("StandardMaterial3D_2nke2")
-radius = 1.0
-height = 2.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_km7bn"]
-albedo_color = Color(0.73529685, 0.4550845, 0.33455727, 1)
-metallic = 1.0
-roughness = 0.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_erw1m"]
-material = SubResource("StandardMaterial3D_km7bn")
-radius = 1.0
-height = 2.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0wra"]
-albedo_color = Color(0.22691032, 0.5914303, 0.66759545, 1)
-metallic = 1.0
-roughness = 0.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_ibsor"]
-material = SubResource("StandardMaterial3D_w0wra")
-radius = 1.0
-height = 2.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_djufw"]
-albedo_color = Color(0, 1, 0, 1)
-metallic = 1.0
-roughness = 0.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_jkpqq"]
-material = SubResource("StandardMaterial3D_djufw")
-radius = 1.0
-height = 2.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jqarl"]
-albedo_color = Color(0, 0, 1, 1)
-metallic = 1.0
-roughness = 0.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_30cu5"]
-material = SubResource("StandardMaterial3D_jqarl")
-radius = 1.0
-height = 2.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ab7mr"]
-metallic = 1.0
-roughness = 0.0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_584bw"]
-material = SubResource("StandardMaterial3D_ab7mr")
-size = Vector2(10, 10)
-orientation = 2
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_3s6yk"]
-size = Vector2(10, 10)
-orientation = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jkpqq"]
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 5.0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_jqarl"]
-material = SubResource("StandardMaterial3D_jkpqq")
-size = Vector2(4, 4)
-orientation = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30cu5"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_ab7mr"]
-material = SubResource("StandardMaterial3D_30cu5")
-size = Vector2(10, 10)
-orientation = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frqgp"]
-albedo_color = Color(0, 1, 0, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_djufw"]
-material = SubResource("StandardMaterial3D_frqgp")
-size = Vector2(10, 10)
-orientation = 2
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_jkpqq"]
-size = Vector2(10, 10)
-orientation = 2
+[ext_resource type="PackedScene" uid="uid://cfimc0qffy1a3" path="res://src/game_world/scenes/DevScene.tscn" id="2_jkpqq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj33b"]
 bg_color = Color(0, 0, 0, 1)
@@ -120,64 +18,13 @@ render_world = NodePath("UiAnchor/RenderWorld")
 
 [node name="SceneAnchor" type="Node3D" parent="WorldManager" unique_id=1031311243]
 unique_name_in_owner = true
+process_mode = 4
 
-[node name="DevScene" type="Node3D" parent="WorldManager/SceneAnchor" unique_id=2092145522]
-
-[node name="Player" parent="WorldManager/SceneAnchor/DevScene" unique_id=1604476955 instance=ExtResource("2_ab7mr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2557647, 8.82988)
-
-[node name="ObjectAnchor" type="Node3D" parent="WorldManager/SceneAnchor/DevScene" unique_id=2031808315]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=989644066]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6316171, 0)
-mesh = SubResource("SphereMesh_584bw")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=372763295]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.240789, 1.3248043)
-mesh = SubResource("SphereMesh_km7bn")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=482782486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.240789, 1.3248043)
-mesh = SubResource("SphereMesh_erw1m")
-
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=789972940]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4.240789, 1.3248043)
-mesh = SubResource("SphereMesh_ibsor")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=1169083127]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6316171, 0)
-mesh = SubResource("SphereMesh_jkpqq")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=1592349045]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6316171, 0)
-mesh = SubResource("SphereMesh_30cu5")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=1163335291]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-mesh = SubResource("PlaneMesh_584bw")
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=1918997385]
-transform = Transform3D(1, 0, 0, 0, 7.5497894e-08, -1, 0, 1, 7.5497894e-08, 0, 10, 0)
-mesh = SubResource("PlaneMesh_3s6yk")
-
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=1901289047]
-transform = Transform3D(1, 0, 0, 0, 7.5497894e-08, -1, 0, 1, 7.5497894e-08, 0, 9.965035, 0)
-mesh = SubResource("PlaneMesh_jqarl")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=1669289956]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, -5, 5, 0)
-mesh = SubResource("PlaneMesh_ab7mr")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=1155773410]
-transform = Transform3D(-5.7320566e-15, 1.3113416e-07, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, 1.3113416e-07, 5, 5, 0)
-mesh = SubResource("PlaneMesh_djufw")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="WorldManager/SceneAnchor/DevScene/ObjectAnchor" unique_id=328475895]
-transform = Transform3D(-4.371139e-08, 1, 1.7484555e-07, -1, -4.371139e-08, 0, 7.642742e-15, -1.7484555e-07, 1, 0, 5, -5)
-mesh = SubResource("PlaneMesh_jkpqq")
+[node name="DevScene" parent="WorldManager/SceneAnchor" unique_id=746293869 instance=ExtResource("2_jkpqq")]
 
 [node name="UiAnchor" type="PanelContainer" parent="WorldManager" unique_id=772915238]
 unique_name_in_owner = true
+process_mode = 4
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -193,20 +40,22 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_fj33b")
 visible = false
 layout_mode = 2
 
-[node name="RenderTarget" parent="WorldManager/UiAnchor/RenderWorld/SubViewport" parent_id_path=PackedInt32Array(1467625831, 338052361) index="0" unique_id=293596429]
+[node name="SubViewport" parent="WorldManager/UiAnchor/RenderWorld" index="0" unique_id=338052361]
+render_target_update_mode = 0
+
+[node name="RenderTarget" parent="WorldManager/UiAnchor/RenderWorld/SubViewport" index="0" unique_id=293596429]
 mouse_filter = 1
 
-[node name="camera_information" parent="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" index="0" unique_id=64824310 node_paths=PackedStringArray("camera")]
-camera = NodePath("../../../../../SceneAnchor/DevScene/Player/HGimbal/VGimbal/Camera3D")
-
-[node name="object_information" parent="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" index="1" unique_id=631112924 node_paths=PackedStringArray("object_anchor")]
-object_anchor = NodePath("../../../../../SceneAnchor/DevScene/ObjectAnchor")
+[node name="object_information" parent="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" index="1" unique_id=631112924 node_paths=PackedStringArray("scene_anchor")]
+scene_anchor = NodePath("../../../../../SceneAnchor")
 
 [node name="Ui" parent="WorldManager/UiAnchor" unique_id=1333882891 node_paths=PackedStringArray("raytrace_viewport") instance=ExtResource("2_djufw")]
+unique_name_in_owner = true
 layout_mode = 2
 raytrace_viewport = NodePath("../RenderWorld/SubViewport")
 
 [connection signal="visibility_changed" from="WorldManager/UiAnchor/RenderWorld" to="WorldManager/UiAnchor/RenderWorld" method="_on_visibility_changed"]
 [connection signal="visibility_changed" from="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" to="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" method="_on_visibility_changed"]
+[connection signal="control_world" from="WorldManager/UiAnchor/Ui" to="WorldManager" method="_on_ui_control_world"]
 
 [editable path="WorldManager/UiAnchor/RenderWorld"]

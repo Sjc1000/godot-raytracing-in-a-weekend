@@ -7,10 +7,7 @@ extends CharacterBody3D
 
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
-
-func _ready() -> void:
-	update_mouse_mode()
+const JUMP_VELOCITY = 40.5
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -20,10 +17,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		v_gimbal.rotation.x = clamp(v_gimbal.rotation.x , -PI/2, PI/2)
 
 
-func _physics_process(_delta: float) -> void:	
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity()
+	
+	if Input.is_action_just_pressed("move_up"):
+		velocity = JUMP_VELOCITY * Vector3.UP
+	
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var updown := Input.get_axis("move_down", "move_up")
-	var direction := (camera_3d.global_basis * Vector3(input_dir.x, updown, input_dir.y)).normalized()
+	#var updown := Input.get_axis("move_down", "move_up")
+	var direction := (camera_3d.global_basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
@@ -33,16 +36,13 @@ func _physics_process(_delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 
+
 	#print(velocity)
 	move_and_slide()
 
 
-func _on_visibility_changed() -> void:
-	update_mouse_mode()
-
-
-func update_mouse_mode() -> void:
-	if is_visible_in_tree():
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_UNPAUSED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	else:
+	elif what == NOTIFICATION_PAUSED:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

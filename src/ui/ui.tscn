@@ -15,6 +15,7 @@ script = ExtResource("1_sp1ie")
 
 [node name="HideAnchor" type="Control" parent="." unique_id=1824042002]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,6 +46,18 @@ mouse_filter = 1
 layout_mode = 2
 alignment = 2
 
+[node name="Header" type="Control" parent="HideAnchor/Sidebar/PanelContainer/VBoxContainer" unique_id=1304939142]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ControlWorld" type="Button" parent="HideAnchor/Sidebar/PanelContainer/VBoxContainer/Header" unique_id=1315537016]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Control World"
+
 [node name="Body" type="Control" parent="HideAnchor/Sidebar/PanelContainer/VBoxContainer" unique_id=1724782997]
 layout_mode = 2
 size_flags_vertical = 3
@@ -58,17 +71,19 @@ mouse_filter = 1
 
 [node name="Snapshot" type="Button" parent="HideAnchor/Sidebar/PanelContainer/VBoxContainer/Footer" unique_id=566370461]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -31.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 text = "Save Image"
 
 [node name="HideTimer" type="Timer" parent="." unique_id=984647576]
 unique_name_in_owner = true
 wait_time = 5.0
-autostart = true
 
+[connection signal="pressed" from="HideAnchor/Sidebar/PanelContainer/VBoxContainer/Header/ControlWorld" to="." method="_on_control_world_pressed"]
 [connection signal="pressed" from="HideAnchor/Sidebar/PanelContainer/VBoxContainer/Footer/Snapshot" to="." method="_on_snapshot_pressed"]
 [connection signal="timeout" from="HideTimer" to="HideAnchor" method="_on_hide_timer_timeout"]

@@ -8,7 +8,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not visible:
 			show_ui()
 		hide_timer.start()
-	#get_viewport().set_input_as_handled()
 
 
 func hide_ui() -> void:
@@ -22,3 +21,7 @@ func show_ui() -> void:
 
 func _on_hide_timer_timeout() -> void:
 	hide_ui()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		hide()
