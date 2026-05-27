@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://lrgji3d2xdfg"]
 
-[ext_resource type="Script" uid="uid://dlugo6tpbjsbo" path="res://src/player/player.gd" id="1_4anbu"]
+[ext_resource type="Script" uid="uid://dkhucupsj66ol" path="res://src/game_world/controllers/basic/player.gd" id="1_ulv4d"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4anbu"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1604476955]
-script = ExtResource("1_4anbu")
+script = ExtResource("1_ulv4d")
 
 [node name="HGimbal" type="Node3D" parent="." unique_id=1831563572]
 unique_name_in_owner = true

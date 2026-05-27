@@ -6,12 +6,12 @@ shader_type canvas_item;
 
 const int MAX_BOUNCE = 3;
 const float RAY_POS_NORMAL_NUDGE = 0.01;
-
+const float ENVIRONMENT_STRENGTH = 0.2;
 
 // Objects
-
 const int OBJECT_SPHERE = 0;
 const int OBJECT_PLANE = 1;
+
 
 const int MAX_OBJECT_COUNT = 256;
 
@@ -22,7 +22,8 @@ uniform vec4 spheres[MAX_OBJECT_COUNT];
 // [q, u, v, ...]
 uniform vec3 planes[MAX_OBJECT_COUNT * 3];
 
-// (object_kind, object_index, material_index, material_kind)
+
+// (object_kind, object_index, material_index)
 uniform ivec4 objects[MAX_OBJECT_COUNT];
 uniform int object_count;
 
@@ -190,7 +191,6 @@ bool hit_plane(vec3 q, vec3 u, vec3 v, vec3 w, vec3 normal, float d, Ray ray, In
 }
 
 
-
 Material material_from_index(int index) {
 	Material material;
 	material.colour = colours[index];
@@ -261,7 +261,7 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 		Interval interval = interval_default();
 		
 		if (!hit_world(ray, interval, hit)) {
-			colour += environment_light(ray) * throughput * 0.1;
+			colour += environment_light(ray) * throughput * ENVIRONMENT_STRENGTH;
 			break;
 		}
 		

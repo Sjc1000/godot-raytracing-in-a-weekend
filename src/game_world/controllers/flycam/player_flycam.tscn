@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dbbqn3rv6ix4c"]
+
+[ext_resource type="Script" uid="uid://dlugo6tpbjsbo" path="res://src/game_world/controllers/flycam/flycam.gd" id="1_t4rll"]
+
+[node name="PlayerFlycam" type="CharacterBody3D" unique_id=486366820]
+script = ExtResource("1_t4rll")
+
+[node name="HGimbal" type="Node3D" parent="." unique_id=1381561354]
+unique_name_in_owner = true
+
+[node name="VGimbal" type="Node3D" parent="HGimbal" unique_id=1448124583]
+unique_name_in_owner = true
+
+[node name="Camera3D" type="Camera3D" parent="HGimbal/VGimbal" unique_id=2107453433]
+unique_name_in_owner = true
+current = true

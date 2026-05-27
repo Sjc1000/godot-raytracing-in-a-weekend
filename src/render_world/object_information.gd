@@ -20,6 +20,7 @@ func set_object_uniforms():
 	shader.set_shader_parameter("objects", world.objects)
 	shader.set_shader_parameter("spheres", world.spheres)
 	shader.set_shader_parameter("planes", world.planes)
+	#shader.set_shader_parameter("boxes", world.boxes)
 	
 	shader.set_shader_parameter("colours", world.colours)
 	shader.set_shader_parameter("emission_colours", world.emission_colours)
@@ -48,7 +49,98 @@ func set_object_uniform(world: WorldData, instance: MeshInstance3D):
 		set_sphere_data(world, instance, mesh)
 	elif mesh is PlaneMesh:
 		set_plane_data(world, instance, mesh)
+	elif mesh is BoxMesh:
+		set_box_data(world, instance, mesh)
+	else:
+		push_warning("Unsupported mesh type: ", mesh)
 	
+
+func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> void:
+	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Plane
+	#var object_index: int = world.planes.size()
+	var material_index: int = set_material_data(world, data.material)
+	var half_size: Vector3 = data.size / 2.0
+	
+	# Front facing plane 
+	#  v ---
+	#   |   |
+	#  q --- u
+	
+	var bbl := instance.to_global(Vector3(-half_size.x, -half_size.y, -half_size.z))
+	var bbr := instance.to_global(Vector3(half_size.x, -half_size.y, -half_size.z))
+	var bfr := instance.to_global(Vector3(half_size.x, -half_size.y, half_size.z))
+	var bfl := instance.to_global(Vector3(-half_size.x, -half_size.y, half_size.z))
+	
+	var tbl := instance.to_global(Vector3(-half_size.x, half_size.y, -half_size.z))
+	var tbr := instance.to_global(Vector3(half_size.x, half_size.y, -half_size.z))
+	var tfr := instance.to_global(Vector3(half_size.x, half_size.y, half_size.z))
+	var tfl := instance.to_global(Vector3(-half_size.x, half_size.y, half_size.z))
+	
+	# Bottom
+	#var bottom_q: Vector3 = bbl
+	var bottom_u: Vector3 = bbr - bbl
+	var bottom_v: Vector3 = bfl - bbl
+	var object_index: int = world.planes.size()
+	world.planes.push_back(bbl)
+	world.planes.push_back(bottom_u)
+	world.planes.push_back(bottom_v)
+	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	
+	# Back
+	#var back_q: Vector3 = bbr
+	var back_u: Vector3 = bbl - bbr
+	var back_v: Vector3 = tbr - bbr
+	object_index += 3
+	material_index = set_material_data(world, data.material)
+	world.planes.push_back(bbr)
+	world.planes.push_back(back_u)
+	world.planes.push_back(back_v)
+	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	
+	# Right
+	#var right_q: Vector3 = bfr
+	var right_u: Vector3 = bbr - bfr
+	var right_v: Vector3 = tfr - bfr
+	object_index += 3
+	material_index = set_material_data(world, data.material)
+	world.planes.push_back(bfr)
+	world.planes.push_back(right_u)
+	world.planes.push_back(right_v)
+	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	
+	# Front
+	#var front_q: Vector3 = bfl
+	var front_u: Vector3 = bfr - bfl
+	var front_v: Vector3 = tfl - bfl
+	object_index += 3
+	material_index = set_material_data(world, data.material)
+	world.planes.push_back(bfl)
+	world.planes.push_back(front_u)
+	world.planes.push_back(front_v)
+	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	
+	# Left
+	#var left_q: Vector3 = bbl
+	var left_u: Vector3 = bfl - bbl
+	var left_v: Vector3 = tbl - bbl
+	object_index += 3
+	material_index = set_material_data(world, data.material)
+	world.planes.push_back(bbl)
+	world.planes.push_back(left_u)
+	world.planes.push_back(left_v)
+	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	
+	# Top
+	#var top_q: Vector3 = tfl
+	var top_u: Vector3 = tfr - tfl
+	var top_v: Vector3 = tbl - tfl
+	object_index += 3
+	material_index = set_material_data(world, data.material)
+	world.planes.push_back(tfl)
+	world.planes.push_back(top_u)
+	world.planes.push_back(top_v)
+	world.objects.push_back(Vector3i(kind, object_index, material_index))
+
 
 func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: PlaneMesh) -> void:
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Plane
