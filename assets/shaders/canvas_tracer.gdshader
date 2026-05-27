@@ -4,14 +4,14 @@ shader_type canvas_item;
 #include "interval.gdshaderinc"
 #include "rand.gdshaderinc"
 
-const int MAX_BOUNCE = 3;
+const int MAX_BOUNCE = 1;
 const float RAY_POS_NORMAL_NUDGE = 0.01;
 const float ENVIRONMENT_STRENGTH = 0.2;
 
 // Objects
 const int OBJECT_SPHERE = 0;
 const int OBJECT_PLANE = 1;
-
+const int OBJECT_AABB = 2;
 
 const int MAX_OBJECT_COUNT = 256;
 
@@ -21,6 +21,9 @@ uniform vec4 spheres[MAX_OBJECT_COUNT];
 // These values are packed into a flat array.
 // [q, u, v, ...]
 uniform vec3 planes[MAX_OBJECT_COUNT * 3];
+
+// [xmin, xmax, ymin, ymax, zmin, zmax, ...]
+uniform float aabbs[MAX_OBJECT_COUNT * 6];
 
 
 // (object_kind, object_index, material_index)
@@ -64,7 +67,9 @@ struct Camera {
 	float focus;
 };
 
-
+struct DebugInfo {
+	int aabb_intersections;
+};
 
 
 mat3 TBN(vec3 N) {
@@ -190,6 +195,34 @@ bool hit_plane(vec3 q, vec3 u, vec3 v, vec3 w, vec3 normal, float d, Ray ray, In
 	return true;
 }
 
+bool hit_aabb(Interval axis[3], Ray ray, Interval interval, inout HitRecord hit) {
+	vec3 origin = ray.origin;
+	vec3 dir = ray.direction;
+	
+	for (int i = 0; i < 3; i++) {
+		Interval axi = axis[i];
+		float adinv = 1.0 / dir[i];
+		
+		float t0 = (axi.tmin - origin[i]) * adinv;
+		float t1 = (axi.tmax - origin[i]) * adinv;
+		
+		if (t0 < t1) {
+			if (t0 > interval.tmin) { interval.tmin = t0; }
+			if (t1 < interval.tmax) { interval.tmax = t1; }
+		} else {
+			if (t1 > interval.tmin) { interval.tmin = t1; }
+			if (t0 < interval.tmax) { interval.tmax = t0; }
+		}
+		
+		if (interval.tmax <= interval.tmin) {
+			return false;
+		}
+	}
+	//hit.t = interval.tmin;
+	//hit.point = at(ray, hit.t);
+	return true;
+}
+
 
 Material material_from_index(int index) {
 	Material material;
@@ -212,6 +245,17 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 		int material_ind = objects[i].z;
 		
 		switch (kind) {
+			case OBJECT_AABB:
+				Interval axis[3] = {
+					Interval(aabbs[data_ind], aabbs[data_ind + 1]),
+					Interval(aabbs[data_ind + 2], aabbs[data_ind + 3]),
+					Interval(aabbs[data_ind + 4], aabbs[data_ind + 5])
+				};
+				int children_count = material_ind;
+				if (!hit_aabb(axis, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
+					i += material_ind;
+				}
+				break;
 			case OBJECT_SPHERE:
 				vec3 center = spheres[data_ind].xyz;
 				float radius = spheres[data_ind].w;
@@ -282,6 +326,7 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 		vec3 emission = material.emission_colour * material.emission_strength;
 		colour += emission * throughput;
 		throughput *= material.colour; // mix(material.colour, material.specular_colour, do_specular);
+	
 	}
 	
 	return colour;
@@ -314,7 +359,7 @@ void fragment() {
 	rand.seed = hash(vec3(uv, TIME));
 	
 	float pixradius = 0.5 * min(SCREEN_PIXEL_SIZE.x, SCREEN_PIXEL_SIZE.y);
-	
+
 	vec3 colour = sample(cam, uv, vec3(1.0), pixradius, rand);
 	//colour = pow(colour, vec3(1.0 / camera_gamma));
 	//colour = clamp(colour, 0.0, 1.0);

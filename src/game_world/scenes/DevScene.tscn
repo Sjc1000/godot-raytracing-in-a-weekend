@@ -2,13 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://dbbqn3rv6ix4c" path="res://src/game_world/controllers/flycam/player_flycam.tscn" id="1_4aj6w"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v40oh"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_4aj6w"]
-material = SubResource("StandardMaterial3D_v40oh")
-size = Vector2(100, 100)
-orientation = 2
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4aj6w"]
 emission_enabled = true
 emission = Color(0, 1, 0, 1)
@@ -17,31 +10,37 @@ emission_energy_multiplier = 20.0
 [sub_resource type="SphereMesh" id="SphereMesh_v40oh"]
 material = SubResource("StandardMaterial3D_4aj6w")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tw38q"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v40oh"]
 emission_enabled = true
-emission = Color(1, 0, 0, 1)
+emission = Color(0, 1, 0, 1)
 emission_energy_multiplier = 20.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_hgi55"]
-material = SubResource("StandardMaterial3D_tw38q")
+[sub_resource type="SphereMesh" id="SphereMesh_cxicx"]
+material = SubResource("StandardMaterial3D_v40oh")
+radius = 3.0
+height = 6.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgkeo"]
 emission_enabled = true
-emission = Color(1, 0, 0, 1)
+emission = Color(0, 1, 0, 1)
 emission_energy_multiplier = 20.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_tw38q"]
 material = SubResource("StandardMaterial3D_xgkeo")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxicx"]
-emission_enabled = true
-emission = Color(0, 0, 1, 1)
-emission_energy_multiplier = 20.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_xgkeo"]
-material = SubResource("StandardMaterial3D_cxicx")
+radius = 1.0
+height = 2.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_4aj6w"]
+size = Vector3(5, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cxicx"]
+size = Vector3(5, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v40oh"]
+size = Vector3(5, 1, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4aj6w"]
+orientation = 2
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
 
@@ -57,35 +56,33 @@ transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.
 
 [node name="ObjectAnchor" type="Node3D" parent="." unique_id=68011365]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=85579387]
-transform = Transform3D(0.99998903, -0.0033277432, 0.0033311534, -0.0033311355, 1.1041528e-05, 0.9999946, -0.003327761, -0.9999946, -4.377216e-08, 0.010622281, -0.0151165025, 0.01068743)
-mesh = SubResource("PlaneMesh_4aj6w")
-
-[node name="Node3D" type="Node3D" parent="ObjectAnchor" unique_id=254218169]
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor/Node3D" unique_id=110504634]
-transform = Transform3D(0.9999893, -0.003331141, -0.0033277625, -0.0033277427, 1.1042459e-05, -0.99999505, 0.0033311546, 0.99999535, -4.2957254e-08, 0.021100935, 6.337635, -0.00643528)
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor" unique_id=110504634]
+transform = Transform3D(1.0000005, 0, 0, 0, 1.0000012, 0, 0, 0, 1.0000006, 0, 0, 0)
 mesh = SubResource("SphereMesh_v40oh")
 
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="ObjectAnchor/Node3D" unique_id=1414095123]
-transform = Transform3D(0.99998945, -0.0033311425, -0.0033277625, -0.0033277432, 1.1042692e-05, -0.99999505, 0.0033311553, 0.9999955, -4.2608008e-08, -4, 3.6400003, -0.0040000007)
-mesh = SubResource("SphereMesh_hgi55")
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="ObjectAnchor" unique_id=446175272]
+transform = Transform3D(1.0000005, -1.5233614e-10, 2.2737368e-13, 9.267365e-11, 1.0000013, 0, -1.1368684e-13, -1.1641532e-10, 1.0000006, -6.999962, 0.0233062, -1.1790593e-05)
+mesh = SubResource("SphereMesh_cxicx")
 
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="ObjectAnchor/Node3D" unique_id=466180532]
-transform = Transform3D(0.9999895, -0.003331143, -0.0033277625, -0.0033277432, 1.1042692e-05, -0.99999505, 0.0033311555, 0.9999956, -4.2491592e-08, 4, 3.6140003, -4.656613e-10)
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1661288409]
+transform = Transform3D(1.0000005, -3.851668e-10, 4.5474735e-13, 9.267365e-11, 1.0000014, 0, -1.1368684e-13, -2.3283064e-10, 1.0000006, 10.999939, -0.036624026, 1.8528073e-05)
 mesh = SubResource("SphereMesh_tw38q")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="ObjectAnchor/Node3D" unique_id=2054693320]
-transform = Transform3D(0.99999017, -0.0031546075, -0.00332317, -0.0031512121, 0.053032376, -0.9985886, 0.0033263823, 0.998589, 0.053021837, 5.011316e-10, 3.7300007, -4)
-mesh = SubResource("SphereMesh_xgkeo")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="ObjectAnchor/Node3D" unique_id=245669168]
-transform = Transform3D(0.9999902, -0.0031546077, -0.0033231704, -0.0031512124, 0.053032383, -0.9985887, 0.0033263825, 0.99858904, 0.053021837, 1.6598278e-10, 3.7390006, 3.9999998)
-mesh = SubResource("SphereMesh_xgkeo")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="ObjectAnchor/Node3D" unique_id=87921552]
-transform = Transform3D(1.0000002, -3.8516812e-10, 4.5474735e-13, 9.2673424e-11, 1.0000006, 0, 1.1368684e-13, -2.3283064e-10, 1.0000005, 0.012153314, 3.6502173, -0.0037064478)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1327075698]
+transform = Transform3D(0.84717447, 0.53131473, -0.00053923717, -0.5313147, 0.84717476, 0.00015608029, 0.0005397556, 0.0001542772, 1.0000001, 0.025728961, 7.7276287, -0.007846671)
 mesh = SubResource("BoxMesh_4aj6w")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1957432931]
+transform = Transform3D(-0.0006398282, 0.8081379, 0.5889938, -0.99999946, 4.069123e-05, -0.0011421395, -0.0009469717, -0.588994, 0.8081373, -7.968015, 9.620042, -0.009754667)
+mesh = SubResource("BoxMesh_cxicx")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="ObjectAnchor" unique_id=923260656]
+transform = Transform3D(0.5984061, -0.5002624, 0.6258183, 0.7215851, 0.67596304, -0.14963153, -0.34817478, 0.54112136, 0.765482, 10.025677, 7.6943355, -0.007829831)
+mesh = SubResource("BoxMesh_v40oh")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1573364795]
+transform = Transform3D(0.51232296, 0.00075168815, -0.8587928, 0.002495729, 0.9999943, 0.002364136, 0.8587893, -0.003354515, 0.5123181, 6.0679703, -0.026457548, -6.159491)
+mesh = SubResource("PlaneMesh_4aj6w")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1217077946]
 environment = SubResource("Environment_arl5o")

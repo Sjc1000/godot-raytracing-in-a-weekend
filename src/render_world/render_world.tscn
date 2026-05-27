@@ -12,6 +12,7 @@
 shader = ExtResource("2_mekx6")
 shader_parameter/spheres = Array[Vector4]([])
 shader_parameter/planes = Array[Vector3]([])
+shader_parameter/aabbs = Array[float]([])
 shader_parameter/objects = Array[Vector3i]([])
 shader_parameter/object_count = 0
 shader_parameter/colours = Array[Color]([])
