@@ -169,6 +169,12 @@ bool plane_is_interior(float a, float b, inout HitRecord hit) {
 	if (!interval_contains(unit_interval, a) || !interval_contains(unit_interval, b)) {
 		return false;
 	}
+	
+	// Tris
+	//if (!(a > 0.0 && b > 0.0 && a + b < 1.0)) {
+		//return false;
+	//}
+	
 	// TODO: Use this in another primitive
 	//if ((a > 0.2 && a < 0.8) && (b > 0.2 && b < 0.8)) {
 		//return false;
