@@ -8,8 +8,8 @@ enum ObjectKind {
 }
 
 
-# (object_kind, object_index, [material_index | children_count])
-@export var objects: Array[Vector3i]
+# (object_kind, object_index, [material_index | children_count], albedo_texture)
+@export var objects: Array[int]
 
 # Object Data
 @export var spheres: Array[Vector4]
@@ -29,7 +29,16 @@ enum ObjectKind {
 @export var percent_specular: Array[float]
 @export var roughness: Array[float]
 
+@export var textures: Array[Texture2D]
+
 var visited_materials: Dictionary[StandardMaterial3D, int]
+var visited_textures: Dictionary[Texture2D, int]
+
+func push_object(kind: ObjectKind, index: int, material_index: int, albedo_texture_index: int):
+	objects.push_back(kind)
+	objects.push_back(index)
+	objects.push_back(material_index)
+	objects.push_back(albedo_texture_index)
 
 
 func push_aabb(x_min: float, x_max: float, y_min: float, y_max: float, z_min: float, z_max: float) -> void:

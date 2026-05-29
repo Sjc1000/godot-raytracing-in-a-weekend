@@ -4,24 +4,35 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4aj6w"]
 emission_enabled = true
-emission = Color(0, 1, 0, 1)
-emission_energy_multiplier = 20.0
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 10.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_v40oh"]
 material = SubResource("StandardMaterial3D_4aj6w")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v40oh"]
-emission_enabled = true
-emission = Color(0, 1, 0, 1)
-emission_energy_multiplier = 20.0
+[sub_resource type="Gradient" id="Gradient_v40oh"]
+offsets = PackedFloat32Array(0.2768595, 0.37190083)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cxicx"]
+gradient = SubResource("Gradient_v40oh")
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxicx"]
+albedo_texture = SubResource("GradientTexture2D_cxicx")
 
 [sub_resource type="SphereMesh" id="SphereMesh_cxicx"]
-material = SubResource("StandardMaterial3D_v40oh")
+material = SubResource("StandardMaterial3D_cxicx")
 radius = 3.0
 height = 6.0
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4aj6w"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_v40oh"]
+noise = SubResource("FastNoiseLite_4aj6w")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgkeo"]
-emission_enabled = true
+albedo_color = Color(0, 1, 0, 1)
+albedo_texture = SubResource("NoiseTexture2D_v40oh")
 emission = Color(0, 1, 0, 1)
 emission_energy_multiplier = 20.0
 
@@ -30,16 +41,55 @@ material = SubResource("StandardMaterial3D_xgkeo")
 radius = 1.0
 height = 2.0
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_4aj6w"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v40oh"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_4aj6w")
+
 [sub_resource type="BoxMesh" id="BoxMesh_4aj6w"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_v40oh")
 size = Vector3(5, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gpudr"]
+albedo_texture = SubResource("NoiseTexture2D_v40oh")
 
 [sub_resource type="BoxMesh" id="BoxMesh_cxicx"]
+material = SubResource("StandardMaterial3D_gpudr")
 size = Vector3(5, 1, 2)
+
+[sub_resource type="Gradient" id="Gradient_cxicx"]
+offsets = PackedFloat32Array(0.4, 0.48347107)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xgkeo"]
+gradient = SubResource("Gradient_cxicx")
+fill_to = Vector2(0.0982906, 0)
+repeat = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgi55"]
+albedo_texture = SubResource("GradientTexture2D_xgkeo")
 
 [sub_resource type="BoxMesh" id="BoxMesh_v40oh"]
+material = SubResource("StandardMaterial3D_hgi55")
 size = Vector3(5, 1, 2)
 
+[sub_resource type="Gradient" id="Gradient_4aj6w"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v40oh"]
+gradient = SubResource("Gradient_4aj6w")
+fill_from = Vector2(0.4957265, 0.44871795)
+fill_to = Vector2(1, 0.9230769)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tw38q"]
+albedo_color = Color(1, 0, 1, 1)
+albedo_texture = SubResource("GradientTexture2D_v40oh")
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_4aj6w"]
+material = SubResource("StandardMaterial3D_tw38q")
 orientation = 2
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
@@ -50,6 +100,13 @@ sky_material = SubResource("ProceduralSkyMaterial_4ae0v")
 [sub_resource type="Environment" id="Environment_arl5o"]
 background_mode = 2
 sky = SubResource("Sky_jkpqq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ql4sk"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_4aj6w"]
+material = SubResource("StandardMaterial3D_ql4sk")
+rings = 5
 
 [node name="DevScene" type="Node3D" unique_id=1847696184]
 transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.9999939, -0.0010153984, 1.6963656e-06, 0.0010153984, 0.99999946, 0, 0, 0)
@@ -89,3 +146,13 @@ environment = SubResource("Environment_arl5o")
 
 [node name="PlayerFlycam" parent="." unique_id=94538943 instance=ExtResource("1_4aj6w")]
 transform = Transform3D(1, -1.3164912e-09, 1.4779289e-12, 9.267287e-11, 1.0000007, 0, -1.1368684e-13, -6.9849193e-10, 1.0000006, -1.1133906, 2.7551188, 11.587774)
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=378345912]
+own_world_3d = true
+render_target_update_mode = 1
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=2012277584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1638153)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewport" unique_id=1890739847]
+mesh = SubResource("SphereMesh_4aj6w")

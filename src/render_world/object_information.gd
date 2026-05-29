@@ -21,6 +21,7 @@ func set_object_uniforms():
 	shader.set_shader_parameter("spheres", world.spheres)
 	shader.set_shader_parameter("planes", world.planes)
 	shader.set_shader_parameter("aabbs", world.aabbs)
+	shader.set_shader_parameter("textures", world.textures)
 	#shader.set_shader_parameter("boxes", world.boxes)
 	
 	shader.set_shader_parameter("colours", world.colours)
@@ -92,14 +93,13 @@ func set_bounding_box_data(world: WorldData, instance: VisualInstance3D, childre
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.BoundingBox
 	var object_index: int = world.aabbs.size()
 	world.push_aabb(x_min, x_max, y_min, y_max, z_min, z_max)
-	world.objects.push_back(Vector3i(kind, object_index, children_size))
+	world.push_object(kind, object_index, children_size, -1)
 
 
 func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> void:
 	set_bounding_box_data(world, instance, 6)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Plane
 	#var object_index: int = world.planes.size()
-	var material_index: int = set_material_data(world, data.material)
 	var half_size: Vector3 = data.size / 2.0
 	
 	# Front facing plane 
@@ -125,7 +125,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.planes.push_back(bbl)
 	world.planes.push_back(bottom_u)
 	world.planes.push_back(bottom_v)
-	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	set_object_data(world, kind, object_index, data.material)
 	
 	# Back
 	#var back_q: Vector3 = bbr
@@ -135,7 +135,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.planes.push_back(bbr)
 	world.planes.push_back(back_u)
 	world.planes.push_back(back_v)
-	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	set_object_data(world, kind, object_index, data.material)
 	
 	# Right
 	#var right_q: Vector3 = bfr
@@ -145,7 +145,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.planes.push_back(bfr)
 	world.planes.push_back(right_u)
 	world.planes.push_back(right_v)
-	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	set_object_data(world, kind, object_index, data.material)
 	
 	# Front
 	#var front_q: Vector3 = bfl
@@ -155,7 +155,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.planes.push_back(bfl)
 	world.planes.push_back(front_u)
 	world.planes.push_back(front_v)
-	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	set_object_data(world, kind, object_index, data.material)
 	
 	# Left
 	#var left_q: Vector3 = bbl
@@ -165,7 +165,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.planes.push_back(bbl)
 	world.planes.push_back(left_u)
 	world.planes.push_back(left_v)
-	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	set_object_data(world, kind, object_index, data.material)
 	
 	# Top
 	#var top_q: Vector3 = tfl
@@ -175,14 +175,14 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.planes.push_back(tfl)
 	world.planes.push_back(top_u)
 	world.planes.push_back(top_v)
-	world.objects.push_back(Vector3i(kind, object_index, material_index))
+	set_object_data(world, kind, object_index, data.material)
 
 
 func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: PlaneMesh) -> void:
 	set_bounding_box_data(world_data, instance, 1)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Plane
 	var object_index: int = world_data.planes.size()
-	var material_index: int = set_material_data(world_data, data.material)
+	#var material_index: int = set_material_data(world_data, data.material)
 	var size: Vector2 = data.size
 	var half_size: Vector2 = size / 2.0
 	
@@ -204,26 +204,27 @@ func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: Plane
 	world_data.planes.push_back(q)
 	world_data.planes.push_back(u)
 	world_data.planes.push_back(v)
-	world_data.objects.push_back(Vector3i(kind, object_index, material_index))
+	set_object_data(world_data, kind, object_index, data.material)
 
 
 func set_sphere_data(world_data: WorldData, instance: MeshInstance3D, data: SphereMesh) -> void:
 	set_bounding_box_data(world_data, instance, 1)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Sphere
 	var object_index: int = world_data.spheres.size()
-	var material_index: int = set_material_data(world_data, data.material)
-	
+	set_object_data(world_data, kind, object_index, data.material)
 	world_data.spheres.push_back(Vector4(instance.global_position.x, instance.global_position.y, instance.global_position.z, data.radius))
-	world_data.objects.push_back(Vector3i(kind, object_index, material_index))
 
 
-func set_material_data(world_data: WorldData, material: StandardMaterial3D) -> int:
+func set_object_data(world_data: WorldData, kind: WorldData.ObjectKind, object_index: int, material: StandardMaterial3D) -> void:
 	if material == null:
 		material = StandardMaterial3D.new()
 	
 	var material_index
+	var albedo_texture := -1
+	
 	if world_data.visited_materials.has(material):
 		material_index = world_data.visited_materials.get(material)
+		albedo_texture = world_data.visited_textures.get(material.albedo_texture, -1)
 	else:
 		material_index = world_data.colours.size()
 		world_data.colours.push_back(material.albedo_color)
@@ -236,5 +237,11 @@ func set_material_data(world_data: WorldData, material: StandardMaterial3D) -> i
 		else:
 			world_data.emission_strengths.push_back(0.0)
 		
+		if material.albedo_texture != null:
+			albedo_texture = world_data.textures.size()
+			world_data.textures.push_back(material.albedo_texture)
+			world_data.visited_textures.set(material.albedo_texture, albedo_texture)
+		
 		world_data.visited_materials.set(material, material_index)
-	return material_index
+	
+	world_data.push_object(kind, object_index, material_index, albedo_texture)

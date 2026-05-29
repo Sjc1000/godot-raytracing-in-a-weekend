@@ -15,6 +15,11 @@ vec3 at(Ray ray, float t) {
 	//Ray ray = Ray(position, direction);
 //}
 
+struct Texture {
+	bool use_albedo;
+	int albedo_index;
+};
+
 struct Material {
 	vec3 colour;
 	vec3 emission_colour;
@@ -22,6 +27,8 @@ struct Material {
 	float percent_specular;
 	float roughness;
 	vec3 specular_colour;
+	
+	Texture tex;
 };
 
 struct HitRecord {

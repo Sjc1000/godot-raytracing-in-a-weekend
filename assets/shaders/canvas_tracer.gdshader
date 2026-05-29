@@ -6,7 +6,7 @@ shader_type canvas_item;
 
 const int MAX_BOUNCE = 1;
 const float RAY_POS_NORMAL_NUDGE = 0.01;
-const float ENVIRONMENT_STRENGTH = 0.2;
+const float ENVIRONMENT_STRENGTH = 0.7;
 
 // Objects
 const int OBJECT_SPHERE = 0;
@@ -14,6 +14,7 @@ const int OBJECT_PLANE = 1;
 const int OBJECT_AABB = 2;
 
 const int MAX_OBJECT_COUNT = 256;
+const int MAX_TEXTURE_COUNT = 64;
 
 // [(position, radius), ...]
 uniform vec4 spheres[MAX_OBJECT_COUNT];
@@ -26,17 +27,20 @@ uniform vec3 planes[MAX_OBJECT_COUNT * 3];
 uniform float aabbs[MAX_OBJECT_COUNT * 6];
 
 
-// (object_kind, object_index, material_index)
-uniform ivec4 objects[MAX_OBJECT_COUNT];
+// (object_kind, object_index, material_index, albedo_texture_index)
+uniform int objects[MAX_OBJECT_COUNT * 4];
+
 uniform int object_count;
 
-uniform vec3 colours[MAX_OBJECT_COUNT];
-uniform vec3 emission_colours[MAX_OBJECT_COUNT];
-uniform float emission_strengths[MAX_OBJECT_COUNT];
+uniform vec3 colours[MAX_TEXTURE_COUNT];
+uniform vec3 emission_colours[MAX_TEXTURE_COUNT];
+uniform float emission_strengths[MAX_TEXTURE_COUNT];
 
-uniform float percent_specular[MAX_OBJECT_COUNT];
-uniform float roughness[MAX_OBJECT_COUNT];
+uniform float percent_specular[MAX_TEXTURE_COUNT];
+uniform float roughness[MAX_TEXTURE_COUNT];
 //uniform vec3 specular_colour[MAX_OBJECT_COUNT];
+
+uniform sampler2D textures[MAX_TEXTURE_COUNT] : source_color;
 
 
 uniform vec3 camera_position = vec3(0.0, 0.0, 4.0);
@@ -123,6 +127,12 @@ float length_squared(vec3 v) {
 	return v.x * v.x + v.y * v.y + v.z * v.z;
 }
 
+void set_sphere_uv(inout HitRecord hit, vec3 point) {
+	float theta = acos(-point.y);
+	float phi = atan(-point.x, -point.z) + PI;
+	hit.u = phi / (2.0 * PI);
+	hit.v = theta / PI;
+}
 
 bool hit_sphere(vec3 center, float radius, Ray ray, Interval interval, inout HitRecord hit) {
 	vec3 oc = center - ray.origin;
@@ -148,6 +158,7 @@ bool hit_sphere(vec3 center, float radius, Ray ray, Interval interval, inout Hit
 	hit.point = at(ray, hit.t);
 	vec3 outward_normal = (hit.point - center) / radius;
 	set_face_normal(hit, ray, outward_normal);
+	set_sphere_uv(hit, outward_normal);
 	return true;
 }
 
@@ -224,13 +235,20 @@ bool hit_aabb(Interval axis[3], Ray ray, Interval interval, inout HitRecord hit)
 }
 
 
-Material material_from_index(int index) {
+Material material_from_index(int index, int albedo_texture) {
 	Material material;
 	material.colour = colours[index];
 	material.emission_colour = emission_colours[index];
 	material.emission_strength = emission_strengths[index];
 	material.percent_specular = percent_specular[index];
 	material.roughness = roughness[index];
+	
+	Texture tex = Texture(false, -1);
+	
+	tex.use_albedo = albedo_texture != -1;
+	tex.albedo_index = albedo_texture;
+	
+	material.tex = tex;
 	return material;
 }
 
@@ -239,10 +257,11 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 	float closest_so_far = interval.tmax;
 	HitRecord temp_rec;
 	
-	for (int i = 0; i < object_count; i++) {
-		int kind = objects[i].x;
-		int data_ind = objects[i].y;
-		int material_ind = objects[i].z;
+	for (int i = 0; i < object_count; i += 4) {
+		int kind = objects[i];
+		int data_ind = objects[i + 1];
+		int material_ind = objects[i + 2];
+		int albedo_texture_ind = objects[i + 3];
 		
 		switch (kind) {
 			case OBJECT_AABB:
@@ -253,7 +272,7 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 				};
 				int children_count = material_ind;
 				if (!hit_aabb(axis, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
-					i += material_ind;
+					i += material_ind * 4;
 				}
 				break;
 			case OBJECT_SPHERE:
@@ -263,7 +282,7 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 					hit_anything = true;
 					closest_so_far = temp_rec.t;
 					hit = temp_rec;
-					hit.material = material_from_index(material_ind);
+					hit.material = material_from_index(material_ind, albedo_texture_ind);
 				}
 				break;
 			case OBJECT_PLANE:
@@ -278,7 +297,7 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 					hit_anything = true;
 					closest_so_far = temp_rec.t;
 					hit = temp_rec;
-					hit.material = material_from_index(material_ind);
+					hit.material = material_from_index(material_ind, albedo_texture_ind);
 				}
 				break;
 		};
@@ -325,8 +344,13 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 		
 		vec3 emission = material.emission_colour * material.emission_strength;
 		colour += emission * throughput;
-		throughput *= material.colour; // mix(material.colour, material.specular_colour, do_specular);
-	
+		
+		if (material.tex.use_albedo) {
+			vec4 texture_colour = texture(textures[material.tex.albedo_index], vec2(hit.u, 1.0 - hit.v));
+			throughput *= texture_colour.rgb * material.colour;
+		} else {
+			throughput *= material.colour; // mix(material.colour, material.specular_colour, do_specular);
+		}
 	}
 	
 	return colour;
