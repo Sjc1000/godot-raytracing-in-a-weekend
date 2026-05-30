@@ -15,20 +15,18 @@ func _ready() -> void:
 
 func set_object_uniforms():
 	var world := get_world_data()
-	print(world)
+	#print(world)
 	shader.set_shader_parameter("object_count", world.objects.size())
 	shader.set_shader_parameter("objects", world.objects)
-	shader.set_shader_parameter("spheres", world.spheres)
-	shader.set_shader_parameter("planes", world.planes)
+	shader.set_shader_parameter("data", world.data)
 	shader.set_shader_parameter("aabbs", world.aabbs)
-	shader.set_shader_parameter("textures", world.textures)
-	#shader.set_shader_parameter("boxes", world.boxes)
 	
 	shader.set_shader_parameter("colours", world.colours)
 	shader.set_shader_parameter("emission_colours", world.emission_colours)
 	shader.set_shader_parameter("emission_strengths", world.emission_strengths)
 	shader.set_shader_parameter("percent_specular", world.percent_specular)
 	shader.set_shader_parameter("roughness", world.roughness)
+	shader.set_shader_parameter("textures", world.textures)
 
 
 func get_world_data() -> WorldData:
@@ -121,67 +119,67 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	#var bottom_q: Vector3 = bbl
 	var bottom_u: Vector3 = bbr - bbl
 	var bottom_v: Vector3 = bfl - bbl
-	var object_index: int = world.planes.size()
-	world.planes.push_back(bbl)
-	world.planes.push_back(bottom_u)
-	world.planes.push_back(bottom_v)
+	var object_index: int = world.data.size()
+	world.pack_vec3(bbl)
+	world.pack_vec3(bottom_u)
+	world.pack_vec3(bottom_v)
 	set_object_data(world, kind, object_index, data.material)
 	
 	# Back
 	#var back_q: Vector3 = bbr
 	var back_u: Vector3 = bbl - bbr
 	var back_v: Vector3 = tbr - bbr
-	object_index += 3
-	world.planes.push_back(bbr)
-	world.planes.push_back(back_u)
-	world.planes.push_back(back_v)
+	object_index += 9
+	world.pack_vec3(bbr)
+	world.pack_vec3(back_u)
+	world.pack_vec3(back_v)
 	set_object_data(world, kind, object_index, data.material)
 	
 	# Right
 	#var right_q: Vector3 = bfr
 	var right_u: Vector3 = bbr - bfr
 	var right_v: Vector3 = tfr - bfr
-	object_index += 3
-	world.planes.push_back(bfr)
-	world.planes.push_back(right_u)
-	world.planes.push_back(right_v)
+	object_index += 9
+	world.pack_vec3(bfr)
+	world.pack_vec3(right_u)
+	world.pack_vec3(right_v)
 	set_object_data(world, kind, object_index, data.material)
 	
 	# Front
 	#var front_q: Vector3 = bfl
 	var front_u: Vector3 = bfr - bfl
 	var front_v: Vector3 = tfl - bfl
-	object_index += 3
-	world.planes.push_back(bfl)
-	world.planes.push_back(front_u)
-	world.planes.push_back(front_v)
+	object_index += 9
+	world.pack_vec3(bfl)
+	world.pack_vec3(front_u)
+	world.pack_vec3(front_v)
 	set_object_data(world, kind, object_index, data.material)
 	
 	# Left
 	#var left_q: Vector3 = bbl
 	var left_u: Vector3 = bfl - bbl
 	var left_v: Vector3 = tbl - bbl
-	object_index += 3
-	world.planes.push_back(bbl)
-	world.planes.push_back(left_u)
-	world.planes.push_back(left_v)
+	object_index += 9
+	world.pack_vec3(bbl)
+	world.pack_vec3(left_u)
+	world.pack_vec3(left_v)
 	set_object_data(world, kind, object_index, data.material)
 	
 	# Top
 	#var top_q: Vector3 = tfl
 	var top_u: Vector3 = tfr - tfl
 	var top_v: Vector3 = tbl - tfl
-	object_index += 3
-	world.planes.push_back(tfl)
-	world.planes.push_back(top_u)
-	world.planes.push_back(top_v)
+	object_index += 9
+	world.pack_vec3(tfl)
+	world.pack_vec3(top_u)
+	world.pack_vec3(top_v)
 	set_object_data(world, kind, object_index, data.material)
 
 
 func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: PlaneMesh) -> void:
 	set_bounding_box_data(world_data, instance, 1)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Plane
-	var object_index: int = world_data.planes.size()
+	var object_index: int = world_data.data.size()
 	#var material_index: int = set_material_data(world_data, data.material)
 	var size: Vector2 = data.size
 	var half_size: Vector2 = size / 2.0
@@ -201,18 +199,19 @@ func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: Plane
 	# Direction to top left
 	var v: Vector3 = instance.to_global(Vector3(-half_size.x, +half_size.y, 0.0)) - q
 	
-	world_data.planes.push_back(q)
-	world_data.planes.push_back(u)
-	world_data.planes.push_back(v)
+	world_data.pack_vec3(q)
+	world_data.pack_vec3(u)
+	world_data.pack_vec3(v)
 	set_object_data(world_data, kind, object_index, data.material)
 
 
 func set_sphere_data(world_data: WorldData, instance: MeshInstance3D, data: SphereMesh) -> void:
 	set_bounding_box_data(world_data, instance, 1)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Sphere
-	var object_index: int = world_data.spheres.size()
+	var object_index: int = world_data.data.size()
 	set_object_data(world_data, kind, object_index, data.material)
-	world_data.spheres.push_back(Vector4(instance.global_position.x, instance.global_position.y, instance.global_position.z, data.radius))
+	world_data.pack_vec3(instance.global_position)
+	world_data.data.push_back(data.radius)
 
 
 func set_object_data(world_data: WorldData, kind: WorldData.ObjectKind, object_index: int, material: StandardMaterial3D) -> void:

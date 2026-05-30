@@ -12,9 +12,8 @@ enum ObjectKind {
 @export var objects: Array[int]
 
 # Object Data
-@export var spheres: Array[Vector4]
+@export var data: PackedFloat64Array
 
-@export var planes: Array[Vector3]
 
 # [x_min, x_max, y_min, y_max, z_min, z_max, ...]
 @export var aabbs: Array[float]
@@ -33,6 +32,15 @@ enum ObjectKind {
 
 var visited_materials: Dictionary[StandardMaterial3D, int]
 var visited_textures: Dictionary[Texture2D, int]
+
+var data_count: int = 0
+
+
+func pack_vec3(v: Vector3) -> void:
+	data.push_back(v.x)
+	data.push_back(v.y)
+	data.push_back(v.z)
+
 
 func push_object(kind: ObjectKind, index: int, material_index: int, albedo_texture_index: int):
 	objects.push_back(kind)

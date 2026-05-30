@@ -16,21 +16,20 @@ const int OBJECT_AABB = 2;
 const int MAX_OBJECT_COUNT = 256;
 const int MAX_TEXTURE_COUNT = 64;
 
-// [(position, radius), ...]
-uniform vec4 spheres[MAX_OBJECT_COUNT];
+// (object_kind, object_index, material_index, albedo_texture_index)
+uniform int objects[MAX_OBJECT_COUNT * 4];
 
-// These values are packed into a flat array.
-// [q, u, v, ...]
-uniform vec3 planes[MAX_OBJECT_COUNT * 3];
+uniform int object_count;
+
+
+// Spheres: [position.x, position.y, position.z, radius, ...]
+uniform float data[MAX_OBJECT_COUNT];
+
 
 // [xmin, xmax, ymin, ymax, zmin, zmax, ...]
 uniform float aabbs[MAX_OBJECT_COUNT * 6];
 
 
-// (object_kind, object_index, material_index, albedo_texture_index)
-uniform int objects[MAX_OBJECT_COUNT * 4];
-
-uniform int object_count;
 
 uniform vec3 colours[MAX_TEXTURE_COUNT];
 uniform vec3 emission_colours[MAX_TEXTURE_COUNT];
@@ -74,6 +73,32 @@ struct Camera {
 struct DebugInfo {
 	int aabb_intersections;
 };
+
+struct Sphere {
+	vec3 center;
+	float radius;
+};
+
+struct Plane {
+	vec3 q;
+	vec3 u;
+	vec3 v;
+};
+
+Sphere unpack_sphere(int i) {
+	Sphere sphere;
+	sphere.center = vec3(data[i], data[i + 1], data[i + 2]);
+	sphere.radius = data[i + 3];
+	return sphere;
+}
+
+Plane unpack_plane(int i) {
+	Plane plane;
+	plane.q = vec3(data[i], data[i + 1], data[i + 2]);
+	plane.u = vec3(data[i + 3], data[i + 4], data[i + 5]);
+	plane.v = vec3(data[i + 6], data[i + 7], data[i + 8]);
+	return plane;
+}
 
 
 mat3 TBN(vec3 N) {
@@ -134,11 +159,11 @@ void set_sphere_uv(inout HitRecord hit, vec3 point) {
 	hit.v = theta / PI;
 }
 
-bool hit_sphere(vec3 center, float radius, Ray ray, Interval interval, inout HitRecord hit) {
-	vec3 oc = center - ray.origin;
+bool hit_sphere(Sphere sphere, Ray ray, Interval interval, inout HitRecord hit) {
+	vec3 oc = sphere.center - ray.origin;
 	float a = length_squared(ray.direction);
 	float h = dot(ray.direction, oc);
-	float c = length_squared(oc) - radius * radius;
+	float c = length_squared(oc) - sphere.radius * sphere.radius;
 	float discriminant = h * h - a * c;
 	
 	if (discriminant < 0.0) {
@@ -156,7 +181,7 @@ bool hit_sphere(vec3 center, float radius, Ray ray, Interval interval, inout Hit
 	
 	hit.t = root;
 	hit.point = at(ray, hit.t);
-	vec3 outward_normal = (hit.point - center) / radius;
+	vec3 outward_normal = (hit.point - sphere.center) / sphere.radius;
 	set_face_normal(hit, ray, outward_normal);
 	set_sphere_uv(hit, outward_normal);
 	return true;
@@ -185,7 +210,7 @@ bool plane_is_interior(float a, float b, inout HitRecord hit) {
 	return true;
 }
 
-bool hit_plane(vec3 q, vec3 u, vec3 v, vec3 w, vec3 normal, float d, Ray ray, Interval interval, inout HitRecord hit) {
+bool hit_plane(Plane plane, vec3 w, vec3 normal, float d, Ray ray, Interval interval, inout HitRecord hit) {
 	float denom = dot(normal, ray.direction);
 	
 	if (abs(denom) < 1e-8) {
@@ -198,9 +223,9 @@ bool hit_plane(vec3 q, vec3 u, vec3 v, vec3 w, vec3 normal, float d, Ray ray, In
 	}
 	
 	vec3 intersection = at(ray, t);
-	vec3 planar_hit_vector = intersection - q;
-	float alpha = dot(w, cross(planar_hit_vector, v));
-	float beta = dot(w, cross(u, planar_hit_vector));
+	vec3 planar_hit_vector = intersection - plane.q;
+	float alpha = dot(w, cross(planar_hit_vector, plane.v));
+	float beta = dot(w, cross(plane.u, planar_hit_vector));
 	
 	if (!plane_is_interior(alpha, beta, hit)) {
 		return false;
@@ -282,9 +307,8 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 				}
 				break;
 			case OBJECT_SPHERE:
-				vec3 center = spheres[data_ind].xyz;
-				float radius = spheres[data_ind].w;
-				if (hit_sphere(center, radius, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
+				Sphere sphere = unpack_sphere(data_ind);
+				if (hit_sphere(sphere, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
 					hit_anything = true;
 					closest_so_far = temp_rec.t;
 					hit = temp_rec;
@@ -292,14 +316,15 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 				}
 				break;
 			case OBJECT_PLANE:
-				vec3 q = planes[data_ind];
-				vec3 u = planes[data_ind + 1];
-				vec3 v = planes[data_ind + 2];
-				vec3 n = cross(u, v);
+				Plane plane = unpack_plane(data_ind);
+				//vec3 q = planes[data_ind];
+				//vec3 u = planes[data_ind + 1];
+				//vec3 v = planes[data_ind + 2];
+				vec3 n = cross(plane.u, plane.v);
 				vec3 normal = normalize(n);
 				vec3 w = n / dot(n, n);
-				float d = dot(normal, q);
-				if (hit_plane(q, u, v, w, normal, d, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
+				float d = dot(normal, plane.q);
+				if (hit_plane(plane, w, normal, d, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
 					hit_anything = true;
 					closest_so_far = temp_rec.t;
 					hit = temp_rec;
