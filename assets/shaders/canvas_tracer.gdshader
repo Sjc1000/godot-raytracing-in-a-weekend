@@ -3,43 +3,11 @@ shader_type canvas_item;
 #include "ray.gdshaderinc"
 #include "interval.gdshaderinc"
 #include "rand.gdshaderinc"
+#include "world_data.gdshaderinc"
 
 const int MAX_BOUNCE = 1;
 const float RAY_POS_NORMAL_NUDGE = 0.01;
 const float ENVIRONMENT_STRENGTH = 0.7;
-
-// Objects
-const int OBJECT_SPHERE = 0;
-const int OBJECT_PLANE = 1;
-const int OBJECT_AABB = 2;
-
-const int MAX_OBJECT_COUNT = 256;
-const int MAX_TEXTURE_COUNT = 64;
-
-// (object_kind, object_index, material_index, albedo_texture_index)
-uniform int objects[MAX_OBJECT_COUNT * 4];
-
-uniform int object_count;
-
-
-// Spheres: [position.x, position.y, position.z, radius, ...]
-uniform float data[MAX_OBJECT_COUNT];
-
-
-// [xmin, xmax, ymin, ymax, zmin, zmax, ...]
-uniform float aabbs[MAX_OBJECT_COUNT * 6];
-
-
-
-uniform vec3 colours[MAX_TEXTURE_COUNT];
-uniform vec3 emission_colours[MAX_TEXTURE_COUNT];
-uniform float emission_strengths[MAX_TEXTURE_COUNT];
-
-uniform float percent_specular[MAX_TEXTURE_COUNT];
-uniform float roughness[MAX_TEXTURE_COUNT];
-//uniform vec3 specular_colour[MAX_OBJECT_COUNT];
-
-uniform sampler2D textures[MAX_TEXTURE_COUNT] : source_color;
 
 
 uniform vec3 camera_position = vec3(0.0, 0.0, 4.0);
@@ -74,31 +42,6 @@ struct DebugInfo {
 	int aabb_intersections;
 };
 
-struct Sphere {
-	vec3 center;
-	float radius;
-};
-
-struct Plane {
-	vec3 q;
-	vec3 u;
-	vec3 v;
-};
-
-Sphere unpack_sphere(int i) {
-	Sphere sphere;
-	sphere.center = vec3(data[i], data[i + 1], data[i + 2]);
-	sphere.radius = data[i + 3];
-	return sphere;
-}
-
-Plane unpack_plane(int i) {
-	Plane plane;
-	plane.q = vec3(data[i], data[i + 1], data[i + 2]);
-	plane.u = vec3(data[i + 3], data[i + 4], data[i + 5]);
-	plane.v = vec3(data[i + 6], data[i + 7], data[i + 8]);
-	return plane;
-}
 
 
 mat3 TBN(vec3 N) {
@@ -210,7 +153,11 @@ bool plane_is_interior(float a, float b, inout HitRecord hit) {
 	return true;
 }
 
-bool hit_plane(Plane plane, vec3 w, vec3 normal, float d, Ray ray, Interval interval, inout HitRecord hit) {
+bool hit_plane(Plane plane, Ray ray, Interval interval, inout HitRecord hit) {
+	vec3 n = cross(plane.u, plane.v);
+	vec3 normal = normalize(n);
+	vec3 w = n / dot(n, n);
+	float d = dot(normal, plane.q);
 	float denom = dot(normal, ray.direction);
 	
 	if (abs(denom) < 1e-8) {
@@ -317,14 +264,7 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 				break;
 			case OBJECT_PLANE:
 				Plane plane = unpack_plane(data_ind);
-				//vec3 q = planes[data_ind];
-				//vec3 u = planes[data_ind + 1];
-				//vec3 v = planes[data_ind + 2];
-				vec3 n = cross(plane.u, plane.v);
-				vec3 normal = normalize(n);
-				vec3 w = n / dot(n, n);
-				float d = dot(normal, plane.q);
-				if (hit_plane(plane, w, normal, d, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
+				if (hit_plane(plane, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
 					hit_anything = true;
 					closest_so_far = temp_rec.t;
 					hit = temp_rec;
