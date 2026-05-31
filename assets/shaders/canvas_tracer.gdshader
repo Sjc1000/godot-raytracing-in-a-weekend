@@ -5,9 +5,9 @@ shader_type canvas_item;
 #include "rand.gdshaderinc"
 #include "world_data.gdshaderinc"
 
-const int MAX_BOUNCE = 1;
+const int MAX_BOUNCE = 3;
 const float RAY_POS_NORMAL_NUDGE = 0.01;
-const float ENVIRONMENT_STRENGTH = 0.7;
+const float ENVIRONMENT_STRENGTH = 0.33;
 
 
 uniform vec3 camera_position = vec3(0.0, 0.0, 4.0);
@@ -131,26 +131,24 @@ bool hit_sphere(Sphere sphere, Ray ray, Interval interval, inout HitRecord hit) 
 }
 
 
-bool plane_is_interior(float a, float b, inout HitRecord hit) {
+bool plane_is_interior(float a, float b) {
 	Interval unit_interval = Interval(0.0, 1.0);
 	
 	if (!interval_contains(unit_interval, a) || !interval_contains(unit_interval, b)) {
 		return false;
 	}
 	
-	// Tris
-	//if (!(a > 0.0 && b > 0.0 && a + b < 1.0)) {
-		//return false;
-	//}
-	
 	// TODO: Use this in another primitive
 	//if ((a > 0.2 && a < 0.8) && (b > 0.2 && b < 0.8)) {
 		//return false;
 	//}
 	
-	hit.u = a;
-	hit.v = b;
+
 	return true;
+}
+
+bool tri_is_interior(float a, float b) {
+	return (a > 0.0 && b > 0.0 && a + b < 1.0);
 }
 
 bool hit_plane(Plane plane, Ray ray, Interval interval, inout HitRecord hit) {
@@ -174,11 +172,49 @@ bool hit_plane(Plane plane, Ray ray, Interval interval, inout HitRecord hit) {
 	float alpha = dot(w, cross(planar_hit_vector, plane.v));
 	float beta = dot(w, cross(plane.u, planar_hit_vector));
 	
-	if (!plane_is_interior(alpha, beta, hit)) {
+	if (!plane_is_interior(alpha, beta)) {
 		return false;
 	}
 	
 	hit.t = t;
+	hit.point = intersection;
+	hit.u = alpha;
+	hit.v = beta;
+	set_face_normal(hit, ray, normal);
+	return true;
+}
+
+bool hit_tri(Plane plane, Ray ray, Interval interval, inout HitRecord hit) {
+	vec3 n = cross(plane.u, plane.v);
+	vec3 normal = normalize(n);
+	vec3 w = n / dot(n, n);
+	float d = dot(normal, plane.q);
+	float denom = dot(normal, ray.direction);
+	
+	if (abs(denom) < 1e-8) {
+		return false;
+	}
+	
+	float t = (d - dot(normal, ray.origin)) / denom;
+	if (!interval_contains(interval, t)) {
+		return false;
+	}
+	
+	vec3 intersection = at(ray, t);
+	vec3 planar_hit_vector = intersection - plane.q;
+	float alpha = dot(w, cross(planar_hit_vector, plane.v));
+	float beta = dot(w, cross(plane.u, planar_hit_vector));
+	
+	if (!plane_is_interior(alpha, beta)) {
+		return false;
+	}
+	if (!tri_is_interior(alpha, beta)) {
+		return false;
+	}
+	
+	hit.t = t;
+	hit.u = alpha;
+	hit.v = beta;
 	hit.point = intersection;
 	set_face_normal(hit, ray, normal);
 	return true;
@@ -207,9 +243,26 @@ bool hit_aabb(Interval axis[3], Ray ray, Interval interval, inout HitRecord hit)
 			return false;
 		}
 	}
-	//hit.t = interval.tmin;
-	//hit.point = at(ray, hit.t);
 	return true;
+}
+
+
+bool hit_triangle_list(int index, int count, Ray ray, Interval interval, inout HitRecord hit) {
+	bool hit_anything = false;
+	float closest_so_far = interval.tmax;
+	HitRecord temp_rec;
+	
+	for (int i = 0; i < count; i++) {
+		Plane triplane = unpack_plane(index);
+		Interval closest = Interval(interval.tmin, closest_so_far);
+		if (hit_tri(triplane, ray, closest, temp_rec)) {
+			hit_anything = true;
+			closest_so_far = temp_rec.t;
+			hit = temp_rec;
+		}
+		index += 9;
+	}
+	return hit_anything;
 }
 
 
@@ -230,16 +283,18 @@ Material material_from_index(int index, int albedo_texture) {
 	return material;
 }
 
+
 bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 	bool hit_anything = false;
 	float closest_so_far = interval.tmax;
 	HitRecord temp_rec;
 	
-	for (int i = 0; i < object_count; i += 4) {
+	for (int i = 0; i < object_count; i += 5) {
 		int kind = objects[i];
 		int data_ind = objects[i + 1];
-		int material_ind = objects[i + 2];
-		int albedo_texture_ind = objects[i + 3];
+		int data_count = objects[i + 2];
+		int material_ind = objects[i + 3];
+		int albedo_texture_ind = objects[i + 4];
 		
 		switch (kind) {
 			case OBJECT_AABB:
@@ -250,7 +305,7 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 				};
 				int children_count = material_ind;
 				if (!hit_aabb(axis, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
-					i += material_ind * 4;
+					i += material_ind * 5;
 				}
 				break;
 			case OBJECT_SPHERE:
@@ -265,6 +320,15 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 			case OBJECT_PLANE:
 				Plane plane = unpack_plane(data_ind);
 				if (hit_plane(plane, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
+					hit_anything = true;
+					closest_so_far = temp_rec.t;
+					hit = temp_rec;
+					hit.material = material_from_index(material_ind, albedo_texture_ind);
+				}
+				break;
+			case OBJECT_TRIANGLE_LIST:
+				Interval closest = Interval(interval.tmin, closest_so_far);
+				if (hit_triangle_list(data_ind, data_count, ray, closest, temp_rec)) {
 					hit_anything = true;
 					closest_so_far = temp_rec.t;
 					hit = temp_rec;

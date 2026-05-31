@@ -53,7 +53,34 @@ func set_object_uniform(world: WorldData, instance: MeshInstance3D):
 	elif mesh is BoxMesh:
 		set_box_data(world, instance, mesh)
 	else:
-		push_warning("Unsupported mesh type: ", mesh)
+		#var triangles := mesh.get_faces()
+		set_triangle_data(world, instance, mesh)
+		#push_warning("Unsupported mesh type: ", mesh)
+
+
+func set_triangle_data(world: WorldData, instance: MeshInstance3D, data: Mesh) -> void:
+	set_bounding_box_data(world, instance, 1)
+	var kind := WorldData.ObjectKind.TriangleList
+	var object_index := world.data_size
+	var faces := data.get_faces()
+	var data_count := 0
+	
+	#for i in faces.size() / 3:
+	var size := faces.size()
+	var i := 0
+	
+	while i < size:
+		var q := instance.to_global(faces[i])
+		var u := instance.to_global(faces[i + 1]) - q
+		var v := instance.to_global(faces[i + 2]) - q
+		world.pack_vec3(q)
+		world.pack_vec3(u)
+		world.pack_vec3(v)
+		data_count += 1
+		i += 3
+
+	
+	set_object_data(world, kind, object_index, data_count, instance.mesh.material)
 
 
 func set_bounding_box_data(world: WorldData, instance: VisualInstance3D, children_size: int) -> void:
@@ -91,7 +118,7 @@ func set_bounding_box_data(world: WorldData, instance: VisualInstance3D, childre
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.BoundingBox
 	var object_index: int = world.aabbs.size()
 	world.push_aabb(x_min, x_max, y_min, y_max, z_min, z_max)
-	world.push_object(kind, object_index, children_size, -1)
+	world.push_object(kind, object_index, 1, children_size, -1)
 
 
 func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> void:
@@ -119,67 +146,67 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	#var bottom_q: Vector3 = bbl
 	var bottom_u: Vector3 = bbr - bbl
 	var bottom_v: Vector3 = bfl - bbl
-	var object_index: int = world.data.size()
+	var object_index: int = world.data_size
 	world.pack_vec3(bbl)
 	world.pack_vec3(bottom_u)
 	world.pack_vec3(bottom_v)
-	set_object_data(world, kind, object_index, data.material)
+	set_object_data(world, kind, object_index, 1, data.material)
 	
 	# Back
 	#var back_q: Vector3 = bbr
 	var back_u: Vector3 = bbl - bbr
 	var back_v: Vector3 = tbr - bbr
-	object_index += 9
+	object_index = world.data_size
 	world.pack_vec3(bbr)
 	world.pack_vec3(back_u)
 	world.pack_vec3(back_v)
-	set_object_data(world, kind, object_index, data.material)
+	set_object_data(world, kind, object_index, 1, data.material)
 	
 	# Right
 	#var right_q: Vector3 = bfr
 	var right_u: Vector3 = bbr - bfr
 	var right_v: Vector3 = tfr - bfr
-	object_index += 9
+	object_index = world.data_size
 	world.pack_vec3(bfr)
 	world.pack_vec3(right_u)
 	world.pack_vec3(right_v)
-	set_object_data(world, kind, object_index, data.material)
+	set_object_data(world, kind, object_index, 1, data.material)
 	
 	# Front
 	#var front_q: Vector3 = bfl
 	var front_u: Vector3 = bfr - bfl
 	var front_v: Vector3 = tfl - bfl
-	object_index += 9
+	object_index = world.data_size
 	world.pack_vec3(bfl)
 	world.pack_vec3(front_u)
 	world.pack_vec3(front_v)
-	set_object_data(world, kind, object_index, data.material)
+	set_object_data(world, kind, object_index, 1, data.material)
 	
 	# Left
 	#var left_q: Vector3 = bbl
 	var left_u: Vector3 = bfl - bbl
 	var left_v: Vector3 = tbl - bbl
-	object_index += 9
+	object_index = world.data_size
 	world.pack_vec3(bbl)
 	world.pack_vec3(left_u)
 	world.pack_vec3(left_v)
-	set_object_data(world, kind, object_index, data.material)
+	set_object_data(world, kind, object_index, 1, data.material)
 	
 	# Top
 	#var top_q: Vector3 = tfl
 	var top_u: Vector3 = tfr - tfl
 	var top_v: Vector3 = tbl - tfl
-	object_index += 9
+	object_index = world.data_size
 	world.pack_vec3(tfl)
 	world.pack_vec3(top_u)
 	world.pack_vec3(top_v)
-	set_object_data(world, kind, object_index, data.material)
+	set_object_data(world, kind, object_index, 1, data.material)
 
 
 func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: PlaneMesh) -> void:
 	set_bounding_box_data(world_data, instance, 1)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Plane
-	var object_index: int = world_data.data.size()
+	var object_index: int = world_data.data_size
 	#var material_index: int = set_material_data(world_data, data.material)
 	var size: Vector2 = data.size
 	var half_size: Vector2 = size / 2.0
@@ -202,19 +229,19 @@ func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: Plane
 	world_data.pack_vec3(q)
 	world_data.pack_vec3(u)
 	world_data.pack_vec3(v)
-	set_object_data(world_data, kind, object_index, data.material)
+	set_object_data(world_data, kind, object_index, 1, data.material)
 
 
 func set_sphere_data(world_data: WorldData, instance: MeshInstance3D, data: SphereMesh) -> void:
 	set_bounding_box_data(world_data, instance, 1)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Sphere
-	var object_index: int = world_data.data.size()
-	set_object_data(world_data, kind, object_index, data.material)
+	var object_index: int = world_data.data_size
+	set_object_data(world_data, kind, object_index, 1, data.material)
 	world_data.pack_vec3(instance.global_position)
-	world_data.data.push_back(data.radius)
+	world_data.pack_float(data.radius)
 
 
-func set_object_data(world_data: WorldData, kind: WorldData.ObjectKind, object_index: int, material: StandardMaterial3D) -> void:
+func set_object_data(world_data: WorldData, kind: WorldData.ObjectKind, object_index: int, data_count: int, material: StandardMaterial3D) -> void:
 	if material == null:
 		material = StandardMaterial3D.new()
 	
@@ -243,4 +270,4 @@ func set_object_data(world_data: WorldData, kind: WorldData.ObjectKind, object_i
 		
 		world_data.visited_materials.set(material, material_index)
 	
-	world_data.push_object(kind, object_index, material_index, albedo_texture)
+	world_data.push_object(kind, object_index, data_count, material_index, albedo_texture)

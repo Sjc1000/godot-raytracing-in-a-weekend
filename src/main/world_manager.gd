@@ -1,5 +1,5 @@
 extends Node3D
-
+class_name WorldManager
 
 @export var scene_anchor: Node3D
 @export var ui_anchor: PanelContainer
@@ -22,7 +22,8 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_render_world"):
 		world_enabled = not world_enabled
 
-
+func get_active_scene() -> Node3D:
+	return scene_anchor.get_child(0)
 
 func update_world() -> void:
 	#print("enabled: ", world_enabled)

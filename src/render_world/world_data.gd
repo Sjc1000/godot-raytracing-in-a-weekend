@@ -5,6 +5,7 @@ enum ObjectKind {
 	Sphere = 0,
 	Plane = 1,
 	BoundingBox = 2,
+	TriangleList = 3,
 }
 
 
@@ -33,18 +34,25 @@ enum ObjectKind {
 var visited_materials: Dictionary[StandardMaterial3D, int]
 var visited_textures: Dictionary[Texture2D, int]
 
-var data_count: int = 0
+var data_size: int = 0
 
 
 func pack_vec3(v: Vector3) -> void:
 	data.push_back(v.x)
 	data.push_back(v.y)
 	data.push_back(v.z)
+	data_size += 3
 
 
-func push_object(kind: ObjectKind, index: int, material_index: int, albedo_texture_index: int):
+func pack_float(v: float) -> void:
+	data.push_back(v)
+	data_size += 1
+
+
+func push_object(kind: ObjectKind, index: int, data_count: int, material_index: int, albedo_texture_index: int):
 	objects.push_back(kind)
 	objects.push_back(index)
+	objects.push_back(data_count)
 	objects.push_back(material_index)
 	objects.push_back(albedo_texture_index)
 

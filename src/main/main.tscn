@@ -20,7 +20,7 @@ render_world = NodePath("UiAnchor/RenderWorld")
 unique_name_in_owner = true
 process_mode = 4
 
-[node name="DevScene" parent="WorldManager/SceneAnchor" unique_id=746293869 instance=ExtResource("2_jkpqq")]
+[node name="DevScene" parent="WorldManager/SceneAnchor" unique_id=1847696184 instance=ExtResource("2_jkpqq")]
 
 [node name="UiAnchor" type="PanelContainer" parent="WorldManager" unique_id=772915238]
 unique_name_in_owner = true
@@ -49,10 +49,11 @@ mouse_filter = 1
 [node name="object_information" parent="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" index="1" unique_id=631112924 node_paths=PackedStringArray("scene_anchor")]
 scene_anchor = NodePath("../../../../../SceneAnchor")
 
-[node name="Ui" parent="WorldManager/UiAnchor" unique_id=1333882891 node_paths=PackedStringArray("raytrace_viewport") instance=ExtResource("2_djufw")]
+[node name="Ui" parent="WorldManager/UiAnchor" unique_id=1333882891 node_paths=PackedStringArray("raytrace_viewport", "world_manager") instance=ExtResource("2_djufw")]
 unique_name_in_owner = true
 layout_mode = 2
 raytrace_viewport = NodePath("../RenderWorld/SubViewport")
+world_manager = NodePath("../..")
 
 [connection signal="visibility_changed" from="WorldManager/UiAnchor/RenderWorld" to="WorldManager/UiAnchor/RenderWorld" method="_on_visibility_changed"]
 [connection signal="visibility_changed" from="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" to="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" method="_on_visibility_changed"]

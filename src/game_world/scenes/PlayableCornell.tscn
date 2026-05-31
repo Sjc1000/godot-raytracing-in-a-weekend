@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dosj1epw824w5"]
 
 [ext_resource type="PackedScene" uid="uid://lrgji3d2xdfg" path="res://src/game_world/controllers/basic/player.tscn" id="1_5qrpl"]
-[ext_resource type="Script" uid="uid://dkhucupsj66ol" path="res://src/game_world/controllers/basic/player.gd" id="2_oehw5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3s6yk"]
 metallic = 1.0
@@ -194,12 +193,11 @@ material = SubResource("StandardMaterial3D_xgkeo")
 radius = 1.5
 height = 3.0
 
-[node name="DevScene" type="Node3D" unique_id=1847696184]
+[node name="PlayableCornell" type="Node3D" unique_id=1847696184]
 transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.9999939, -0.0010153984, 1.6963656e-06, 0.0010153984, 0.99999946, 0, 0, 0)
 
 [node name="Player" parent="." unique_id=1604476955 instance=ExtResource("1_5qrpl")]
 transform = Transform3D(0.9671692, 0.006696071, 0.25404707, -0.0069589945, 0.99997634, 0.00013624871, -0.25403997, -0.0018996865, 0.9671923, 1.0985552, -1.6989647, 36.064873)
-script = ExtResource("2_oehw5")
 
 [node name="Camera3D" parent="Player/HGimbal/VGimbal" parent_id_path=PackedInt32Array(1604476955, 1751187373) index="0" unique_id=1319838986]
 transform = Transform3D(0.9999999, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.9999999, 0, 0, 0)
