@@ -7,7 +7,7 @@ shader_type canvas_item;
 
 const int MAX_BOUNCE = 3;
 const float RAY_POS_NORMAL_NUDGE = 0.01;
-const float ENVIRONMENT_STRENGTH = 0.33;
+//const float ENVIRONMENT_STRENGTH = 0.33;
 
 
 uniform vec3 camera_position = vec3(0.0, 0.0, 4.0);
@@ -18,10 +18,13 @@ uniform float camera_focus = 2.0;
 uniform float camera_aperture = 0.005;
 uniform float camera_exposure = 1.6;
 uniform float camera_gamma = 2.2;
-uniform float light_quality = 0.2;
+//uniform float light_quality = 0.2;
 
 
 uniform float frame = 1.0;
+uniform float sky_energy = 1.0;
+uniform vec3 sky_bottom_colour = vec3(1.0, 1.0, 1.0);
+uniform vec3 sky_top_colour = vec3(0.5, 0.7, 1.0);
 
 
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture;
@@ -347,7 +350,7 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 vec3 environment_light(Ray ray) {
 	vec3 unit_direction = normalize(ray.direction);
 	float a = 0.5 * (unit_direction.y + 1.0);
-	return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0);
+	return (1.0 - a) * sky_bottom_colour + a * sky_top_colour;
 }
 
 vec3 ray_colour(inout Random rand, Ray ray) {
@@ -359,7 +362,7 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 		Interval interval = interval_default();
 		
 		if (!hit_world(ray, interval, hit)) {
-			colour += environment_light(ray) * throughput * ENVIRONMENT_STRENGTH;
+			colour += environment_light(ray) * throughput * sky_energy;
 			break;
 		}
 		

@@ -47,6 +47,9 @@ rings = 8
 ring_segments = 4
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
+sky_top_color = Color(0, 0, 0.36078432, 1)
+ground_bottom_color = Color(0, 1, 1, 1)
+energy_multiplier = 0.3
 
 [sub_resource type="Sky" id="Sky_jkpqq"]
 sky_material = SubResource("ProceduralSkyMaterial_4ae0v")

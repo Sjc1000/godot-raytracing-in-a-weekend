@@ -25,7 +25,7 @@ func _on_snapshot_pressed() -> void:
 		user_data.make_dir_recursive(path)
 	
 	var time := int(Time.get_unix_time_from_system())
-	img.save_png("user://%s/snapshot_%d.png" % [path, time])
+	img.save_png("user://%s/%d.png" % [path, time])
 
 
 func _on_control_world_pressed() -> void:

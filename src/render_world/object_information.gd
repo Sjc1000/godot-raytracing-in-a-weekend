@@ -21,6 +21,10 @@ func set_object_uniforms():
 	shader.set_shader_parameter("data", world.data)
 	shader.set_shader_parameter("aabbs", world.aabbs)
 	
+	shader.set_shader_parameter("sky_bottom_colour", world.sky_bottom_colour)
+	shader.set_shader_parameter("sky_top_colour", world.sky_top_colour)
+	shader.set_shader_parameter("sky_energy", world.sky_energy)
+	
 	shader.set_shader_parameter("colours", world.colours)
 	shader.set_shader_parameter("emission_colours", world.emission_colours)
 	shader.set_shader_parameter("emission_strengths", world.emission_strengths)
@@ -39,8 +43,18 @@ func walk_world_recursive(world: WorldData, node: Node3D) -> void:
 		if obj is MeshInstance3D:
 			set_object_uniform(world, obj)
 		
+		if obj is WorldEnvironment:
+			set_sky(world, obj)
+		
 		if obj is Node3D:
 			walk_world_recursive(world, obj)
+
+func set_sky(world: WorldData, environment: WorldEnvironment) -> void:
+	var sky: Sky = environment.environment.sky
+	var sky_material: ProceduralSkyMaterial = sky.sky_material
+	world.sky_energy = sky_material.energy_multiplier
+	world.sky_bottom_colour = sky_material.ground_bottom_color
+	world.sky_top_colour = sky_material.sky_top_color
 
 
 func set_object_uniform(world: WorldData, instance: MeshInstance3D):

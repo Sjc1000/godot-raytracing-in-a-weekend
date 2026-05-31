@@ -167,6 +167,8 @@ size = Vector2(15, 5)
 orientation = 2
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
+sky_top_color = Color(0.3006397, 0.45001137, 0.6833302, 1)
+energy_multiplier = 0.2
 
 [sub_resource type="Sky" id="Sky_jkpqq"]
 sky_material = SubResource("ProceduralSkyMaterial_4ae0v")

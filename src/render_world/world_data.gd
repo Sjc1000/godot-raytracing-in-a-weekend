@@ -31,6 +31,10 @@ enum ObjectKind {
 
 @export var textures: Array[Texture2D]
 
+@export var sky_energy: float = 1.0
+@export var sky_top_colour: Color
+@export var sky_bottom_colour: Color
+
 var visited_materials: Dictionary[StandardMaterial3D, int]
 var visited_textures: Dictionary[Texture2D, int]
 
