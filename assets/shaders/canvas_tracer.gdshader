@@ -4,8 +4,9 @@ shader_type canvas_item;
 #include "interval.gdshaderinc"
 #include "rand.gdshaderinc"
 #include "world_data.gdshaderinc"
+#include "colours.gdshaderinc"
 
-const int MAX_BOUNCE = 3;
+const int MAX_BOUNCE = 2;
 const float RAY_POS_NORMAL_NUDGE = 0.01;
 //const float ENVIRONMENT_STRENGTH = 0.33;
 
@@ -423,11 +424,8 @@ void fragment() {
 	float pixradius = 0.5 * min(SCREEN_PIXEL_SIZE.x, SCREEN_PIXEL_SIZE.y);
 
 	vec3 colour = sample(cam, uv, vec3(1.0), pixradius, rand);
-	//colour = pow(colour, vec3(1.0 / camera_gamma));
-	//colour = clamp(colour, 0.0, 1.0);
-	
-	vec3 old = texture(SCREEN_TEXTURE, SCREEN_UV).rgb;
-	vec3 mixed = mix(old, colour, 1.0 / max(1.0, frame));
-	
+	vec3 old = srgb_to_linear(texture(SCREEN_TEXTURE, SCREEN_UV).rgb);
+	vec3 mixed = linear_to_srgb(mix(old, colour, 1.0 / max(1.0, frame)));
+
 	COLOR = vec4(mixed, 1.0);
 }
