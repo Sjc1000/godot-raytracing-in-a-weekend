@@ -2,53 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dbbqn3rv6ix4c" path="res://src/game_world/controllers/flycam/player_flycam.tscn" id="1_4aj6w"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v40oh"]
-albedo_color = Color(0.23921569, 1, 0.07450981, 1)
-
-[sub_resource type="PrismMesh" id="PrismMesh_4aj6w"]
-material = SubResource("StandardMaterial3D_v40oh")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxicx"]
-albedo_color = Color(0.36078432, 0.45882353, 1, 1)
-metallic = 1.0
-roughness = 0.0
-emission = Color(0.08837203, 0.10559615, 0.37259775, 1)
-
-[sub_resource type="PrismMesh" id="PrismMesh_xgkeo"]
-material = SubResource("StandardMaterial3D_cxicx")
-size = Vector3(1, 10, 10)
-
-[sub_resource type="PrismMesh" id="PrismMesh_cxicx"]
-material = SubResource("StandardMaterial3D_v40oh")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgkeo"]
-albedo_color = Color(0.2627451, 1, 1, 1)
-emission = Color(0.2627451, 1, 1, 1)
-emission_energy_multiplier = 10.0
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_4aj6w"]
-material = SubResource("StandardMaterial3D_xgkeo")
-radial_segments = 5
-rings = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4aj6w"]
-emission_enabled = true
-emission = Color(0.4392157, 0.41960785, 0.8156863, 1)
-emission_energy_multiplier = 7.93
-
-[sub_resource type="PrismMesh" id="PrismMesh_v40oh"]
-material = SubResource("StandardMaterial3D_4aj6w")
-size = Vector3(10, 1, 3)
-
-[sub_resource type="TorusMesh" id="TorusMesh_4aj6w"]
-inner_radius = 3.0
-outer_radius = 4.0
-rings = 8
-ring_segments = 4
-
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
-sky_top_color = Color(0, 0, 0.36078432, 1)
-ground_bottom_color = Color(0, 1, 1, 1)
+sky_top_color = Color(0, 0.18744907, 0, 1)
+ground_bottom_color = Color(0, 0.014074855, 0.021014767, 1)
 energy_multiplier = 0.3
 
 [sub_resource type="Sky" id="Sky_jkpqq"]
@@ -63,32 +19,8 @@ transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.
 
 [node name="ObjectAnchor" type="Node3D" parent="." unique_id=68011365]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1301122401]
-transform = Transform3D(0.85858977, -4.9738457e-05, -0.5126635, 0.0009913825, 0.9999985, 0.0015633111, 0.5126624, -0.0018504886, 0.85858846, -2.7841747, 0.00926984, -4.689607e-06)
-mesh = SubResource("PrismMesh_4aj6w")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="ObjectAnchor" unique_id=56619934]
-transform = Transform3D(0.18795963, -0.48523748, -0.8539423, 0.90870476, 0.41586003, -0.036292072, 0.3727303, -0.7691599, 0.51910216, -0.1832219, -3.9606738, 0.0040219747)
-mesh = SubResource("PrismMesh_xgkeo")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="ObjectAnchor" unique_id=2063528171]
-transform = Transform3D(0.991981, 0.00015503338, 0.12638783, -0.00010163456, 1.0000002, -0.00042894785, -0.12638803, 0.00041266286, 0.99198127, 2.692929, -0.009013432, -0.046666846)
-mesh = SubResource("PrismMesh_cxicx")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="ObjectAnchor" unique_id=2024697040]
-transform = Transform3D(0.64527243, -0.21504158, -0.7330638, -0.4005744, -0.912316, -0.084977806, -0.65051126, 0.34848043, -0.6748322, -0.2470418, -2.320567, 2.0893273)
-mesh = SubResource("CylinderMesh_4aj6w")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1039918545]
-transform = Transform3D(0.99997914, -0.0062891096, -0.0015232783, -0.0062875533, -0.8886851, -0.45847526, 0.0015296859, 0.45847532, -0.8887061, 0.009691222, 2.9107337, -0.002955573)
-mesh = SubResource("PrismMesh_v40oh")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1152561140]
-transform = Transform3D(0.47728172, 0.16390397, 0.86333114, 0.2580402, 0.9130011, -0.31598827, -0.8400115, 0.37358946, 0.3934646, -0.2744959, -4.1285667, 1.1533419)
-mesh = SubResource("TorusMesh_4aj6w")
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1217077946]
 environment = SubResource("Environment_arl5o")
 
 [node name="PlayerFlycam" parent="." unique_id=94538943 instance=ExtResource("1_4aj6w")]
-transform = Transform3D(0.9911588, -0.000105290885, -0.13268217, 0.00016416327, 1.0000011, 0.00043278467, 0.13268203, -0.00045074144, 0.9911592, -1.1987696, -2.9307253, 11.593548)
+transform = Transform3D(0.98987776, -0.00011041275, -0.14192855, 0.00017782081, 1.0000025, 0.00046226894, 0.14192848, -0.00048282882, 0.98987806, -2.0365589, -19.009459, 17.707628)

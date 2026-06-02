@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c0or4p55jr4aj" path="res://src/main/world_manager.gd" id="1_djufw"]
 [ext_resource type="PackedScene" uid="uid://bkfcby6pjot5a" path="res://src/render_world/render_world.tscn" id="2_3s6yk"]
 [ext_resource type="PackedScene" uid="uid://dtvi7ovkn51fq" path="res://src/ui/ui.tscn" id="2_djufw"]
-[ext_resource type="PackedScene" uid="uid://dosj1epw824w5" path="res://src/game_world/scenes/PlayableCornell.tscn" id="2_jkpqq"]
+[ext_resource type="PackedScene" uid="uid://cfimc0qffy1a3" path="res://src/game_world/scenes/DevScene.tscn" id="2_jkpqq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj33b"]
 bg_color = Color(0, 0, 0, 1)
@@ -20,7 +20,7 @@ render_world = NodePath("UiAnchor/RenderWorld")
 unique_name_in_owner = true
 process_mode = 4
 
-[node name="PlayableCornell" parent="WorldManager/SceneAnchor" unique_id=1847696184 instance=ExtResource("2_jkpqq")]
+[node name="DevScene" parent="WorldManager/SceneAnchor" unique_id=1847696184 instance=ExtResource("2_jkpqq")]
 
 [node name="UiAnchor" type="PanelContainer" parent="WorldManager" unique_id=772915238]
 unique_name_in_owner = true

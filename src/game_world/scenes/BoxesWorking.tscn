@@ -45,6 +45,7 @@ material = SubResource("StandardMaterial3D_xgkeo")
 size = Vector3(10, 5, 10)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
+energy_multiplier = 0.12
 
 [sub_resource type="Sky" id="Sky_jkpqq"]
 sky_material = SubResource("ProceduralSkyMaterial_4ae0v")
