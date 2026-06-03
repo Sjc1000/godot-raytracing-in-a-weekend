@@ -2,6 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://dbbqn3rv6ix4c" path="res://src/game_world/controllers/flycam/player_flycam.tscn" id="1_4aj6w"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_4aj6w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4aj6w"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_4aj6w"]
+material = SubResource("StandardMaterial3D_4aj6w")
+radius = 3.0
+height = 6.0
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
 sky_top_color = Color(0, 0.18744907, 0, 1)
 ground_bottom_color = Color(0, 0.014074855, 0.021014767, 1)
@@ -19,8 +30,16 @@ transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.
 
 [node name="ObjectAnchor" type="Node3D" parent="." unique_id=68011365]
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1458555868]
+transform = Transform3D(0.8668579, 0.00050430535, 0.49855512, 0.2495584, 0.8652609, -0.43479255, -0.4315994, 0.5013219, 0.7499323, 0, 0, 0)
+mesh = SubResource("BoxMesh_4aj6w")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1978851958]
+transform = Transform3D(1, -6.179993e-10, 7.9580786e-13, 9.267287e-11, 1.0000004, 0, -1.1368684e-13, -3.4924597e-10, 1.0000004, 0.0319958, 9.609858, -0.009757895)
+mesh = SubResource("SphereMesh_4aj6w")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1217077946]
 environment = SubResource("Environment_arl5o")
 
 [node name="PlayerFlycam" parent="." unique_id=94538943 instance=ExtResource("1_4aj6w")]
-transform = Transform3D(0.98987776, -0.00011041275, -0.14192855, 0.00017782081, 1.0000025, 0.00046226894, 0.14192848, -0.00048282882, 0.98987806, -2.0365589, -19.009459, 17.707628)
+transform = Transform3D(1.0000008, -1.5233359e-10, 2.2737368e-13, 9.267431e-11, 1.0000027, 0, -1.1368684e-13, -1.1641532e-10, 1.0000012, 1.0087431e-05, 0.006081064, 5.9888415)

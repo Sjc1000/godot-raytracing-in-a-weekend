@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://3v6am6cue6ma"]
+
+[ext_resource type="Script" uid="uid://cc32grmhcwmae" path="res://src/ui/main_menu/main_menu.gd" id="1_2hyyg"]
+[ext_resource type="PackedScene" uid="uid://o2yoe50l1j2r" path="res://src/game_world/scenes/BoxesWorking.tscn" id="2_4ux21"]
+[ext_resource type="PackedScene" uid="uid://cfimc0qffy1a3" path="res://src/game_world/scenes/DevScene.tscn" id="3_6ut4k"]
+[ext_resource type="PackedScene" uid="uid://lwfi52cy8k5s" path="res://src/ui/main_menu/scene_selection.tscn" id="3_osdni"]
+[ext_resource type="PackedScene" uid="uid://dosj1epw824w5" path="res://src/game_world/scenes/PlayableCornell.tscn" id="4_hhctb"]
+[ext_resource type="PackedScene" uid="uid://jvlgaw5oc4t2" path="res://src/game_world/scenes/TrianglesWorking.tscn" id="5_2rik1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhctb"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ut4k"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
+
+[node name="MainMenu" type="PanelContainer" unique_id=1307295637]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2hyyg")
+scenes = Array[PackedScene]([ExtResource("2_4ux21"), ExtResource("3_6ut4k"), ExtResource("4_hhctb"), ExtResource("5_2rik1")])
+scene_ui = ExtResource("3_osdni")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1914827861]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1350712007]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=904222797]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hhctb")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/PanelContainer2" unique_id=70175518]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/PanelContainer2/MarginContainer" unique_id=1233402050]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SceneList" type="VBoxContainer" parent="MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/ScrollContainer" unique_id=1650832871]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=901629337]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_6ut4k")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/PanelContainer" unique_id=149281315]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="ScenePreview" type="VBoxContainer" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1464787496]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GameSceneTexture" type="TextureRect" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/ScenePreview" unique_id=955946192]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Load Scene" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/ScenePreview" unique_id=543501950]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Load Scene"
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/ScenePreview/Load Scene" to="." method="_on_load_scene_pressed"]

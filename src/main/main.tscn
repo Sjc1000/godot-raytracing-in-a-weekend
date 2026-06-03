@@ -5,58 +5,41 @@
 [ext_resource type="PackedScene" uid="uid://dtvi7ovkn51fq" path="res://src/ui/ui.tscn" id="2_djufw"]
 [ext_resource type="PackedScene" uid="uid://cfimc0qffy1a3" path="res://src/game_world/scenes/DevScene.tscn" id="2_jkpqq"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj33b"]
-bg_color = Color(0, 0, 0, 1)
-
 [node name="Main" type="Node3D" unique_id=1499894681]
 
-[node name="WorldManager" type="Node3D" parent="." unique_id=1895120621 node_paths=PackedStringArray("scene_anchor", "ui_anchor", "render_world")]
+[node name="WorldManager" type="Node3D" parent="." unique_id=1895120621 node_paths=PackedStringArray("game_viewport", "render_world", "ui")]
 script = ExtResource("1_djufw")
-scene_anchor = NodePath("SceneAnchor")
-ui_anchor = NodePath("UiAnchor")
-render_world = NodePath("UiAnchor/RenderWorld")
+game_viewport = NodePath("GameWorldContainer/GameWorld")
+render_world = NodePath("RenderContainer")
+ui = NodePath("../Ui")
 
-[node name="SceneAnchor" type="Node3D" parent="WorldManager" unique_id=1031311243]
-unique_name_in_owner = true
-process_mode = 4
+[node name="RenderContainer" parent="WorldManager" unique_id=1609572034 instance=ExtResource("2_3s6yk")]
+stretch = true
 
-[node name="DevScene" parent="WorldManager/SceneAnchor" unique_id=1847696184 instance=ExtResource("2_jkpqq")]
-
-[node name="UiAnchor" type="PanelContainer" parent="WorldManager" unique_id=772915238]
-unique_name_in_owner = true
-process_mode = 4
-visible = false
+[node name="GameWorldContainer" type="SubViewportContainer" parent="WorldManager" unique_id=1404821845]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_fj33b")
+stretch = true
 
-[node name="RenderWorld" parent="WorldManager/UiAnchor" unique_id=1467625831 instance=ExtResource("2_3s6yk")]
-visible = false
-layout_mode = 2
+[node name="GameWorld" type="SubViewport" parent="WorldManager/GameWorldContainer" unique_id=1778304364]
+process_mode = 4
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
 
-[node name="SubViewport" parent="WorldManager/UiAnchor/RenderWorld" index="0" unique_id=338052361]
-render_target_update_mode = 0
+[node name="DevScene" parent="WorldManager/GameWorldContainer/GameWorld" unique_id=1847696184 instance=ExtResource("2_jkpqq")]
 
-[node name="RenderTarget" parent="WorldManager/UiAnchor/RenderWorld/SubViewport" index="0" unique_id=293596429]
-mouse_filter = 1
+[node name="Ui" parent="." unique_id=1333882891 node_paths=PackedStringArray("world_manager", "render_world", "game_viewport") instance=ExtResource("2_djufw")]
+world_manager = NodePath("../WorldManager")
+render_world = NodePath("../WorldManager/RenderContainer")
+game_viewport = NodePath("../WorldManager/GameWorldContainer/GameWorld")
 
-[node name="object_information" parent="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" index="1" unique_id=631112924 node_paths=PackedStringArray("scene_anchor")]
-scene_anchor = NodePath("../../../../../SceneAnchor")
-
-[node name="Ui" parent="WorldManager/UiAnchor" unique_id=1333882891 node_paths=PackedStringArray("raytrace_viewport", "world_manager") instance=ExtResource("2_djufw")]
-unique_name_in_owner = true
-layout_mode = 2
-raytrace_viewport = NodePath("../RenderWorld/SubViewport")
-world_manager = NodePath("../..")
-
-[connection signal="visibility_changed" from="WorldManager/UiAnchor/RenderWorld" to="WorldManager/UiAnchor/RenderWorld" method="_on_visibility_changed"]
-[connection signal="visibility_changed" from="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" to="WorldManager/UiAnchor/RenderWorld/SubViewport/RenderTarget" method="_on_visibility_changed"]
-[connection signal="control_world" from="WorldManager/UiAnchor/Ui" to="WorldManager" method="_on_ui_control_world"]
-
-[editable path="WorldManager/UiAnchor/RenderWorld"]
+[connection signal="control_world" from="Ui" to="WorldManager" method="_on_ui_control_world"]
+[connection signal="load_selected" from="Ui" to="WorldManager" method="_on_ui_load_selected"]
+[connection signal="reset_render" from="Ui" to="WorldManager" method="_on_ui_reset_render"]
+[connection signal="selected_scene" from="Ui" to="WorldManager" method="_on_ui_selected_scene"]
+[connection signal="toggle_rendering" from="Ui" to="WorldManager" method="_on_ui_toggle_rendering"]

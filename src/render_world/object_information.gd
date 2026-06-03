@@ -1,20 +1,14 @@
-@tool
 extends Node
+class_name ObjectUniforms
 
 
 @onready var color_rect: ColorRect = %RenderTarget
 @onready var shader: ShaderMaterial = %RenderTarget.material
 
-@export var scene_anchor: Node3D
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	set_object_uniforms()
-
-
-func set_object_uniforms():
-	var world := get_world_data()
+func load_world(anchor: Node3D):
+	var world := get_world_data(anchor)
 	#print(world)
 	shader.set_shader_parameter("object_count", world.objects.size())
 	shader.set_shader_parameter("objects", world.objects)
@@ -33,9 +27,9 @@ func set_object_uniforms():
 	shader.set_shader_parameter("textures", world.textures)
 
 
-func get_world_data() -> WorldData:
+func get_world_data(anchor: Node3D) -> WorldData:
 	var world := WorldData.new()
-	walk_world_recursive(world, scene_anchor)
+	walk_world_recursive(world, anchor)
 	return world
 
 func walk_world_recursive(world: WorldData, node: Node3D) -> void:

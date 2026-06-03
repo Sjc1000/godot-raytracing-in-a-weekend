@@ -39,5 +39,5 @@ func _physics_process(delta: float) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_UNPAUSED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	elif what == NOTIFICATION_PAUSED:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	#elif what == NOTIFICATION_PAUSED:
+		#Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

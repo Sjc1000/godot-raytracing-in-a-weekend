@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://lwfi52cy8k5s"]
+
+[ext_resource type="Script" uid="uid://out7iqeph6vt" path="res://src/ui/main_menu/scene_selection.gd" id="1_slycd"]
+
+[node name="SceneSelection" type="Button" unique_id=765025057]
+custom_maximum_size = Vector2(-1, 100)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_slycd")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1285809902]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NameLabel" type="Label" parent="HBoxContainer" unique_id=1541130174]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Scene Name"

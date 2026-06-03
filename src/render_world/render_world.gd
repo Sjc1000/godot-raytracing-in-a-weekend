@@ -2,15 +2,46 @@ extends SubViewportContainer
 class_name RenderWorld
 
 
-@export var sub_viewport: SubViewport
+@export var render_viewport: SubViewport
 @export var render_target: RenderTarget
-@onready var camera_information: Node = %camera_information
+
+@onready var object_information: ObjectUniforms = %object_information
+@onready var camera_information: CameraUniforms = %camera_information
+
+var paused: bool = true
 
 
-func _on_visibility_changed() -> void:
-	if visible:
-		var camera := get_viewport().get_camera_3d()
-		camera_information.camera = camera
-		render_target.show()
-	else:
-		render_target.hide()
+func _ready() -> void:
+	pause()
+
+
+func load_world(anchor: Node3D) -> void:
+	object_information.load_world(anchor)
+	camera_information.load_world(anchor)
+
+
+func pause() -> void:
+	render_viewport.process_mode = Node.PROCESS_MODE_DISABLED
+	render_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	render_target.process_mode = Node.PROCESS_MODE_DISABLED
+	paused = true
+
+
+func unpause() -> void:
+	render_viewport.process_mode = Node.PROCESS_MODE_ALWAYS
+	render_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	render_target.process_mode = Node.PROCESS_MODE_ALWAYS
+	paused = false
+
+
+func reset() -> void:
+	render_target.rendered_frames = 0
+
+
+func stop() -> void:
+	reset()
+	pause()
+
+
+func clear() -> void:
+	render_viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ONCE

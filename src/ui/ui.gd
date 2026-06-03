@@ -1,23 +1,74 @@
 extends Control
+class_name Ui
 
-signal control_world
+signal selected_scene(selection: SceneSelection)
+signal load_selected()
+signal toggle_rendering(rendering: bool)
+signal reset_render()
+signal control_world()
 
 
-@export var raytrace_viewport: Viewport
-@export var mouse_hide_distance: float = 10.0
 @export var world_manager: WorldManager
-
-@onready var sidebar: MarginContainer = %Sidebar
-@onready var panel_container: PanelContainer = %PanelContainer
-
-@onready var origin := position
-@onready var hide_anchor: Control = %HideAnchor
+@export var render_world: RenderWorld
+@export var game_viewport: Viewport
 
 
+@onready var main_menu: MainMenu = %MainMenu
+@onready var rendering_menu: HBoxContainer = %RenderingMenu
+@onready var render_output: TextureRect = %RenderOutput
+@onready var rendering_container: MarginContainer = %RenderingContainer
 
-func _on_snapshot_pressed() -> void:
-	var scene := world_manager.get_active_scene()
-	var img := raytrace_viewport.get_texture().get_image()
+@onready var enabled: CheckButton = %Enabled
+@onready var sidebar: PanelContainer = %Sidebar
+@onready var fullscreen_output: TextureRect = %FullscreenOutput
+
+
+func _ready() -> void:
+	main_menu.game_viewport = game_viewport
+	render_output.texture = render_world.render_viewport.get_texture()
+	fullscreen_output.texture = render_output.texture
+	
+	main_menu.show()
+	rendering_container.hide()
+	fullscreen_output.hide()
+
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if main_menu.visible:
+		return
+	
+	if Input.is_action_just_pressed("toggle_fullscreen"):
+		toggle_fullscreen()
+		get_viewport().set_input_as_handled()
+	
+	elif Input.is_action_just_pressed("toggle_render_paused"):
+		var pause := not render_world.paused
+		enabled.button_pressed = not pause
+		get_viewport().set_input_as_handled()
+	
+	elif Input.is_action_just_pressed("render_reset"):
+		reset_render.emit()
+		get_viewport().set_input_as_handled()
+	
+	elif Input.is_action_just_pressed("render_take_screenshot"):
+		screenshot()
+		get_viewport().set_input_as_handled()
+
+
+
+func reset_enabled() -> void:
+	enabled.button_pressed = false
+
+
+func toggle_fullscreen() -> void:
+	var fullscreen := not fullscreen_output.visible
+	fullscreen_output.visible = fullscreen
+	rendering_container.visible = not fullscreen
+
+
+func screenshot() -> void:
+	var scene := world_manager.loaded_scene
+	var img := render_world.render_viewport.get_texture().get_image()
 	var path := "screenshots/%s" % [scene.name]
 	
 	var user_data := DirAccess.open("user://")
@@ -28,10 +79,45 @@ func _on_snapshot_pressed() -> void:
 	img.save_png("user://%s/%d.png" % [path, time])
 
 
-func _on_control_world_pressed() -> void:
-	control_world.emit()
-
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_UNPAUSED:
-		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _on_main_menu_selected_scene(selection: SceneSelection) -> void:
+	selected_scene.emit(selection)
+
+
+func _on_main_menu_load_selected() -> void:
+	load_selected.emit()
+	main_menu.hide()
+	rendering_container.show()
+
+
+func _on_render_toggled(toggled_on: bool) -> void:
+	toggle_rendering.emit(toggled_on)
+
+
+func _on_back_pressed() -> void:
+	toggle_rendering.emit(false)
+	reset_render.emit()
+	reset_enabled()
+	
+	rendering_container.hide()
+	main_menu.show()
+
+
+func _on_fullscreen_pressed() -> void:
+	toggle_fullscreen()
+
+
+func _on_reset_pressed() -> void:
+	reset_render.emit()
+
+
+func _on_screenshot_pressed() -> void:
+	screenshot()
+
+
+func _on_control_world_pressed() -> void:
+	control_world.emit()

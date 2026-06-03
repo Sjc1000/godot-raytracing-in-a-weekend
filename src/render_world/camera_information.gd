@@ -1,16 +1,16 @@
 extends Node
+class_name CameraUniforms
 
 
 @onready var color_rect: ColorRect = %RenderTarget
 @onready var shader: ShaderMaterial = %RenderTarget.material
 
-#@export var scene_anchor: Node3D
-#@export var camera: Camera3D
 
 var camera: Camera3D
 
-#func _ready() -> void:
-	#camera = get_viewport().get_camera_3d()
+func load_world(anchor: Node3D) -> void:
+	camera = anchor.get_viewport().get_camera_3d()
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
