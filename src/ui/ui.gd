@@ -25,8 +25,9 @@ signal control_world()
 
 func _ready() -> void:
 	main_menu.game_viewport = game_viewport
-	render_output.texture = render_world.render_viewport.get_texture()
-	fullscreen_output.texture = render_output.texture
+	
+	render_output.texture = game_viewport.get_texture()
+	fullscreen_output.texture = render_world.render_viewport.get_texture()
 	
 	main_menu.show()
 	rendering_container.hide()
@@ -82,6 +83,8 @@ func screenshot() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_UNPAUSED:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		if render_world.paused:
+			render_output.texture = game_viewport.get_texture()
 
 
 func _on_main_menu_selected_scene(selection: SceneSelection) -> void:
@@ -95,10 +98,13 @@ func _on_main_menu_load_selected() -> void:
 
 
 func _on_render_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		render_output.texture = render_world.render_viewport.get_texture()
 	toggle_rendering.emit(toggled_on)
 
 
 func _on_back_pressed() -> void:
+	render_output.texture = game_viewport.get_texture()
 	toggle_rendering.emit(false)
 	reset_render.emit()
 	reset_enabled()

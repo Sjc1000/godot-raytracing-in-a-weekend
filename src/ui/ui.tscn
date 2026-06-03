@@ -6,12 +6,6 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qemve"]
 bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
 
-[sub_resource type="InputEventAction" id="InputEventAction_8wxmc"]
-action = &"toggle_render_paused"
-
-[sub_resource type="Shortcut" id="Shortcut_sjdex"]
-events = [SubResource("InputEventAction_8wxmc")]
-
 [sub_resource type="InputEventAction" id="InputEventAction_qemve"]
 action = &"toggle_fullscreen"
 
@@ -30,6 +24,12 @@ action = &"render_reset"
 [sub_resource type="Shortcut" id="Shortcut_qemve"]
 events = [SubResource("InputEventAction_jlntk")]
 
+[sub_resource type="InputEventAction" id="InputEventAction_8wxmc"]
+action = &"toggle_render_paused"
+
+[sub_resource type="Shortcut" id="Shortcut_sjdex"]
+events = [SubResource("InputEventAction_8wxmc")]
+
 [node name="Ui" type="Control" unique_id=1333882891]
 layout_mode = 3
 anchors_preset = 15
@@ -42,6 +42,7 @@ script = ExtResource("1_sp1ie")
 
 [node name="MainMenu" parent="." unique_id=1307295637 instance=ExtResource("2_qemve")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 
 [node name="RenderingContainer" type="MarginContainer" parent="." unique_id=909135963]
@@ -86,12 +87,6 @@ text = "Back"
 layout_mode = 2
 size_flags_vertical = 10
 
-[node name="Enabled" type="CheckButton" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer" unique_id=218295598]
-unique_name_in_owner = true
-layout_mode = 2
-shortcut = SubResource("Shortcut_sjdex")
-text = "Enable Tracing"
-
 [node name="Fullscreen" type="Button" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer" unique_id=290472848]
 layout_mode = 2
 size_flags_vertical = 4
@@ -125,11 +120,29 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="RenderOutput" type="TextureRect" parent="RenderingContainer/RenderingMenu/Render/MarginContainer" unique_id=808217050]
+[node name="VBoxContainer" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Render/MarginContainer" unique_id=1943944610]
+layout_mode = 2
+
+[node name="RenderOutput" type="TextureRect" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer" unique_id=808217050]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
 expand_mode = 1
 stretch_mode = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer" unique_id=789237389]
+layout_mode = 2
+
+[node name="Enabled" type="CheckButton" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer" unique_id=218295598]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+shortcut = SubResource("Shortcut_sjdex")
+text = "Enable Raytracing"
+
+[node name="Control" type="Control" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1205684442]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="FullscreenOutput" type="TextureRect" parent="." unique_id=183354653]
 unique_name_in_owner = true
@@ -144,8 +157,8 @@ grow_vertical = 2
 [connection signal="load_selected" from="MainMenu" to="." method="_on_main_menu_load_selected"]
 [connection signal="selected_scene" from="MainMenu" to="." method="_on_main_menu_selected_scene"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
-[connection signal="toggled" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Enabled" to="." method="_on_render_toggled"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Fullscreen" to="." method="_on_fullscreen_pressed"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/ControlWorld" to="." method="_on_control_world_pressed"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Screenshot" to="." method="_on_screenshot_pressed"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Reset" to="." method="_on_reset_pressed"]
+[connection signal="toggled" from="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer/Enabled" to="." method="_on_render_toggled"]
