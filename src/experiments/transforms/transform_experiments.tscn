@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://dl2btja3642b7"]
+
+[ext_resource type="Script" uid="uid://dpqh42y5arthq" path="res://src/experiments/transforms/transform_experiments.gd" id="1_gwgse"]
+[ext_resource type="PackedScene" uid="uid://dbbqn3rv6ix4c" path="res://src/game_world/controllers/flycam/player_flycam.tscn" id="1_h84lj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gwgse"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ohq13"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hjqu7"]
+material = SubResource("StandardMaterial3D_ohq13")
+size = Vector3(0.1, 1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1qd1"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e0qbl"]
+material = SubResource("StandardMaterial3D_n1qd1")
+size = Vector3(0.1, 1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7fqf"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4g3wn"]
+material = SubResource("StandardMaterial3D_l7fqf")
+size = Vector3(0.1, 1, 0.1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gwgse"]
+
+[sub_resource type="Sky" id="Sky_jkpqq"]
+sky_material = SubResource("ProceduralSkyMaterial_gwgse")
+
+[sub_resource type="Environment" id="Environment_ohq13"]
+background_mode = 2
+sky = SubResource("Sky_jkpqq")
+
+[sub_resource type="SphereMesh" id="SphereMesh_gwgse"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gwgse"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gwgse"]
+material = SubResource("StandardMaterial3D_gwgse")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 10.0
+
+[node name="TransformExperiments" type="Node3D" unique_id=1336517559 node_paths=PackedStringArray("target", "sub_position", "sub_direction")]
+script = ExtResource("1_gwgse")
+target = NodePath("MeshInstance3D")
+sub_position = NodePath("SubViewportContainer/SubViewport/RelativePosition")
+sub_direction = NodePath("SubViewportContainer/SubViewport/RelativePosition/RelativeDirection")
+
+[node name="PlayerFlycam" parent="." unique_id=486366820 instance=ExtResource("1_h84lj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.775614, 4.482494, 15.251369)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=541945151]
+transform = Transform3D(0.6602643, -0.5290993, 0.53301495, -0.38105127, 0.3755721, 0.8448345, -0.6471869, -0.76092005, 0.046362936, -8.614193, 5.207359, 5.8069563)
+mesh = SubResource("BoxMesh_gwgse")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1150644223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_hjqu7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1858721133]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1, 0, 0)
+mesh = SubResource("BoxMesh_e0qbl")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="MeshInstance3D" unique_id=243397217]
+transform = Transform3D(-8.881784e-16, 2.9802322e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, 2.9802322e-08, 0, 0, 1)
+mesh = SubResource("BoxMesh_4g3wn")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=83109729]
+environment = SubResource("Environment_ohq13")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=361345661]
+offset_right = 276.0
+offset_bottom = 276.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1111747712]
+size = Vector2i(276, 276)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1355746524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.703815)
+
+[node name="WorldEnvironment2" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=662526680]
+environment = SubResource("Environment_ohq13")
+
+[node name="RelativePosition" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=234337997]
+mesh = SubResource("SphereMesh_gwgse")
+
+[node name="RelativeDirection" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/RelativePosition" unique_id=979286930]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -5)
+mesh = SubResource("CylinderMesh_gwgse")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=942184511]
+mesh = SubResource("BoxMesh_gwgse")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshInstance3D2" unique_id=769021237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_hjqu7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshInstance3D2" unique_id=1358371099]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1, 0, 0)
+mesh = SubResource("BoxMesh_e0qbl")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/MeshInstance3D2" unique_id=393635444]
+transform = Transform3D(-8.881784e-16, 2.9802322e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, 2.9802322e-08, 0, 0, 1)
+mesh = SubResource("BoxMesh_4g3wn")
+
+[node name="Control" type="Control" parent="." unique_id=1066880397]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=1188304562]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "x"
+horizontal_alignment = 1
+vertical_alignment = 1
