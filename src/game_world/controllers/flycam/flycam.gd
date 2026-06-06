@@ -16,6 +16,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		h_gimbal.rotate_y(-event.relative.x * 0.002)
 		v_gimbal.rotate_x(-event.relative.y * 0.0015)
 		v_gimbal.rotation.x = clamp(v_gimbal.rotation.x , -PI/2, PI/2)
+		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:

@@ -2,35 +2,11 @@
 
 [ext_resource type="Script" uid="uid://ccvll0nk847uq" path="res://src/ui/ui.gd" id="1_sp1ie"]
 [ext_resource type="PackedScene" uid="uid://3v6am6cue6ma" path="res://src/ui/main_menu/main_menu.tscn" id="2_qemve"]
+[ext_resource type="PackedScene" uid="uid://cxsatxyeicpn3" path="res://src/ui/rendering_menu/rendering_menu.tscn" id="3_qemve"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qemve"]
-bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
+[sub_resource type="CanvasTexture" id="CanvasTexture_qemve"]
 
-[sub_resource type="InputEventAction" id="InputEventAction_qemve"]
-action = &"toggle_fullscreen"
-
-[sub_resource type="Shortcut" id="Shortcut_8wxmc"]
-events = [SubResource("InputEventAction_qemve")]
-
-[sub_resource type="InputEventAction" id="InputEventAction_sjdex"]
-action = &"render_take_screenshot"
-
-[sub_resource type="Shortcut" id="Shortcut_7abqo"]
-events = [SubResource("InputEventAction_sjdex")]
-
-[sub_resource type="InputEventAction" id="InputEventAction_jlntk"]
-action = &"render_reset"
-
-[sub_resource type="Shortcut" id="Shortcut_qemve"]
-events = [SubResource("InputEventAction_jlntk")]
-
-[sub_resource type="InputEventAction" id="InputEventAction_8wxmc"]
-action = &"toggle_render_paused"
-
-[sub_resource type="Shortcut" id="Shortcut_sjdex"]
-events = [SubResource("InputEventAction_8wxmc")]
-
-[node name="Ui" type="Control" unique_id=1333882891]
+[node name="Ui" type="Control" unique_id=1333882891 node_paths=PackedStringArray("main_menu", "rendering_menu", "fullscreen_output")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,110 +15,18 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_sp1ie")
+main_menu = NodePath("MainMenu")
+rendering_menu = NodePath("RenderingMenu")
+fullscreen_output = NodePath("FullscreenOutput")
 
 [node name="MainMenu" parent="." unique_id=1307295637 instance=ExtResource("2_qemve")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="RenderingContainer" type="MarginContainer" parent="." unique_id=909135963]
+[node name="RenderingMenu" parent="." unique_id=154796527 instance=ExtResource("3_qemve")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="RenderingMenu" type="HBoxContainer" parent="RenderingContainer" unique_id=106510262]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="Sidebar" type="PanelContainer" parent="RenderingContainer/RenderingMenu" unique_id=1187653822]
-unique_name_in_owner = true
-custom_maximum_size = Vector2(400, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_qemve")
-
-[node name="MarginContainer" type="MarginContainer" parent="RenderingContainer/RenderingMenu/Sidebar" unique_id=237788752]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer" unique_id=1420131801]
-layout_mode = 2
-
-[node name="Back" type="Button" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer" unique_id=325316650]
-layout_mode = 2
-text = "Back"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer" unique_id=1540330559]
-layout_mode = 2
-size_flags_vertical = 10
-
-[node name="Fullscreen" type="Button" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer" unique_id=290472848]
-layout_mode = 2
-size_flags_vertical = 4
-shortcut = SubResource("Shortcut_8wxmc")
-text = "Fullscreen
-"
-
-[node name="ControlWorld" type="Button" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer" unique_id=136338953]
-layout_mode = 2
-text = "Control World"
-
-[node name="Screenshot" type="Button" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer" unique_id=707533662]
-layout_mode = 2
-shortcut = SubResource("Shortcut_7abqo")
-text = "Screenshot"
-
-[node name="Reset" type="Button" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer" unique_id=640575900]
-layout_mode = 2
-shortcut = SubResource("Shortcut_qemve")
-text = "Reset"
-
-[node name="Render" type="PanelContainer" parent="RenderingContainer/RenderingMenu" unique_id=1156744479]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_qemve")
-
-[node name="MarginContainer" type="MarginContainer" parent="RenderingContainer/RenderingMenu/Render" unique_id=2098298608]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Render/MarginContainer" unique_id=1943944610]
-layout_mode = 2
-
-[node name="RenderOutput" type="TextureRect" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer" unique_id=808217050]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-expand_mode = 1
-stretch_mode = 4
-
-[node name="HBoxContainer" type="HBoxContainer" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer" unique_id=789237389]
-layout_mode = 2
-
-[node name="Enabled" type="CheckButton" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer" unique_id=218295598]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-shortcut = SubResource("Shortcut_sjdex")
-text = "Enable Raytracing"
-
-[node name="Control" type="Control" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1205684442]
-layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="FullscreenOutput" type="TextureRect" parent="." unique_id=183354653]
 unique_name_in_owner = true
@@ -153,12 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = SubResource("CanvasTexture_qemve")
 
 [connection signal="load_selected" from="MainMenu" to="." method="_on_main_menu_load_selected"]
 [connection signal="selected_scene" from="MainMenu" to="." method="_on_main_menu_selected_scene"]
-[connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
-[connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Fullscreen" to="." method="_on_fullscreen_pressed"]
-[connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/ControlWorld" to="." method="_on_control_world_pressed"]
-[connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Screenshot" to="." method="_on_screenshot_pressed"]
-[connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Reset" to="." method="_on_reset_pressed"]
-[connection signal="toggled" from="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer/Enabled" to="." method="_on_render_toggled"]

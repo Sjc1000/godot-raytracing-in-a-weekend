@@ -4,19 +4,49 @@
 [ext_resource type="PackedScene" uid="uid://bkfcby6pjot5a" path="res://src/render_world/render_world.tscn" id="2_3s6yk"]
 [ext_resource type="PackedScene" uid="uid://dtvi7ovkn51fq" path="res://src/ui/ui.tscn" id="2_djufw"]
 [ext_resource type="PackedScene" uid="uid://cfimc0qffy1a3" path="res://src/game_world/scenes/DevScene.tscn" id="2_jkpqq"]
+[ext_resource type="Script" uid="uid://u2wyyftecb5c" path="res://src/state_manager/state_manager.gd" id="2_jqarl"]
+[ext_resource type="Script" uid="uid://dwx0vsmd7027l" path="res://src/world_manager/states/main_menu.gd" id="3_jqarl"]
+[ext_resource type="Script" uid="uid://dr6dpygo423ol" path="res://src/world_manager/states/rendering_menu.gd" id="4_30cu5"]
+[ext_resource type="Script" uid="uid://d13euu3ck77gt" path="res://src/world_manager/states/controlling_world.gd" id="5_frqgp"]
 
 [node name="Main" type="Node3D" unique_id=1499894681]
 
 [node name="WorldManager" type="Node3D" parent="." unique_id=1895120621 node_paths=PackedStringArray("game_viewport", "render_world", "ui")]
 script = ExtResource("1_djufw")
-game_viewport = NodePath("GameWorldContainer/GameWorld")
-render_world = NodePath("RenderContainer")
+game_viewport = NodePath("../GameWorldContainer/GameWorld")
+render_world = NodePath("../RenderContainer")
 ui = NodePath("../Ui")
 
-[node name="RenderContainer" parent="WorldManager" unique_id=1609572034 instance=ExtResource("2_3s6yk")]
+[node name="StateManager" type="Node" parent="WorldManager" unique_id=2034666110 node_paths=PackedStringArray("first_state")]
+script = ExtResource("2_jqarl")
+first_state = NodePath("MainMenu")
+metadata/_custom_type_script = "uid://u2wyyftecb5c"
+
+[node name="MainMenu" type="Node" parent="WorldManager/StateManager" unique_id=476711168 node_paths=PackedStringArray("world_manager", "ui")]
+unique_name_in_owner = true
+script = ExtResource("3_jqarl")
+world_manager = NodePath("../..")
+ui = NodePath("../../../Ui")
+metadata/_custom_type_script = "uid://ci1po4rp0fcca"
+
+[node name="RenderingMenu" type="Node" parent="WorldManager/StateManager" unique_id=1765653240 node_paths=PackedStringArray("ui", "world_manager")]
+unique_name_in_owner = true
+script = ExtResource("4_30cu5")
+ui = NodePath("../../../Ui")
+world_manager = NodePath("../..")
+metadata/_custom_type_script = "uid://ci1po4rp0fcca"
+
+[node name="ControllingWorld" type="Node" parent="WorldManager/StateManager" unique_id=1969288550 node_paths=PackedStringArray("world_manager", "ui")]
+unique_name_in_owner = true
+script = ExtResource("5_frqgp")
+world_manager = NodePath("../..")
+ui = NodePath("../../../Ui")
+metadata/_custom_type_script = "uid://ci1po4rp0fcca"
+
+[node name="RenderContainer" parent="." unique_id=1609572034 instance=ExtResource("2_3s6yk")]
 stretch = true
 
-[node name="GameWorldContainer" type="SubViewportContainer" parent="WorldManager" unique_id=1404821845]
+[node name="GameWorldContainer" type="SubViewportContainer" parent="." unique_id=1404821845]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -24,22 +54,14 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch = true
 
-[node name="GameWorld" type="SubViewport" parent="WorldManager/GameWorldContainer" unique_id=1778304364]
+[node name="GameWorld" type="SubViewport" parent="GameWorldContainer" unique_id=1778304364]
 process_mode = 4
 own_world_3d = true
 handle_input_locally = false
 size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
-[node name="DevScene" parent="WorldManager/GameWorldContainer/GameWorld" unique_id=1847696184 instance=ExtResource("2_jkpqq")]
+[node name="DevScene" parent="GameWorldContainer/GameWorld" unique_id=1847696184 instance=ExtResource("2_jkpqq")]
 
-[node name="Ui" parent="." unique_id=1333882891 node_paths=PackedStringArray("world_manager", "render_world", "game_viewport") instance=ExtResource("2_djufw")]
+[node name="Ui" parent="." unique_id=1333882891 node_paths=PackedStringArray("world_manager") instance=ExtResource("2_djufw")]
 world_manager = NodePath("../WorldManager")
-render_world = NodePath("../WorldManager/RenderContainer")
-game_viewport = NodePath("../WorldManager/GameWorldContainer/GameWorld")
-
-[connection signal="control_world" from="Ui" to="WorldManager" method="_on_ui_control_world"]
-[connection signal="load_selected" from="Ui" to="WorldManager" method="_on_ui_load_selected"]
-[connection signal="reset_render" from="Ui" to="WorldManager" method="_on_ui_reset_render"]
-[connection signal="selected_scene" from="Ui" to="WorldManager" method="_on_ui_selected_scene"]
-[connection signal="toggle_rendering" from="Ui" to="WorldManager" method="_on_ui_toggle_rendering"]

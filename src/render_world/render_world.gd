@@ -9,6 +9,7 @@ class_name RenderWorld
 @onready var camera_information: CameraUniforms = %camera_information
 
 var paused: bool = true
+var stopped: bool = true
 
 
 func _ready() -> void:
@@ -18,6 +19,11 @@ func _ready() -> void:
 func load_world(anchor: Node3D) -> void:
 	object_information.load_world(anchor)
 	camera_information.load_world(anchor)
+
+
+func start() -> void:
+	stopped = false
+	unpause()
 
 
 func pause() -> void:
@@ -39,6 +45,7 @@ func reset() -> void:
 
 
 func stop() -> void:
+	stopped = true
 	reset()
 	pause()
 

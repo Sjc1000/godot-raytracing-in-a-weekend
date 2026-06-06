@@ -13,17 +13,10 @@ var world_enabled := false:
 
 
 var loaded_scene: Node3D
-var rendering: bool = false
 
 
 func _ready() -> void:
 	loaded_scene = game_viewport.get_child(0)
-
-
-func _process(delta: float) -> void:
-	#if get_viewport().is_input_handled(): return
-	if Input.is_action_just_pressed("toggle_render_world"):
-		world_enabled = not world_enabled
 
 
 func select_scene(scene: PackedScene) -> void:
@@ -35,41 +28,37 @@ func select_scene(scene: PackedScene) -> void:
 	loaded_scene = instance
 
 
-
-func update_world() -> void:
-	if world_enabled:
-		render_world.stop()
-		ui.hide()
-		game_viewport.process_mode = Node.PROCESS_MODE_INHERIT
-		ui.process_mode = Node.PROCESS_MODE_DISABLED
-	else:
-		if rendering:
-			render_world.unpause()
-		
-		ui.show()
-		game_viewport.process_mode = Node.PROCESS_MODE_DISABLED
-		ui.process_mode = Node.PROCESS_MODE_INHERIT
-
-
-func _on_ui_control_world() -> void:
-	world_enabled = not world_enabled
-
-
-func _on_ui_selected_scene(selection: SceneSelection) -> void:
-	select_scene(selection.scene)
-
-
-func _on_ui_toggle_rendering(is_rendering: bool) -> void:
-	rendering = is_rendering
-	if rendering:
-		render_world.unpause()
-	else:
-		render_world.pause()
-
-
-func _on_ui_load_selected() -> void:
+func load_scene() -> void:
 	render_world.load_world(loaded_scene)
 
 
-func _on_ui_reset_render() -> void:
-	render_world.reset()
+func update_world() -> void:
+	if world_enabled:
+		enable_game_world()
+	else:
+		disable_game_world()
+
+
+func enable_game_world() -> void:
+	ui.hide()
+	game_viewport.process_mode = Node.PROCESS_MODE_INHERIT
+	ui.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func disable_game_world() -> void:
+	ui.show()
+	game_viewport.process_mode = Node.PROCESS_MODE_DISABLED
+	ui.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func screenshot() -> void:
+	var scene := loaded_scene
+	var img := render_world.render_viewport.get_texture().get_image()
+	var path := "screenshots/%s" % [scene.name]
+	
+	var user_data := DirAccess.open("user://")
+	if not user_data.dir_exists(path):
+		user_data.make_dir_recursive(path)
+	
+	var time := int(Time.get_unix_time_from_system())
+	img.save_png("user://%s/%d.png" % [path, time])
