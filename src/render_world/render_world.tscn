@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cem5orqhb2oen" path="res://src/render_world/render_world.gd" id="1_6ass3"]
 [ext_resource type="Shader" uid="uid://ovvbuiaiqwtk" path="res://assets/shaders/canvas_tracer.gdshader" id="2_mekx6"]
+[ext_resource type="Resource" uid="uid://cisxqrj27n4sq" path="res://src/render_world/render_settings/resources/default_render_settings.tres" id="2_pufi3"]
 [ext_resource type="Script" uid="uid://fgbe3py07c73" path="res://src/render_world/camera_information.gd" id="3_6qr6q"]
 [ext_resource type="Script" uid="uid://dj1mvcbhk066m" path="res://src/render_world/render_target.gd" id="4_fj33b"]
 [ext_resource type="Script" uid="uid://creds4knyybr7" path="res://src/render_world/object_information.gd" id="4_rcnuk"]
+[ext_resource type="Script" uid="uid://b3rx5r560sx7t" path="res://src/render_world/render_settings/render_settings.gd" id="6_x8r66"]
 
 [sub_resource type="Theme" id="Theme_584bw"]
 
@@ -20,6 +22,8 @@ shader_parameter/emission_strengths = Array[float]([])
 shader_parameter/percent_specular = Array[float]([])
 shader_parameter/roughness = Array[float]([])
 shader_parameter/textures = Array[Texture2D]([])
+shader_parameter/max_bounces = 2
+shader_parameter/num_rays_per_pixel = 1
 shader_parameter/camera_position = Vector3(0, 0, 0)
 shader_parameter/camera_rotation = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
 shader_parameter/camera_aspect = 2.0
@@ -43,6 +47,7 @@ theme = SubResource("Theme_584bw")
 script = ExtResource("1_6ass3")
 render_viewport = NodePath("SubViewport")
 render_target = NodePath("SubViewport/RenderTarget")
+render_settings = ExtResource("2_pufi3")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=338052361]
 unique_name_in_owner = true
@@ -71,3 +76,7 @@ script = ExtResource("3_6qr6q")
 [node name="object_information" type="Node" parent="SubViewport/RenderTarget" unique_id=631112924]
 unique_name_in_owner = true
 script = ExtResource("4_rcnuk")
+
+[node name="render_settings" type="Node" parent="SubViewport/RenderTarget" unique_id=1094446082]
+unique_name_in_owner = true
+script = ExtResource("6_x8r66")

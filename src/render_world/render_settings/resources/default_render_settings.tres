@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="RenderSettings" format=3 uid="uid://cisxqrj27n4sq"]
+
+[ext_resource type="Script" uid="uid://b5my5qnkpid71" path="res://src/render_world/render_settings/render_settings_resource.gd" id="1_68drt"]
+
+[resource]
+script = ExtResource("1_68drt")
+metadata/_custom_type_script = "uid://b5my5qnkpid71"

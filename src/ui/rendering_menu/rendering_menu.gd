@@ -16,6 +16,7 @@ signal exit()
 
 
 @export var render_output: TextureRect
+@export var render_settings_ui: RenderSettingsContainer
 
 @onready var stop_tracing_ui: Button = %StopTracing
 @onready var toggle_pause_ui: Button = %TogglePause
@@ -36,7 +37,6 @@ func start() -> void:
 	stop_tracing_ui.disabled = false
 	toggle_pause_ui.disabled = false
 	start_tracing_ui.disabled = true
-
 
 
 func _on_back_pressed() -> void:

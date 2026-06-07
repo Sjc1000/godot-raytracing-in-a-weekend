@@ -4,15 +4,21 @@ class_name RenderWorld
 
 @export var render_viewport: SubViewport
 @export var render_target: RenderTarget
+@export var render_settings: RenderSettings
+
 
 @onready var object_information: ObjectUniforms = %object_information
 @onready var camera_information: CameraUniforms = %camera_information
+@onready var render_settings_node: RenderSettingsUniforms = %render_settings
+
 
 var paused: bool = true
 var stopped: bool = true
 
 
 func _ready() -> void:
+	render_settings.changed.connect(_on_render_settings_changed)
+	_on_render_settings_changed()
 	pause()
 
 
@@ -52,3 +58,8 @@ func stop() -> void:
 
 func clear() -> void:
 	render_viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ONCE
+
+
+func _on_render_settings_changed() -> void:
+	reset()
+	render_settings_node.update_settings(render_settings)

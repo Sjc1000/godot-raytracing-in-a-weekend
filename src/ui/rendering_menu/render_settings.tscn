@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ccjqbjmpwy71i"]
+
+[ext_resource type="Script" uid="uid://b4tu20vr6li5f" path="res://src/ui/rendering_menu/render_settings.gd" id="1_vsxfb"]
+
+[node name="RenderSettings" type="PanelContainer" unique_id=91146587]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vsxfb")
+
+[node name="FoldableContainer" type="FoldableContainer" parent="." unique_id=828687426]
+layout_mode = 2
+title = "Render Settings"
+
+[node name="RenderSettings" type="VBoxContainer" parent="FoldableContainer" unique_id=1541863512]
+layout_mode = 2
+
+[node name="MaxBounces" type="HBoxContainer" parent="FoldableContainer/RenderSettings" unique_id=1945436451]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FoldableContainer/RenderSettings/MaxBounces" unique_id=269577323]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Max Bounces"
+
+[node name="MaxBouncesEdit" type="SpinBox" parent="FoldableContainer/RenderSettings/MaxBounces" unique_id=107936275]
+unique_name_in_owner = true
+layout_mode = 2
+rounded = true
+
+[node name="RaysPerPixel" type="HBoxContainer" parent="FoldableContainer/RenderSettings" unique_id=1465846970]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FoldableContainer/RenderSettings/RaysPerPixel" unique_id=1162984180]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rays Per Pixel"
+
+[node name="RaysPerPixelEdit" type="SpinBox" parent="FoldableContainer/RenderSettings/RaysPerPixel" unique_id=951075727]
+unique_name_in_owner = true
+layout_mode = 2
+rounded = true
+
+[connection signal="value_changed" from="FoldableContainer/RenderSettings/MaxBounces/MaxBouncesEdit" to="." method="_on_max_bounces_edit_value_changed"]
+[connection signal="value_changed" from="FoldableContainer/RenderSettings/RaysPerPixel/RaysPerPixelEdit" to="." method="_on_rays_per_pixel_edit_value_changed"]

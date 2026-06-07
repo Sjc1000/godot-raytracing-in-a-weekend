@@ -13,6 +13,10 @@ signal load_selected()
 
 
 func _ready() -> void:
+	var settings := world_manager.render_world.render_settings
+	rendering_menu.render_settings_ui.settings = settings
+	rendering_menu.render_settings_ui.populate()
+	
 	main_menu.show()
 	rendering_menu.hide()
 

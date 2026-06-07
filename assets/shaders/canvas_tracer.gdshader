@@ -6,9 +6,13 @@ shader_type canvas_item;
 #include "world_data.gdshaderinc"
 #include "colours.gdshaderinc"
 
-const int MAX_BOUNCE = 2;
+
 const float RAY_POS_NORMAL_NUDGE = 0.01;
 //const float ENVIRONMENT_STRENGTH = 0.33;
+
+
+uniform int max_bounces = 2;
+uniform int num_rays_per_pixel = 1;
 
 
 uniform vec3 camera_position = vec3(0.0, 0.0, 4.0);
@@ -358,7 +362,7 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 	vec3 colour = vec3(0.0);
 	vec3 throughput = vec3(1.0);
 	
-	for (int i = 0; i <= MAX_BOUNCE; i++) {
+	for (int i = 0; i <= max_bounces; i++) {
 		HitRecord hit;
 		Interval interval = interval_default();
 		
@@ -398,8 +402,13 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 
 
 vec3 sample(Camera cam, vec2 uv, vec3 colour, float pixradius, inout Random rand) {
-	Ray ray = get_ray(cam, uv, colour, rand);
-	return ray_colour(rand, ray);
+	vec3 output = vec3(0.0);
+	float strength = 1.0 / float(num_rays_per_pixel);
+	for (int i = 0; i < num_rays_per_pixel; i++) {
+		Ray ray = get_ray(cam, uv, colour, rand);
+		output += ray_colour(rand, ray) * strength;
+	}
+	return output;
 }
 
 
