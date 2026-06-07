@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://caqsw07c8hqbc"]
+
+[ext_resource type="Script" uid="uid://c3lngesmjh1pq" path="res://src/ui/rendering_menu/camera_settings.gd" id="1_5lbq4"]
+
+[node name="CameraSettings" type="PanelContainer" unique_id=306682506]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5lbq4")
+
+[node name="FoldableContainer" type="FoldableContainer" parent="." unique_id=24559874]
+layout_mode = 2
+title = "Camera Settings"
+
+[node name="RenderSettings" type="VBoxContainer" parent="FoldableContainer" unique_id=1251793827]
+layout_mode = 2
+
+[node name="Exposure" type="HBoxContainer" parent="FoldableContainer/RenderSettings" unique_id=912843667]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FoldableContainer/RenderSettings/Exposure" unique_id=739688252]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Exposure"
+
+[node name="ExposureEdit" type="SpinBox" parent="FoldableContainer/RenderSettings/Exposure" unique_id=622299238]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.1
+
+[node name="Gamma" type="HBoxContainer" parent="FoldableContainer/RenderSettings" unique_id=1768833960]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FoldableContainer/RenderSettings/Gamma" unique_id=945383148]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gamma"
+
+[node name="GammaEdit" type="SpinBox" parent="FoldableContainer/RenderSettings/Gamma" unique_id=1478247639]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.1
+
+[connection signal="value_changed" from="FoldableContainer/RenderSettings/Exposure/ExposureEdit" to="." method="_on_exposure_edit_value_changed"]
+[connection signal="value_changed" from="FoldableContainer/RenderSettings/Gamma/GammaEdit" to="." method="_on_gamma_edit_value_changed"]

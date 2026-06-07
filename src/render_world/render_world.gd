@@ -20,6 +20,10 @@ var stopped: bool = true
 func _ready() -> void:
 	render_settings.changed.connect(_on_render_settings_changed)
 	_on_render_settings_changed()
+	
+	camera_information.camera_settings = camera_settings
+	camera_settings.changed.connect(reset)
+	
 	pause()
 
 

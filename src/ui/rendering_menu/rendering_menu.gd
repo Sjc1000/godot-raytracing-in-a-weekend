@@ -17,6 +17,7 @@ signal exit()
 
 @export var render_output: TextureRect
 @export var render_settings_ui: RenderSettingsContainer
+@export var camera_settings_ui: CameraSettingsContainer
 
 @onready var stop_tracing_ui: Button = %StopTracing
 @onready var toggle_pause_ui: Button = %TogglePause

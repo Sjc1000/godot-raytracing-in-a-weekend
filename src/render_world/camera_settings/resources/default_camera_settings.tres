@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CameraSettings" format=3 uid="uid://gvkw8dm1hfxh"]
+
+[ext_resource type="Script" uid="uid://cvl73pfnxxn4b" path="res://src/render_world/camera_settings/camera_settings_resource.gd" id="1_7qp6j"]
+
+[resource]
+script = ExtResource("1_7qp6j")
+exposure = 1.0
+gamma = 1.0
+metadata/_custom_type_script = "uid://cvl73pfnxxn4b"

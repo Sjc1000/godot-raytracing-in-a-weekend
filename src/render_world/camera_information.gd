@@ -1,6 +1,7 @@
 extends Node
 class_name CameraUniforms
 
+@export var camera_settings: CameraSettings
 
 @onready var color_rect: ColorRect = %RenderTarget
 @onready var shader: ShaderMaterial = %RenderTarget.material
@@ -23,3 +24,7 @@ func _process(delta: float) -> void:
 	shader.set_shader_parameter("camera_rotation", camera_rotation)
 	shader.set_shader_parameter("camera_vfov", camera.fov)
 	shader.set_shader_parameter("camera_aspect", aspect)
+	
+	shader.set_shader_parameter("camera_focus", camera_settings.focus)
+	shader.set_shader_parameter("camera_exposure", camera_settings.exposure)
+	shader.set_shader_parameter("camera_gamma", camera_settings.gamma)

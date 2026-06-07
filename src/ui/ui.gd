@@ -17,6 +17,10 @@ func _ready() -> void:
 	rendering_menu.render_settings_ui.settings = settings
 	rendering_menu.render_settings_ui.populate()
 	
+	var camera_settings := world_manager.render_world.camera_settings
+	rendering_menu.camera_settings_ui.settings = camera_settings
+	rendering_menu.camera_settings_ui.populate()
+	
 	main_menu.show()
 	rendering_menu.hide()
 

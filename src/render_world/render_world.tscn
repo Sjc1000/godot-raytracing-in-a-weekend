@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://ovvbuiaiqwtk" path="res://assets/shaders/canvas_tracer.gdshader" id="2_mekx6"]
 [ext_resource type="Resource" uid="uid://cisxqrj27n4sq" path="res://src/render_world/render_settings/resources/default_render_settings.tres" id="2_pufi3"]
 [ext_resource type="Script" uid="uid://fgbe3py07c73" path="res://src/render_world/camera_information.gd" id="3_6qr6q"]
+[ext_resource type="Resource" uid="uid://gvkw8dm1hfxh" path="res://src/render_world/camera_settings/resources/default_camera_settings.tres" id="3_650ys"]
 [ext_resource type="Script" uid="uid://dj1mvcbhk066m" path="res://src/render_world/render_target.gd" id="4_fj33b"]
 [ext_resource type="Script" uid="uid://creds4knyybr7" path="res://src/render_world/object_information.gd" id="4_rcnuk"]
 [ext_resource type="Script" uid="uid://b3rx5r560sx7t" path="res://src/render_world/render_settings/render_settings.gd" id="6_x8r66"]
@@ -29,6 +30,8 @@ shader_parameter/camera_rotation = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
 shader_parameter/camera_aspect = 2.0
 shader_parameter/camera_vfov = 30.0
 shader_parameter/camera_focus = 2.0
+shader_parameter/camera_exposure = 1.6
+shader_parameter/camera_gamma = 2.2
 shader_parameter/frame = 1.0
 shader_parameter/sky_energy = 1.0
 shader_parameter/sky_bottom_colour = Vector3(1, 1, 1)
@@ -45,6 +48,7 @@ script = ExtResource("1_6ass3")
 render_viewport = NodePath("SubViewport")
 render_target = NodePath("SubViewport/RenderTarget")
 render_settings = ExtResource("2_pufi3")
+camera_settings = ExtResource("3_650ys")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=338052361]
 unique_name_in_owner = true

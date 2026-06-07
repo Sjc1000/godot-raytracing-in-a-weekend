@@ -20,9 +20,10 @@ uniform mat3 camera_rotation = mat3(1);
 uniform float camera_aspect = 2.0;
 uniform float camera_vfov = 30.0;
 uniform float camera_focus = 2.0;
+uniform float camera_exposure = 1.0;
+uniform float camera_gamma = 1.0;
+
 //uniform float camera_aperture = 0.005;
-//uniform float camera_exposure = 1.6;
-//uniform float camera_gamma = 2.2;
 //uniform float light_quality = 0.2;
 
 
@@ -394,6 +395,14 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 		} else {
 			throughput *= material.colour; // mix(material.colour, material.specular_colour, do_specular);
 		}
+		
+		// Russian Roulette exit early chance
+		float p = max(throughput.r, max(throughput.g, throughput.b));
+		if (noise(rand) > p) {
+			break;
+		}
+		
+		throughput *= 1.0 / p;
 	}
 	
 	return colour;
@@ -433,6 +442,10 @@ void fragment() {
 	float pixradius = 0.5 * min(SCREEN_PIXEL_SIZE.x, SCREEN_PIXEL_SIZE.y);
 
 	vec3 colour = sample(cam, uv, pixradius, rand);
+	colour *= camera_exposure;
+	colour = pow(colour, vec3(1.0 / camera_gamma));
+	colour = ACESFilm(colour);
+	
 	vec3 old = srgb_to_linear(texture(SCREEN_TEXTURE, SCREEN_UV).rgb);
 	vec3 mixed = linear_to_srgb(mix(old, colour, 1.0 / max(1.0, frame)));
 

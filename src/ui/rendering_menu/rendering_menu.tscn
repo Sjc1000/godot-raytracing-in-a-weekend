@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cmfh046kuwsvt" path="res://src/ui/rendering_menu/rendering_menu.gd" id="1_n56fp"]
 [ext_resource type="PackedScene" uid="uid://ccjqbjmpwy71i" path="res://src/ui/rendering_menu/render_settings.tscn" id="2_gjdss"]
+[ext_resource type="PackedScene" uid="uid://caqsw07c8hqbc" path="res://src/ui/rendering_menu/camera_settings.tscn" id="3_ivpn5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfuxt"]
 bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
@@ -20,7 +21,7 @@ events = [SubResource("InputEventAction_sjdex")]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_n56fp"]
 
-[node name="RenderingMenu" type="PanelContainer" unique_id=154796527 node_paths=PackedStringArray("render_output", "render_settings_ui")]
+[node name="RenderingMenu" type="PanelContainer" unique_id=154796527 node_paths=PackedStringArray("render_output", "render_settings_ui", "camera_settings_ui")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -31,6 +32,7 @@ size_flags_vertical = 3
 script = ExtResource("1_n56fp")
 render_output = NodePath("RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/RenderOutput")
 render_settings_ui = NodePath("RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/RenderSettings")
+camera_settings_ui = NodePath("RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/CameraSettings")
 
 [node name="RenderingContainer" type="MarginContainer" parent="." unique_id=599354483]
 unique_name_in_owner = true
@@ -66,6 +68,9 @@ layout_mode = 2
 text = "Back"
 
 [node name="RenderSettings" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer" unique_id=91146587 instance=ExtResource("2_gjdss")]
+layout_mode = 2
+
+[node name="CameraSettings" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer" unique_id=306682506 instance=ExtResource("3_ivpn5")]
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer" unique_id=1515867233]
