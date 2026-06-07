@@ -22,8 +22,13 @@ func _ready() -> void:
 func select_scene(scene: PackedScene) -> void:
 	if loaded_scene:
 		loaded_scene.queue_free()
+		await get_tree().process_frame
 	
 	var instance: Node3D = scene.instantiate()
+	var scene_name: String = scene.resource_path.get_file()
+	var ext: String = "." + scene.resource_path.get_extension()
+	instance.name = scene_name.rstrip(ext)
+	
 	game_viewport.add_child(instance)
 	loaded_scene = instance
 
@@ -60,5 +65,7 @@ func screenshot() -> void:
 	if not user_data.dir_exists(path):
 		user_data.make_dir_recursive(path)
 	
-	var time := int(Time.get_unix_time_from_system())
-	img.save_png("user://%s/%d.png" % [path, time])
+	var dt := Time.get_datetime_dict_from_system()
+	var screenshot_name := "%02d %02d %02d %02d:%02d:%02d" % [dt["year"], dt["month"], dt["day"], dt["hour"], dt["minute"], dt["second"]]
+	
+	img.save_png("user://%s/%s.png" % [path, screenshot_name])
