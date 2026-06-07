@@ -5,6 +5,7 @@ class_name RenderWorld
 @export var render_viewport: SubViewport
 @export var render_target: RenderTarget
 @export var render_settings: RenderSettings
+@export var camera_settings: CameraSettings
 
 
 @onready var object_information: ObjectUniforms = %object_information

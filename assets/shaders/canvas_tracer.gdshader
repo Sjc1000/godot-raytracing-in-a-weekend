@@ -20,9 +20,9 @@ uniform mat3 camera_rotation = mat3(1);
 uniform float camera_aspect = 2.0;
 uniform float camera_vfov = 30.0;
 uniform float camera_focus = 2.0;
-uniform float camera_aperture = 0.005;
-uniform float camera_exposure = 1.6;
-uniform float camera_gamma = 2.2;
+//uniform float camera_aperture = 0.005;
+//uniform float camera_exposure = 1.6;
+//uniform float camera_gamma = 2.2;
 //uniform float light_quality = 0.2;
 
 
@@ -74,7 +74,7 @@ vec3 hemispheric_sampling(vec3 n, inout Random rand) {
 }
 
 
-Ray get_ray(Camera cam, vec2 uv, vec3 colour, inout Random rand) {
+Ray get_ray(Camera cam, vec2 uv, inout Random rand) {
 	float theta = radians(cam.vfov);
 	float half_height = tan(theta * 0.5);
 	float half_width = cam.aspect * half_height;
@@ -96,7 +96,7 @@ Ray get_ray(Camera cam, vec2 uv, vec3 colour, inout Random rand) {
 	vec3 po = lower_left_corner + uv.x * horizontal + uv.y * vertical;
 	vec3 rd = normalize(po - ro);
 	
-	return Ray(ro, rd, colour);
+	return Ray(ro, rd);
 }
 
 float length_squared(vec3 v) {
@@ -401,11 +401,11 @@ vec3 ray_colour(inout Random rand, Ray ray) {
 
 
 
-vec3 sample(Camera cam, vec2 uv, vec3 colour, float pixradius, inout Random rand) {
+vec3 sample(Camera cam, vec2 uv, float pixradius, inout Random rand) {
 	vec3 output = vec3(0.0);
 	float strength = 1.0 / float(num_rays_per_pixel);
 	for (int i = 0; i < num_rays_per_pixel; i++) {
-		Ray ray = get_ray(cam, uv, colour, rand);
+		Ray ray = get_ray(cam, uv, rand);
 		output += ray_colour(rand, ray) * strength;
 	}
 	return output;
@@ -432,7 +432,7 @@ void fragment() {
 	
 	float pixradius = 0.5 * min(SCREEN_PIXEL_SIZE.x, SCREEN_PIXEL_SIZE.y);
 
-	vec3 colour = sample(cam, uv, vec3(1.0), pixradius, rand);
+	vec3 colour = sample(cam, uv, pixradius, rand);
 	vec3 old = srgb_to_linear(texture(SCREEN_TEXTURE, SCREEN_UV).rgb);
 	vec3 mixed = linear_to_srgb(mix(old, colour, 1.0 / max(1.0, frame)));
 
