@@ -156,6 +156,13 @@ bool plane_is_interior(float a, float b) {
 	return true;
 }
 
+bool ring_is_interior(Ring ring, float a, float b) {
+	float x = (a - 0.5) * 2.0;
+	float y = (b - 0.5) * 2.0;
+	float s = sqrt(x*x + y*y);
+	return s < ring.outter && s > ring.inner;
+}
+
 bool tri_is_interior(float a, float b) {
 	return (a > 0.0 && b > 0.0 && a + b < 1.0);
 }
@@ -192,6 +199,44 @@ bool hit_plane(Plane plane, Ray ray, Interval interval, inout HitRecord hit) {
 	set_face_normal(hit, ray, normal);
 	return true;
 }
+
+
+bool hit_ring(Ring ring, Ray ray, Interval interval, inout HitRecord hit) {
+	vec3 n = cross(ring.plane.u, ring.plane.v);
+	vec3 normal = normalize(n);
+	vec3 w = n / dot(n, n);
+	float d = dot(normal, ring.plane.q);
+	float denom = dot(normal, ray.direction);
+	
+	if (abs(denom) < 1e-8) {
+		return false;
+	}
+	
+	float t = (d - dot(normal, ray.origin)) / denom;
+	if (!interval_contains(interval, t)) {
+		return false;
+	}
+	
+	vec3 intersection = at(ray, t);
+	vec3 planar_hit_vector = intersection - ring.plane.q;
+	float alpha = dot(w, cross(planar_hit_vector, ring.plane.v));
+	float beta = dot(w, cross(ring.plane.u, planar_hit_vector));
+	
+	if (!plane_is_interior(alpha, beta)) {
+		return false;
+	}
+	if (!ring_is_interior(ring, alpha, beta)) {
+		return false;
+	}
+	
+	hit.t = t;
+	hit.point = intersection;
+	hit.u = alpha;
+	hit.v = beta;
+	set_face_normal(hit, ray, normal);
+	return true;
+}
+
 
 bool hit_tri(Plane plane, Ray ray, Interval interval, inout HitRecord hit) {
 	vec3 n = cross(plane.u, plane.v);
@@ -329,6 +374,15 @@ bool hit_world(Ray ray, Interval interval, inout HitRecord hit) {
 			case OBJECT_PLANE:
 				Plane plane = unpack_plane(data_ind);
 				if (hit_plane(plane, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
+					hit_anything = true;
+					closest_so_far = temp_rec.t;
+					hit = temp_rec;
+					hit.material = material_from_index(material_ind, albedo_texture_ind);
+				}
+				break;
+			case OBJECT_RING:
+				Ring ring = unpack_ring(data_ind);
+				if (hit_ring(ring, ray, Interval(interval.tmin, closest_so_far), temp_rec)) {
 					hit_anything = true;
 					closest_so_far = temp_rec.t;
 					hit = temp_rec;

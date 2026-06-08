@@ -6,6 +6,7 @@ enum ObjectKind {
 	Plane = 1,
 	BoundingBox = 2,
 	TriangleList = 3,
+	Ring = 4,
 }
 
 

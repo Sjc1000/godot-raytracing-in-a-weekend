@@ -8,6 +8,7 @@ const int OBJECT_SPHERE = 0;
 const int OBJECT_PLANE = 1;
 const int OBJECT_AABB = 2;
 const int OBJECT_TRIANGLE_LIST = 3;
+const int OBJECT_RING = 4;
 
 
 uniform int object_count;
@@ -43,6 +44,12 @@ struct Plane {
 	vec3 v;
 };
 
+struct Ring {
+	float inner;
+	float outter;
+	Plane plane;
+};
+
 Sphere unpack_sphere(int i) {
 	Sphere sphere;
 	sphere.center = vec3(data[i], data[i + 1], data[i + 2]);
@@ -56,4 +63,12 @@ Plane unpack_plane(int i) {
 	plane.u = vec3(data[i + 3], data[i + 4], data[i + 5]);
 	plane.v = vec3(data[i + 6], data[i + 7], data[i + 8]);
 	return plane;
+}
+
+Ring unpack_ring(int i) {
+	Ring ring;
+	ring.inner = data[i];
+	ring.outter = data[i + 1];
+	ring.plane = unpack_plane(i + 2);
+	return ring;
 }
