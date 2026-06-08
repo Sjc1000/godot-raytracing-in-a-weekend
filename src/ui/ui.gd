@@ -21,6 +21,9 @@ func _ready() -> void:
 	rendering_menu.camera_settings_ui.settings = camera_settings
 	rendering_menu.camera_settings_ui.populate()
 	
+	var status := world_manager.render_world.status
+	rendering_menu.world_status = status
+	
 	main_menu.show()
 	rendering_menu.hide()
 

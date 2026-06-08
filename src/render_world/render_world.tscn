@@ -6,10 +6,21 @@
 [ext_resource type="Script" uid="uid://fgbe3py07c73" path="res://src/render_world/camera_information.gd" id="3_6qr6q"]
 [ext_resource type="Resource" uid="uid://gvkw8dm1hfxh" path="res://src/render_world/camera_settings/resources/default_camera_settings.tres" id="3_650ys"]
 [ext_resource type="Script" uid="uid://dj1mvcbhk066m" path="res://src/render_world/render_target.gd" id="4_fj33b"]
+[ext_resource type="Script" uid="uid://bg4p5r2mgwxra" path="res://src/render_world/world_statuc_counts_resource.gd" id="4_nux0i"]
 [ext_resource type="Script" uid="uid://creds4knyybr7" path="res://src/render_world/object_information.gd" id="4_rcnuk"]
+[ext_resource type="Script" uid="uid://igl3gs13vamb" path="res://src/render_world/world_status_resource.gd" id="5_1f5jo"]
 [ext_resource type="Script" uid="uid://b3rx5r560sx7t" path="res://src/render_world/render_settings/render_settings.gd" id="6_x8r66"]
 
 [sub_resource type="Theme" id="Theme_584bw"]
+
+[sub_resource type="Resource" id="Resource_nux0i"]
+script = ExtResource("4_nux0i")
+metadata/_custom_type_script = "uid://bg4p5r2mgwxra"
+
+[sub_resource type="Resource" id="Resource_af4nv"]
+script = ExtResource("5_1f5jo")
+counts = SubResource("Resource_nux0i")
+metadata/_custom_type_script = "uid://igl3gs13vamb"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6ass3"]
 shader = ExtResource("2_mekx6")
@@ -50,6 +61,7 @@ render_viewport = NodePath("SubViewport")
 render_target = NodePath("SubViewport/RenderTarget")
 render_settings = ExtResource("2_pufi3")
 camera_settings = ExtResource("3_650ys")
+status = SubResource("Resource_af4nv")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=338052361]
 unique_name_in_owner = true

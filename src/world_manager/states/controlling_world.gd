@@ -9,7 +9,7 @@ var restart_on_exit := false
 
 
 func enter() -> void:
-	restart_on_exit = not world_manager.render_world.paused and not world_manager.render_world.stopped
+	restart_on_exit = not world_manager.render_world.status.paused and not world_manager.render_world.status.stopped
 	world_manager.render_world.stop()
 	world_manager.world_enabled = true
 

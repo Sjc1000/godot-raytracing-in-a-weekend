@@ -116,6 +116,21 @@ texture = SubResource("CanvasTexture_n56fp")
 expand_mode = 1
 stretch_mode = 4
 
+[node name="HBoxContainer2" type="HBoxContainer" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer" unique_id=1227234287]
+layout_mode = 2
+
+[node name="RenderedFrames" type="Label" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1246517937]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Frame:"
+
+[node name="Fps" type="Label" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1704197162]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Average Fps:"
+
 [node name="HBoxContainer" type="HBoxContainer" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer" unique_id=1398372742]
 layout_mode = 2
 

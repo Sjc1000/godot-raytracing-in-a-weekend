@@ -22,6 +22,19 @@ signal exit()
 @onready var stop_tracing_ui: Button = %StopTracing
 @onready var toggle_pause_ui: Button = %TogglePause
 @onready var start_tracing_ui: Button = %StartTracing
+@onready var rendered_frames: Label = %RenderedFrames
+@onready var fps: Label = %Fps
+
+
+var world_status: WorldStatusResource:
+	set(status):
+		if world_status != null:
+			# disconnect
+			pass
+		
+		world_status = status
+		# connect
+		world_status.counts.changed.connect(_on_counters_changed)
 
 
 func reset_render_output() -> void:
@@ -71,3 +84,8 @@ func _on_control_world_pressed() -> void:
 
 func _on_screenshot_pressed() -> void:
 	screenshot.emit()
+
+
+func _on_counters_changed() -> void:
+	rendered_frames.text = "Frame: %d" % [world_status.counts.rendered_frames]
+	fps.text = "Average Fps: %f" % [world_status.counts.avg_fps]

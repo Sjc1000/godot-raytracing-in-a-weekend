@@ -13,11 +13,14 @@ class_name RenderWorld
 @onready var render_settings_node: RenderSettingsUniforms = %render_settings
 
 
-var paused: bool = true
-var stopped: bool = true
+#var paused: bool = true
+#var stopped: bool = true
+@export var status := WorldStatusResource.new()
 
 
 func _ready() -> void:
+	render_target.counts = status.counts
+	
 	render_settings.changed.connect(_on_render_settings_changed)
 	_on_render_settings_changed()
 	
@@ -33,7 +36,7 @@ func load_world(anchor: Node3D) -> void:
 
 
 func start() -> void:
-	stopped = false
+	status.stopped = false
 	unpause()
 
 
@@ -41,22 +44,22 @@ func pause() -> void:
 	render_viewport.process_mode = Node.PROCESS_MODE_DISABLED
 	render_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	render_target.process_mode = Node.PROCESS_MODE_DISABLED
-	paused = true
+	status.paused = true
 
 
 func unpause() -> void:
 	render_viewport.process_mode = Node.PROCESS_MODE_ALWAYS
 	render_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	render_target.process_mode = Node.PROCESS_MODE_ALWAYS
-	paused = false
+	status.paused = false
 
 
 func reset() -> void:
-	render_target.rendered_frames = 0
+	status.counts.rendered_frames = 0
 
 
 func stop() -> void:
-	stopped = true
+	status.stopped = true
 	reset()
 	pause()
 

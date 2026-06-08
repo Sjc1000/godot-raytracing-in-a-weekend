@@ -8,7 +8,7 @@ extends State
 
 
 func enter() -> void:
-	if not world_manager.render_world.stopped:
+	if not world_manager.render_world.status.stopped:
 		world_manager.render_world.stop()
 		ui.rendering_menu.stop()
 	ui.main_menu.show()
