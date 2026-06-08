@@ -325,22 +325,22 @@ shape = SubResource("SphereShape3D_v40oh")
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1887664294]
 transform = Transform3D(0.9999984, 0, 0.001731053, 0.001731053, -4.371139e-08, -0.9999984, 7.566673e-11, 1, -4.3711317e-08, 3.6291752, 19.993694, 6.897769)
-visible = false
+layers = 2
 mesh = SubResource("PlaneMesh_ql4sk")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ObjectAnchor" unique_id=341790371]
 transform = Transform3D(0.9999984, 0, 0.001731053, 0.001731053, -4.371139e-08, -0.9999984, 7.566673e-11, 1, -4.3711317e-08, 0.526006, 17.677582, 11.838387)
-visible = false
+layers = 2
 mesh = SubResource("PlaneMesh_xgkeo")
 
 [node name="MeshInstance3D19" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1051655451]
 transform = Transform3D(0.9006178, 0.43460912, 0.0015590006, 0.001731053, -4.371139e-08, -0.9999984, -0.43460843, 0.9006192, -0.00075237075, 5.536929, 10.5591755, 11.599415)
-visible = false
+layers = 2
 mesh = SubResource("PlaneMesh_gpudr")
 
 [node name="MeshInstance3D18" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1532182877]
 transform = Transform3D(0.47897553, -0.8778278, 0.00082917174, 0.001731053, -4.371139e-08, -0.9999984, 0.8778264, 0.4789763, 0.0015195456, 10.273369, 15.592165, 9.417948)
-visible = false
+layers = 2
 mesh = SubResource("PlaneMesh_hgi55")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1217077946]
@@ -348,12 +348,12 @@ environment = SubResource("Environment_arl5o")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=157887016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9745588, 0, 11.1318245)
-visible = false
+layers = 2
 mesh = SubResource("SphereMesh_4aj6w")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=558463094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.572327, 0.735764, 7.506174)
-visible = false
+layers = 2
 mesh = SubResource("SphereMesh_cxicx")
 
 [editable path="Player"]

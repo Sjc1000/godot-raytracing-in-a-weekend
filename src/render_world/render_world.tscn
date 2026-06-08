@@ -90,6 +90,7 @@ script = ExtResource("3_6qr6q")
 [node name="object_information" type="Node" parent="SubViewport/RenderTarget" unique_id=631112924]
 unique_name_in_owner = true
 script = ExtResource("4_rcnuk")
+object_mask = 3
 
 [node name="render_settings" type="Node" parent="SubViewport/RenderTarget" unique_id=1094446082]
 unique_name_in_owner = true

@@ -2,6 +2,8 @@ extends Node
 class_name ObjectUniforms
 
 
+@export_flags_3d_render var object_mask: int = 1
+
 @onready var color_rect: ColorRect = %RenderTarget
 @onready var shader: ShaderMaterial = %RenderTarget.material
 
@@ -52,6 +54,9 @@ func set_sky(world: WorldData, environment: WorldEnvironment) -> void:
 
 
 func set_object_uniform(world: WorldData, instance: MeshInstance3D):
+	if not instance.visible or (object_mask & instance.layers == 0):
+		return
+	
 	var mesh := instance.mesh
 	if mesh is SphereMesh:
 		set_sphere_data(world, instance, mesh)

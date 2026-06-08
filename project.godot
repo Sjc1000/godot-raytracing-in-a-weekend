@@ -103,6 +103,10 @@ flyspeed_up={
 ]
 }
 
+[layer_names]
+
+3d_render/layer_2="render world"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
