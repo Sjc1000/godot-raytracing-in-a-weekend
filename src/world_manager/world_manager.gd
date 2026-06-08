@@ -27,7 +27,7 @@ func select_scene(scene: PackedScene) -> void:
 	var instance: Node3D = scene.instantiate()
 	var scene_name: String = scene.resource_path.get_file()
 	var ext: String = "." + scene.resource_path.get_extension()
-	instance.name = scene_name.rstrip(ext)
+	instance.name = scene_name.trim_suffix(ext)
 	
 	game_viewport.add_child(instance)
 	loaded_scene = instance

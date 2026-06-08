@@ -44,7 +44,6 @@ ui = NodePath("../../../Ui")
 metadata/_custom_type_script = "uid://ci1po4rp0fcca"
 
 [node name="RenderContainer" parent="." unique_id=1609572034 instance=ExtResource("2_3s6yk")]
-stretch = true
 
 [node name="GameWorldContainer" type="SubViewportContainer" parent="." unique_id=1404821845]
 anchors_preset = 15

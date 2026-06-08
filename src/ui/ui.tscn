@@ -21,11 +21,11 @@ fullscreen_output = NodePath("FullscreenOutput")
 
 [node name="MainMenu" parent="." unique_id=1307295637 instance=ExtResource("2_qemve")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 
 [node name="RenderingMenu" parent="." unique_id=154796527 instance=ExtResource("3_qemve")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 
 [node name="FullscreenOutput" type="TextureRect" parent="." unique_id=183354653]

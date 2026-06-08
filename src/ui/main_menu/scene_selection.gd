@@ -13,4 +13,4 @@ func _ready() -> void:
 func populate() -> void:
 	var scene_name: String = scene.resource_path.get_file()
 	var ext: String = "." + scene.resource_path.get_extension()
-	name_label.text = scene_name.rstrip(ext)
+	name_label.text = scene_name.trim_suffix(ext)
