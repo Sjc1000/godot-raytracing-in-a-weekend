@@ -80,7 +80,7 @@ func set_ring_data(world: WorldData, instance: MeshInstance3D, data: RaytraceRin
 	
 	world.pack_float(data.inner)
 	world.pack_float(data.outter)
-	set_plane_quv(world, instance, data)
+	set_oriented_plane_data(world, instance, data.size, data.orientation)
 	set_object_data(world, kind, object_index, 1, mat)
 
 
@@ -234,17 +234,17 @@ func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: Plane
 	var object_index: int = world_data.data_size
 	var mat := get_material(instance.material_override, data.surface_get_material(0))
 	
-	set_plane_quv(world_data, instance, data)
+	set_oriented_plane_data(world_data, instance, data.size, data.orientation)
 	set_object_data(world_data, kind, object_index, 1, mat)
 
 
-func set_plane_quv(world_data: WorldData, instance: MeshInstance3D, data: PlaneMesh) -> void:
+func set_oriented_plane_data(world_data: WorldData, instance: MeshInstance3D, size: Vector2, orientation: PlaneMesh.Orientation) -> void:
 	var local_q: Vector3
 	var local_u: Vector3
 	var local_v: Vector3
-	var half_size: Vector2 = data.size / 2.0
+	var half_size: Vector2 = size / 2.0
 
-	match data.orientation:
+	match orientation:
 		PlaneMesh.Orientation.FACE_Z:
 			local_q = Vector3(-half_size.x, -half_size.y, 0.0)
 			local_u = Vector3(half_size.x, -half_size.y, 0.0)

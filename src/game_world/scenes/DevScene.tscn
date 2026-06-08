@@ -6,24 +6,31 @@
 albedo_color = Color(0.06666667, 1, 0.07450981, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_584bw"]
-size = Vector2(5, 5)
+size = Vector2(10, 8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxicx"]
 albedo_color = Color(0.9490196, 0.039215688, 0.05490196, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_4aj6w"]
-size = Vector2(5, 5)
+size = Vector2(10, 5)
 orientation = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgi55"]
 albedo_color = Color(0.08235294, 0.078431375, 1, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_v40oh"]
-size = Vector2(5, 5)
+size = Vector2(5, 8)
 orientation = 2
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ql4sk"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_584bw"]
+size = Vector2(10, 2)
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
-energy_multiplier = 0.8
+energy_multiplier = 0.1
 
 [sub_resource type="Sky" id="Sky_jkpqq"]
 sky_material = SubResource("ProceduralSkyMaterial_4ae0v")
@@ -38,18 +45,24 @@ transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.
 [node name="ObjectAnchor" type="Node3D" parent="." unique_id=68011365]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1346415407]
+transform = Transform3D(1, 0, 0, 0, 0.89505506, -0.4459557, 0, 0.4459557, 0.89505506, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_tw38q")
 mesh = SubResource("PlaneMesh_584bw")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1358628216]
-transform = Transform3D(1, -1.5233803e-10, 1.1368684e-13, 9.267287e-11, 1.0000001, 0, -1.1368684e-13, -1.1641532e-10, 1.0000001, -7.999956, 0.026635658, -1.3474963e-05)
+transform = Transform3D(0.7414534, 0.66877216, 0.0546899, -0.5191681, 0.6234026, -0.58466554, -0.42510182, 0.40510902, 0.80942917, -4.722031, 6.8983445, 1.5897207)
 material_override = SubResource("StandardMaterial3D_cxicx")
 mesh = SubResource("PlaneMesh_4aj6w")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor" unique_id=177720926]
-transform = Transform3D(1, -1.5233803e-10, 1.1368684e-13, 9.267287e-11, 1.0000001, 0, -1.1368684e-13, -1.1641532e-10, 1.0000001, 7.999956, -0.026635658, 1.3474963e-05)
+transform = Transform3D(0.2812178, 0.00075875875, -0.95964426, 0.0030132236, 0.999995, 0.0016736677, 0.9596396, -0.003362285, 0.28121394, 9.43767, 3.4450963, -2.9967568)
 material_override = SubResource("StandardMaterial3D_hgi55")
 mesh = SubResource("PlaneMesh_v40oh")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="ObjectAnchor" unique_id=2025603974]
+transform = Transform3D(1, -1.5233803e-10, 1.1368684e-13, 9.267287e-11, 1.0000001, 0, -1.1368684e-13, -1.1641532e-10, 1.0000001, 0.011438217, 8.334442, -6.9672604)
+material_override = SubResource("StandardMaterial3D_ql4sk")
+mesh = SubResource("QuadMesh_584bw")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1217077946]
 environment = SubResource("Environment_arl5o")
