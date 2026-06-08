@@ -1,5 +1,5 @@
 const int MAX_OBJECT_COUNT = 100;
-const int MAX_DATA_COUNT = 2000;
+const int MAX_DATA_COUNT = 20000;
 const int MAX_TEXTURE_COUNT = 64;
 
 

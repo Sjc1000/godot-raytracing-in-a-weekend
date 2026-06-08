@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://co0gs868tu6jy"]
+
+[ext_resource type="PackedScene" uid="uid://3i2r120jrr3f" path="res://src/game_world/scenes/props/CornellBox.tscn" id="1_n8771"]
+[ext_resource type="ArrayMesh" uid="uid://cqt208clws0v6" path="res://assets/meshes/suzanne.obj" id="2_oorx8"]
+[ext_resource type="PackedScene" uid="uid://dbbqn3rv6ix4c" path="res://src/game_world/controllers/flycam/player_flycam.tscn" id="3_2t5wq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgkeo"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 10.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tw38q"]
+material = SubResource("StandardMaterial3D_xgkeo")
+size = Vector2(4, 4)
+orientation = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxicx"]
+albedo_color = Color(0.4745098, 0.6392157, 1, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
+energy_multiplier = 0.1
+
+[sub_resource type="Sky" id="Sky_jkpqq"]
+sky_material = SubResource("ProceduralSkyMaterial_4ae0v")
+
+[sub_resource type="Environment" id="Environment_arl5o"]
+background_mode = 2
+sky = SubResource("Sky_jkpqq")
+
+[node name="SuzanneTest" type="Node3D" unique_id=1847696184]
+transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.9999939, -0.0010153984, 1.6963656e-06, 0.0010153984, 0.99999946, 0, 0, 0)
+
+[node name="ObjectAnchor" type="Node3D" parent="." unique_id=68011365]
+
+[node name="CornellBox" parent="ObjectAnchor" unique_id=502397461 instance=ExtResource("1_n8771")]
+
+[node name="MeshInstance3D10" parent="ObjectAnchor/CornellBox" index="2" unique_id=2021400161]
+mesh = SubResource("PlaneMesh_tw38q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1458555868]
+transform = Transform3D(1.7308658, 0.0014748573, 1.0020485, -0.3569307, 1.8697245, 0.6137842, -0.9363247, -0.71002007, 1.6183842, 0.0109213935, 3.2802129, -0.0033307436)
+material_override = SubResource("StandardMaterial3D_cxicx")
+mesh = ExtResource("2_oorx8")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1217077946]
+environment = SubResource("Environment_arl5o")
+
+[node name="PlayerFlycam" parent="." unique_id=94538943 instance=ExtResource("3_2t5wq")]
+transform = Transform3D(0.96592706, 0.00037625208, 0.2588177, -0.00014935673, 1.0000031, -0.0008963266, -0.25881782, 0.0008271304, 0.965927, 3.016985, 5.103246, 13.743902)
+
+[editable path="ObjectAnchor/CornellBox"]

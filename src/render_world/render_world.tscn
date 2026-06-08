@@ -44,6 +44,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_584bw")
+stretch = true
 script = ExtResource("1_6ass3")
 render_viewport = NodePath("SubViewport")
 render_target = NodePath("SubViewport/RenderTarget")

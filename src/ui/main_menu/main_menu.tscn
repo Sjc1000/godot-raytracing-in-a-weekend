@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://lwfi52cy8k5s" path="res://src/ui/main_menu/scene_selection.tscn" id="3_osdni"]
 [ext_resource type="PackedScene" uid="uid://dosj1epw824w5" path="res://src/game_world/scenes/PlayableCornell.tscn" id="4_hhctb"]
 [ext_resource type="PackedScene" uid="uid://jvlgaw5oc4t2" path="res://src/game_world/scenes/TrianglesWorking.tscn" id="5_2rik1"]
+[ext_resource type="PackedScene" uid="uid://co0gs868tu6jy" path="res://src/game_world/scenes/SuzanneTest.tscn" id="6_hhctb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhctb"]
 bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
@@ -20,7 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2hyyg")
-scenes = Array[PackedScene]([ExtResource("2_4ux21"), ExtResource("3_6ut4k"), ExtResource("4_hhctb"), ExtResource("5_2rik1")])
+scenes = Array[PackedScene]([ExtResource("2_4ux21"), ExtResource("3_6ut4k"), ExtResource("4_hhctb"), ExtResource("5_2rik1"), ExtResource("6_hhctb")])
 scene_ui = ExtResource("3_osdni")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1914827861]

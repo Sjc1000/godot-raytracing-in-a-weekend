@@ -52,7 +52,6 @@ func set_sky(world: WorldData, environment: WorldEnvironment) -> void:
 
 
 func set_object_uniform(world: WorldData, instance: MeshInstance3D):
-	#print(mesh)
 	var mesh := instance.mesh
 	if mesh is SphereMesh:
 		set_sphere_data(world, instance, mesh)
@@ -60,10 +59,10 @@ func set_object_uniform(world: WorldData, instance: MeshInstance3D):
 		set_plane_data(world, instance, mesh)
 	elif mesh is BoxMesh:
 		set_box_data(world, instance, mesh)
-	else:
-		#var triangles := mesh.get_faces()
+	elif mesh is Mesh:
 		set_triangle_data(world, instance, mesh)
-		#push_warning("Unsupported mesh type: ", mesh)
+	else:
+		push_warning("Unsupported mesh type: ", mesh)
 
 
 func set_triangle_data(world: WorldData, instance: MeshInstance3D, data: Mesh) -> void:
@@ -87,9 +86,8 @@ func set_triangle_data(world: WorldData, instance: MeshInstance3D, data: Mesh) -
 		data_count += 1
 		i += 3
 
-	
-	set_object_data(world, kind, object_index, data_count, instance.mesh.material)
-
+	var mat := get_material(instance.material_override, data.surface_get_material(0))
+	set_object_data(world, kind, object_index, data_count, mat)
 
 func set_bounding_box_data(world: WorldData, instance: VisualInstance3D, children_size: int) -> void:
 	var global_box: AABB = instance.global_transform * instance.get_aabb()
@@ -134,7 +132,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Plane
 	#var object_index: int = world.planes.size()
 	var half_size: Vector3 = data.size / 2.0
-	
+	var mat := get_material(instance.material_override, data.surface_get_material(0))
 	# Front facing plane 
 	#  v ---
 	#   |   |
@@ -158,7 +156,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.pack_vec3(bbl)
 	world.pack_vec3(bottom_u)
 	world.pack_vec3(bottom_v)
-	set_object_data(world, kind, object_index, 1, data.material)
+	set_object_data(world, kind, object_index, 1, mat)
 	
 	# Back
 	#var back_q: Vector3 = bbr
@@ -168,7 +166,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.pack_vec3(bbr)
 	world.pack_vec3(back_u)
 	world.pack_vec3(back_v)
-	set_object_data(world, kind, object_index, 1, data.material)
+	set_object_data(world, kind, object_index, 1, mat)
 	
 	# Right
 	#var right_q: Vector3 = bfr
@@ -178,7 +176,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.pack_vec3(bfr)
 	world.pack_vec3(right_u)
 	world.pack_vec3(right_v)
-	set_object_data(world, kind, object_index, 1, data.material)
+	set_object_data(world, kind, object_index, 1, mat)
 	
 	# Front
 	#var front_q: Vector3 = bfl
@@ -188,7 +186,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.pack_vec3(bfl)
 	world.pack_vec3(front_u)
 	world.pack_vec3(front_v)
-	set_object_data(world, kind, object_index, 1, data.material)
+	set_object_data(world, kind, object_index, 1, mat)
 	
 	# Left
 	#var left_q: Vector3 = bbl
@@ -198,7 +196,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.pack_vec3(bbl)
 	world.pack_vec3(left_u)
 	world.pack_vec3(left_v)
-	set_object_data(world, kind, object_index, 1, data.material)
+	set_object_data(world, kind, object_index, 1, mat)
 	
 	# Top
 	#var top_q: Vector3 = tfl
@@ -208,7 +206,7 @@ func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> 
 	world.pack_vec3(tfl)
 	world.pack_vec3(top_u)
 	world.pack_vec3(top_v)
-	set_object_data(world, kind, object_index, 1, data.material)
+	set_object_data(world, kind, object_index, 1, mat)
 
 
 func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: PlaneMesh) -> void:
@@ -218,6 +216,7 @@ func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: Plane
 	#var material_index: int = set_material_data(world_data, data.material)
 	var size: Vector2 = data.size
 	var half_size: Vector2 = size / 2.0
+	var mat := get_material(instance.material_override, data.surface_get_material(0))
 	
 	# WARNING: Currently only 'Face Z' orientation works.
 	# TODO: Support different orientation options.
@@ -237,14 +236,15 @@ func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: Plane
 	world_data.pack_vec3(q)
 	world_data.pack_vec3(u)
 	world_data.pack_vec3(v)
-	set_object_data(world_data, kind, object_index, 1, data.material)
+	set_object_data(world_data, kind, object_index, 1, mat)
 
 
 func set_sphere_data(world_data: WorldData, instance: MeshInstance3D, data: SphereMesh) -> void:
 	set_bounding_box_data(world_data, instance, 1)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Sphere
 	var object_index: int = world_data.data_size
-	set_object_data(world_data, kind, object_index, 1, data.material)
+	var mat := get_material(instance.material_override, data.surface_get_material(0))
+	set_object_data(world_data, kind, object_index, 1, mat)
 	world_data.pack_vec3(instance.global_position)
 	world_data.pack_float(data.radius)
 
@@ -279,3 +279,13 @@ func set_object_data(world_data: WorldData, kind: WorldData.ObjectKind, object_i
 		world_data.visited_materials.set(material, material_index)
 	
 	world_data.push_object(kind, object_index, data_count, material_index, albedo_texture)
+
+
+
+
+func get_material(override, mesh_material) -> Material:
+	if override:
+		return override
+	if mesh_material:
+		return mesh_material
+	return StandardMaterial3D.new()
