@@ -16,7 +16,7 @@ var active_state: State :
 		
 		active_state = new_value
 		active_state.enter()
-		print("%s entered state: %s" % [name, active_state])
+		#print("%s entered state: %s" % [name, active_state])
 
 
 func _ready() -> void:

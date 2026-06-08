@@ -6,16 +6,12 @@ class_name RenderWorld
 @export var render_target: RenderTarget
 @export var render_settings: RenderSettings
 @export var camera_settings: CameraSettings
+@export var status: WorldStatusResource
 
 
 @onready var object_information: ObjectUniforms = %object_information
 @onready var camera_information: CameraUniforms = %camera_information
 @onready var render_settings_node: RenderSettingsUniforms = %render_settings
-
-
-#var paused: bool = true
-#var stopped: bool = true
-@export var status := WorldStatusResource.new()
 
 
 func _ready() -> void:
