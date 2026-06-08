@@ -76,30 +76,13 @@ func set_ring_data(world: WorldData, instance: MeshInstance3D, data: RaytraceRin
 	set_bounding_box_data(world, instance, 1)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Ring
 	var object_index: int = world.data_size
-	var size: Vector2 = data.size
-	var half_size: Vector2 = size / 2.0
 	var mat := get_material(instance.material_override, data.surface_get_material(0))
 	
-	# WARNING: Currently only 'Face Z' orientation works.
-	# TODO: Support different orientation options.
-	
-	# Global position of bottom left
-	var q: Vector3 = instance.to_global(Vector3(-half_size.x, -half_size.y, 0.0))
-	
-	# TODO: Look into smarter ways for these next 2 directions
-	# This works but idk if its ideal
-	
-	# Direction to bottom right
-	var u: Vector3 = instance.to_global(Vector3(+half_size.x, -half_size.y, 0.0)) - q
-	
-	# Direction to top left
-	var v: Vector3 = instance.to_global(Vector3(-half_size.x, +half_size.y, 0.0)) - q
 	world.pack_float(data.inner)
 	world.pack_float(data.outter)
-	world.pack_vec3(q)
-	world.pack_vec3(u)
-	world.pack_vec3(v)
+	set_plane_quv(world, instance, data)
 	set_object_data(world, kind, object_index, 1, mat)
+
 
 func set_triangle_data(world: WorldData, instance: MeshInstance3D, data: Mesh) -> void:
 	set_bounding_box_data(world, instance, 1)
@@ -249,29 +232,38 @@ func set_plane_data(world_data: WorldData, instance: MeshInstance3D, data: Plane
 	set_bounding_box_data(world_data, instance, 1)
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.Plane
 	var object_index: int = world_data.data_size
-	var size: Vector2 = data.size
-	var half_size: Vector2 = size / 2.0
 	var mat := get_material(instance.material_override, data.surface_get_material(0))
 	
-	# WARNING: Currently only 'Face Z' orientation works.
-	# TODO: Support different orientation options.
+	set_plane_quv(world_data, instance, data)
+	set_object_data(world_data, kind, object_index, 1, mat)
+
+
+func set_plane_quv(world_data: WorldData, instance: MeshInstance3D, data: PlaneMesh) -> void:
+	var local_q: Vector3
+	var local_u: Vector3
+	var local_v: Vector3
+	var half_size: Vector2 = data.size / 2.0
+
+	match data.orientation:
+		PlaneMesh.Orientation.FACE_Z:
+			local_q = Vector3(-half_size.x, -half_size.y, 0.0)
+			local_u = Vector3(half_size.x, -half_size.y, 0.0)
+			local_v = Vector3(-half_size.x, half_size.y, 0.0)
+		PlaneMesh.Orientation.FACE_X:
+			local_q = Vector3(0.0, -half_size.y, -half_size.x)
+			local_u = Vector3(0.0, -half_size.y, half_size.x)
+			local_v = Vector3(0.0, half_size.y, -half_size.x)
+		PlaneMesh.Orientation.FACE_Y:
+			local_q = Vector3(-half_size.x, 0.0, -half_size.y)
+			local_u = Vector3(half_size.x, 0.0, -half_size.y)
+			local_v = Vector3(-half_size.x, 0.0, half_size.y)
 	
-	# Global position of bottom left
-	var q: Vector3 = instance.to_global(Vector3(-half_size.x, -half_size.y, 0.0))
-	
-	# TODO: Look into smarter ways for these next 2 directions
-	# This works but idk if its ideal
-	
-	# Direction to bottom right
-	var u: Vector3 = instance.to_global(Vector3(+half_size.x, -half_size.y, 0.0)) - q
-	
-	# Direction to top left
-	var v: Vector3 = instance.to_global(Vector3(-half_size.x, +half_size.y, 0.0)) - q
-	
+	var q: Vector3 = instance.to_global(local_q)
+	var u: Vector3 = instance.to_global(local_u) - q
+	var v: Vector3 = instance.to_global(local_v) - q
 	world_data.pack_vec3(q)
 	world_data.pack_vec3(u)
 	world_data.pack_vec3(v)
-	set_object_data(world_data, kind, object_index, 1, mat)
 
 
 func set_sphere_data(world_data: WorldData, instance: MeshInstance3D, data: SphereMesh) -> void:

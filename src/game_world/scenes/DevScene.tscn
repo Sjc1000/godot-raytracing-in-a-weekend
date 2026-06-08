@@ -1,83 +1,29 @@
 [gd_scene format=3 uid="uid://cfimc0qffy1a3"]
 
 [ext_resource type="PackedScene" uid="uid://dbbqn3rv6ix4c" path="res://src/game_world/controllers/flycam/player_flycam.tscn" id="1_4aj6w"]
-[ext_resource type="Script" uid="uid://cbymv6wtoxef1" path="res://src/primitives/ring.gd" id="1_cxicx"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ab7mr"]
-roughness = 0.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tw38q"]
+albedo_color = Color(0.06666667, 1, 0.07450981, 1)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_61854"]
-size = Vector2(10, 10)
-orientation = 2
+[sub_resource type="PlaneMesh" id="PlaneMesh_584bw"]
+size = Vector2(5, 5)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_w4afe"]
-size = Vector2(10, 10)
-orientation = 2
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxicx"]
+albedo_color = Color(0.9490196, 0.039215688, 0.05490196, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jkpqq"]
-emission_enabled = true
-emission = Color(0.105882354, 0.7921569, 0.11764706, 1)
-emission_energy_multiplier = 5.0
+[sub_resource type="PlaneMesh" id="PlaneMesh_4aj6w"]
+size = Vector2(5, 5)
+orientation = 0
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_ql4sk"]
-size = Vector2(4, 4)
-orientation = 2
-script = ExtResource("1_cxicx")
-inner = 0.7
-metadata/_custom_type_script = "uid://cbymv6wtoxef1"
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v40oh"]
-emission_enabled = true
-emission = Color(0.13109085, 0.4065994, 0.5251654, 1)
-emission_energy_multiplier = 5.0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_cxicx"]
-size = Vector2(4, 4)
-orientation = 2
-script = ExtResource("1_cxicx")
-inner = 0.9
-metadata/_custom_type_script = "uid://cbymv6wtoxef1"
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgkeo"]
-emission_enabled = true
-emission = Color(0.94692856, 0.48922426, 0.6224507, 1)
-emission_energy_multiplier = 5.0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_tw38q"]
-orientation = 2
-script = ExtResource("1_cxicx")
-inner = 0.4
-metadata/_custom_type_script = "uid://cbymv6wtoxef1"
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgi55"]
+albedo_color = Color(0.08235294, 0.078431375, 1, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_v40oh"]
-orientation = 2
-script = ExtResource("1_cxicx")
-inner = 0.4
-metadata/_custom_type_script = "uid://cbymv6wtoxef1"
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30cu5"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_k6w6y"]
-size = Vector2(10, 10)
-orientation = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frqgp"]
-albedo_color = Color(0, 1, 0, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_wpwx0"]
-size = Vector2(10, 10)
-orientation = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gpudr"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_41o2j"]
-material = SubResource("StandardMaterial3D_gpudr")
-size = Vector2(10, 10)
+size = Vector2(5, 5)
 orientation = 2
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
-energy_multiplier = 0.1
+energy_multiplier = 0.8
 
 [sub_resource type="Sky" id="Sky_jkpqq"]
 sky_material = SubResource("ProceduralSkyMaterial_4ae0v")
@@ -91,61 +37,22 @@ transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.
 
 [node name="ObjectAnchor" type="Node3D" parent="." unique_id=68011365]
 
-[node name="CornellBox" type="Node3D" parent="ObjectAnchor" unique_id=502397461]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1346415407]
+material_override = SubResource("StandardMaterial3D_tw38q")
+mesh = SubResource("PlaneMesh_584bw")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="ObjectAnchor/CornellBox" unique_id=2134465441]
-transform = Transform3D(1.0000001, 0, 0, 0, -4.3711392e-08, 1, 0, -1.0000001, -4.371139e-08, 0, 0, 0)
-layers = 3
-material_override = SubResource("StandardMaterial3D_ab7mr")
-mesh = SubResource("PlaneMesh_61854")
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1358628216]
+transform = Transform3D(1, -1.5233803e-10, 1.1368684e-13, 9.267287e-11, 1.0000001, 0, -1.1368684e-13, -1.1641532e-10, 1.0000001, -7.999956, 0.026635658, -1.3474963e-05)
+material_override = SubResource("StandardMaterial3D_cxicx")
+mesh = SubResource("PlaneMesh_4aj6w")
 
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="ObjectAnchor/CornellBox" unique_id=2122482556]
-transform = Transform3D(1.0000001, 0, 0, 0, -4.3711392e-08, -1, 0, 1.0000001, -4.371139e-08, 0, 10, 0)
-layers = 3
-mesh = SubResource("PlaneMesh_w4afe")
-
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="ObjectAnchor/CornellBox" unique_id=2021400161]
-transform = Transform3D(0.99998945, -0.0033277462, 0.0033311562, -0.0033311364, 1.10073015e-05, 0.9999955, -0.0033277625, -0.9999952, -7.7998266e-08, -2.4207196, 0.41158894, 2.6654015)
-layers = 3
-material_override = SubResource("StandardMaterial3D_jkpqq")
-mesh = SubResource("PlaneMesh_ql4sk")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="ObjectAnchor/CornellBox" unique_id=40087628]
-transform = Transform3D(0.99765307, 0.06841492, -0.0031551246, -0.04136641, 0.63865715, 0.7683806, 0.054583654, -0.7664457, 0.63998777, 1.8501792, 2.2765756, 0.027587593)
-layers = 2
-material_override = SubResource("StandardMaterial3D_v40oh")
-mesh = SubResource("PlaneMesh_cxicx")
-
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="ObjectAnchor/CornellBox" unique_id=1704695340]
-transform = Transform3D(0.6561924, 0.74187833, 0.13794847, -0.63984877, 0.6439411, -0.41944665, -0.40000835, 0.18697129, 0.89723897, -2.4926026, 2.4055455, -3.5342376)
-layers = 3
-material_override = SubResource("StandardMaterial3D_xgkeo")
-mesh = SubResource("PlaneMesh_tw38q")
-
-[node name="MeshInstance3D13" type="MeshInstance3D" parent="ObjectAnchor/CornellBox" unique_id=678975217]
-transform = Transform3D(0.6561926, 0.74187833, 0.13794851, -0.63984895, 0.6439411, -0.41944674, -0.40000844, 0.18697134, 0.89723915, 2.0633585, 1.1828204, -3.5330048)
-material_override = SubResource("StandardMaterial3D_xgkeo")
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor" unique_id=177720926]
+transform = Transform3D(1, -1.5233803e-10, 1.1368684e-13, 9.267287e-11, 1.0000001, 0, -1.1368684e-13, -1.1641532e-10, 1.0000001, 7.999956, -0.026635658, 1.3474963e-05)
+material_override = SubResource("StandardMaterial3D_hgi55")
 mesh = SubResource("PlaneMesh_v40oh")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="ObjectAnchor/CornellBox" unique_id=1293935324]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 5, 0)
-layers = 3
-material_override = SubResource("StandardMaterial3D_30cu5")
-mesh = SubResource("PlaneMesh_k6w6y")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="ObjectAnchor/CornellBox" unique_id=1320224453]
-transform = Transform3D(-4.371139e-08, 0, -0.9999999, 0, 0.9999999, 0, 1, 0, -4.3711385e-08, 5, 5, 0)
-layers = 3
-material_override = SubResource("StandardMaterial3D_frqgp")
-mesh = SubResource("PlaneMesh_wpwx0")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="ObjectAnchor/CornellBox" unique_id=963574826]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 5, -5)
-layers = 3
-mesh = SubResource("PlaneMesh_41o2j")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1217077946]
 environment = SubResource("Environment_arl5o")
 
 [node name="PlayerFlycam" parent="." unique_id=94538943 instance=ExtResource("1_4aj6w")]
-transform = Transform3D(0.96592724, 0.00037625208, 0.2588178, -0.00014935603, 1.0000035, -0.0008963265, -0.25881782, 0.0008271297, 0.9659272, 3.6935773, 4.95472, 11.404812)
+transform = Transform3D(0.9671782, 0.0003673039, 0.2541043, -0.00014873425, 1.0000043, -0.0008793634, -0.25410444, 0.00081270805, 0.96717787, 5.0218034, 3.3195314, 13.086452)
