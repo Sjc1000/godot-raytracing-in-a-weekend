@@ -29,28 +29,23 @@ signal exit()
 var world_status: WorldStatusResource:
 	set(status):
 		if world_status != null:
-			# disconnect
-			pass
+			world_status.changed.disconnect(update_status)
+			world_status.counts.changed.disconnect(_on_counters_changed)
 		
 		world_status = status
-		# connect
+		world_status.changed.connect(update_status)
 		world_status.counts.changed.connect(_on_counters_changed)
+
+
+func update_status() -> void:
+	start_tracing_ui.disabled = world_status.stopped == false
+	stop_tracing_ui.disabled = world_status.stopped == true
+	toggle_pause_ui.disabled = world_status.stopped == true
+	toggle_pause_ui.button_pressed = world_status.paused
 
 
 func reset_render_output() -> void:
 	render_output.texture = CanvasTexture.new()
-
-
-func stop() -> void:
-	stop_tracing_ui.disabled = true
-	toggle_pause_ui.disabled = true
-	start_tracing_ui.disabled = false
-
-
-func start() -> void:
-	stop_tracing_ui.disabled = false
-	toggle_pause_ui.disabled = false
-	start_tracing_ui.disabled = true
 
 
 func _on_back_pressed() -> void:
@@ -58,12 +53,10 @@ func _on_back_pressed() -> void:
 
 
 func _on_start_tracing_pressed() -> void:
-	start()
 	start_tracing.emit()
 
 
 func _on_stop_tracing_pressed() -> void:
-	stop()
 	stop_tracing.emit()
 
 

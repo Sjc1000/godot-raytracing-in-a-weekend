@@ -10,7 +10,7 @@ extends State
 func enter() -> void:
 	if not world_manager.render_world.status.stopped:
 		world_manager.render_world.stop()
-		ui.rendering_menu.stop()
+
 	ui.main_menu.show()
 	ui.main_menu.selected_scene.connect(_on_main_menu_select_scene)
 	ui.main_menu.load_selected.connect(_on_main_menu_load_scene)
