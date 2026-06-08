@@ -7,7 +7,6 @@ metallic = 1.0
 roughness = 0.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_xgkeo"]
-material = SubResource("StandardMaterial3D_3s6yk")
 radius = 1.0
 height = 2.0
 
@@ -20,7 +19,6 @@ metallic = 1.0
 roughness = 0.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_tw38q"]
-material = SubResource("StandardMaterial3D_2nke2")
 radius = 1.0
 height = 2.0
 
@@ -30,7 +28,6 @@ metallic = 1.0
 roughness = 0.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_hgi55"]
-material = SubResource("StandardMaterial3D_km7bn")
 radius = 1.0
 height = 2.0
 
@@ -40,7 +37,6 @@ metallic = 1.0
 roughness = 0.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_ql4sk"]
-material = SubResource("StandardMaterial3D_w0wra")
 radius = 1.0
 height = 2.0
 
@@ -116,7 +112,6 @@ orientation = 2
 albedo_color = Color(0, 0.7254902, 0, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_v40oh"]
-material = SubResource("StandardMaterial3D_4aj6w")
 radius = 150.0
 height = 300.0
 
@@ -208,6 +203,7 @@ transform = Transform3D(0.9999999, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0,
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=19835053]
 transform = Transform3D(0.92110914, -2.0149833e-09, 0.3893044, 6.1118044e-10, 1.0000011, 8.1490725e-10, -0.38930494, -1.0477379e-09, 0.9211102, 2.1833231, -0.9352982, 40.076298)
+material_override = SubResource("StandardMaterial3D_3s6yk")
 mesh = SubResource("SphereMesh_xgkeo")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D" unique_id=91528539]
@@ -217,6 +213,7 @@ shape = SubResource("SphereShape3D_4aj6w")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1844452883]
 transform = Transform3D(0.92110914, 0, 0.3893044, 0, 1, 0, -0.3893044, 0, 0.92110914, 0.13124678, 1.073317, 34.07907)
+material_override = SubResource("StandardMaterial3D_2nke2")
 mesh = SubResource("SphereMesh_tw38q")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D2" unique_id=234113253]
@@ -227,6 +224,7 @@ shape = SubResource("SphereShape3D_4aj6w")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="ObjectAnchor" unique_id=2091754835]
 transform = Transform3D(0.92110914, 0, 0.3893044, 0, 1, 0, -0.3893044, 0, 0.92110914, 2.8945742, 1.073317, 32.911156)
+material_override = SubResource("StandardMaterial3D_km7bn")
 mesh = SubResource("SphereMesh_hgi55")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D11" unique_id=321897291]
@@ -237,6 +235,7 @@ shape = SubResource("SphereShape3D_4aj6w")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1420310411]
 transform = Transform3D(0.92110914, 0, 0.3893044, 0, 1, 0, -0.3893044, 0, 0.92110914, -2.6320806, 1.073317, 35.246983)
+material_override = SubResource("StandardMaterial3D_w0wra")
 mesh = SubResource("SphereMesh_ql4sk")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D12" unique_id=1883861778]
@@ -316,6 +315,7 @@ shape = SubResource("BoxShape3D_4aj6w")
 
 [node name="MeshInstance3D13" type="MeshInstance3D" parent="ObjectAnchor" unique_id=955091406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -152.89764, 0)
+material_override = SubResource("StandardMaterial3D_4aj6w")
 mesh = SubResource("SphereMesh_v40oh")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D13" unique_id=134389006]

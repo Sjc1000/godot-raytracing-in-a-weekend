@@ -4,7 +4,6 @@
 roughness = 0.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_61854"]
-material = SubResource("StandardMaterial3D_ab7mr")
 size = Vector2(10, 10)
 orientation = 2
 
@@ -18,7 +17,6 @@ emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 5.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_xlps7"]
-material = SubResource("StandardMaterial3D_jkpqq")
 size = Vector2(4, 4)
 orientation = 2
 
@@ -26,7 +24,6 @@ orientation = 2
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_k6w6y"]
-material = SubResource("StandardMaterial3D_30cu5")
 size = Vector2(10, 10)
 orientation = 2
 
@@ -34,7 +31,6 @@ orientation = 2
 albedo_color = Color(0, 1, 0, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_wpwx0"]
-material = SubResource("StandardMaterial3D_frqgp")
 size = Vector2(10, 10)
 orientation = 2
 
@@ -49,6 +45,7 @@ orientation = 2
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=2134465441]
 transform = Transform3D(1.0000001, 0, 0, 0, -4.3711392e-08, 1, 0, -1.0000001, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ab7mr")
 mesh = SubResource("PlaneMesh_61854")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="." unique_id=2122482556]
@@ -57,14 +54,17 @@ mesh = SubResource("PlaneMesh_w4afe")
 
 [node name="MeshInstance3D10" type="MeshInstance3D" parent="." unique_id=2021400161]
 transform = Transform3D(1.0000001, 0, 0, 0, -4.3711392e-08, -1, 0, 1.0000001, -4.371139e-08, 0, 9.883186, 0)
+material_override = SubResource("StandardMaterial3D_jkpqq")
 mesh = SubResource("PlaneMesh_xlps7")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1293935324]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 5, 0)
+material_override = SubResource("StandardMaterial3D_30cu5")
 mesh = SubResource("PlaneMesh_k6w6y")
 
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=1320224453]
 transform = Transform3D(-4.371139e-08, 0, -0.9999999, 0, 0.9999999, 0, 1, 0, -4.3711385e-08, 5, 5, 0)
+material_override = SubResource("StandardMaterial3D_frqgp")
 mesh = SubResource("PlaneMesh_wpwx0")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="." unique_id=963574826]
