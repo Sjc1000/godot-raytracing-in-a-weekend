@@ -64,6 +64,14 @@ func stop() -> void:
 	pause()
 
 
+func is_paused() -> bool:
+	return status.paused
+
+
+func is_stopped() -> bool:
+	return status.stopped
+
+
 func clear() -> void:
 	render_viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ONCE
 
