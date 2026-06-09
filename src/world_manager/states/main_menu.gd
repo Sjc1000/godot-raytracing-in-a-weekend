@@ -12,6 +12,8 @@ func enter() -> void:
 		world_manager.render_world.stop()
 
 	ui.main_menu.show()
+	ui.main_menu.game_scene_texture.texture = world_manager.game_viewport.get_texture()
+	
 	ui.main_menu.selected_scene.connect(_on_main_menu_select_scene)
 	ui.main_menu.load_selected.connect(_on_main_menu_load_scene)
 

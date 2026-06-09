@@ -8,9 +8,9 @@ signal load_selected()
 
 @export var scenes: Array[PackedScene]
 @export var scene_ui: PackedScene
+@export var game_scene_texture: TextureRect
 
 @onready var scene_list: VBoxContainer = %SceneList
-@onready var game_scene_texture: TextureRect = %GameSceneTexture
 
 
 var game_viewport: Viewport:

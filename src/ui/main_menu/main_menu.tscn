@@ -14,7 +14,9 @@ bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ut4k"]
 bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
 
-[node name="MainMenu" type="PanelContainer" unique_id=1307295637]
+[sub_resource type="ViewportTexture" id="ViewportTexture_frqgp"]
+
+[node name="MainMenu" type="PanelContainer" unique_id=1307295637 node_paths=PackedStringArray("game_scene_texture")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -23,6 +25,7 @@ grow_vertical = 2
 script = ExtResource("1_2hyyg")
 scenes = Array[PackedScene]([ExtResource("2_4ux21"), ExtResource("3_6ut4k"), ExtResource("4_hhctb"), ExtResource("5_2rik1"), ExtResource("6_hhctb")])
 scene_ui = ExtResource("3_osdni")
+game_scene_texture = NodePath("MarginContainer/HBoxContainer/PanelContainer/MarginContainer/ScenePreview/GameSceneTexture")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1914827861]
 layout_mode = 2
@@ -79,6 +82,7 @@ size_flags_horizontal = 3
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+texture = SubResource("ViewportTexture_frqgp")
 expand_mode = 1
 stretch_mode = 4
 
