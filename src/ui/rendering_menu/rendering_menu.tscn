@@ -19,7 +19,11 @@ action = &"render_take_screenshot"
 [sub_resource type="Shortcut" id="Shortcut_gjdss"]
 events = [SubResource("InputEventAction_sjdex")]
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_n56fp"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ivpn5"]
+bg_color = Color(0.27450982, 0.27450982, 0.27450982, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4pim"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
 
 [node name="RenderingMenu" type="PanelContainer" unique_id=154796527 node_paths=PackedStringArray("render_output", "render_settings_ui", "camera_settings_ui")]
 anchors_preset = 15
@@ -30,7 +34,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_n56fp")
-render_output = NodePath("RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/RenderOutput")
+render_output = NodePath("RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2/MarginContainer/RenderOutput")
 render_settings_ui = NodePath("RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/RenderSettings")
 camera_settings_ui = NodePath("RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/CameraSettings")
 
@@ -96,63 +100,83 @@ text = "Screenshot"
 [node name="Render" type="PanelContainer" parent="RenderingContainer/RenderingMenu" unique_id=1680407983]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_wfuxt")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ivpn5")
 
-[node name="MarginContainer" type="MarginContainer" parent="RenderingContainer/RenderingMenu/Render" unique_id=1986058952]
+[node name="VBoxContainer" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Render" unique_id=654927474]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer" unique_id=1642527700]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4pim")
+
+[node name="MarginContainer" type="MarginContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2" unique_id=1021536537]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Render/MarginContainer" unique_id=654927474]
-layout_mode = 2
-
-[node name="RenderOutput" type="TextureRect" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer" unique_id=1434323914]
+[node name="RenderOutput" type="TextureRect" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2/MarginContainer" unique_id=1434323914]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-texture = SubResource("CanvasTexture_n56fp")
-expand_mode = 1
+expand_mode = 5
 stretch_mode = 4
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer" unique_id=1227234287]
+[node name="PanelContainer" type="PanelContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer" unique_id=1017085803]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4pim")
+
+[node name="MarginContainer" type="MarginContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer" unique_id=1208957525]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer" unique_id=684054519]
 layout_mode = 2
 
-[node name="RenderedFrames" type="Label" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1246517937]
+[node name="HBoxContainer2" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=466685053]
+layout_mode = 2
+
+[node name="RenderedFrames" type="Label" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1246517937]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Frame:"
 
-[node name="Fps" type="Label" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1704197162]
+[node name="Fps" type="Label" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1704197162]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Average Fps:"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer" unique_id=1398372742]
+[node name="HBoxContainer" type="HBoxContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1398372742]
 layout_mode = 2
+size_flags_horizontal = 6
 
-[node name="StartTracing" type="Button" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer" unique_id=433032127]
+[node name="StartTracing" type="Button" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=433032127]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Start Tracing"
 
-[node name="StopTracing" type="Button" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1390510880]
+[node name="StopTracing" type="Button" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1390510880]
 unique_name_in_owner = true
 layout_mode = 2
 disabled = true
 text = "Stop Tracing"
 
-[node name="TogglePause" type="Button" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer" unique_id=414035057]
+[node name="TogglePause" type="Button" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=414035057]
 unique_name_in_owner = true
 layout_mode = 2
 disabled = true
 toggle_mode = true
 text = "Pause Tracing"
 
-[node name="ToggleGameRenderView" type="Button" parent="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer" unique_id=247589260]
+[node name="ToggleGameRenderView" type="Button" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=247589260]
 visible = false
 layout_mode = 2
 text = "Show Game View"
@@ -161,6 +185,6 @@ text = "Show Game View"
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Fullscreen" to="." method="_on_toggle_fullscreen_pressed"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/ControlWorld" to="." method="_on_control_world_pressed"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Screenshot" to="." method="_on_screenshot_pressed"]
-[connection signal="pressed" from="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer/StartTracing" to="." method="_on_start_tracing_pressed"]
-[connection signal="pressed" from="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer/StopTracing" to="." method="_on_stop_tracing_pressed"]
-[connection signal="toggled" from="RenderingContainer/RenderingMenu/Render/MarginContainer/VBoxContainer/HBoxContainer/TogglePause" to="." method="_on_toggle_pause_toggled"]
+[connection signal="pressed" from="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/StartTracing" to="." method="_on_start_tracing_pressed"]
+[connection signal="pressed" from="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/StopTracing" to="." method="_on_stop_tracing_pressed"]
+[connection signal="toggled" from="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TogglePause" to="." method="_on_toggle_pause_toggled"]
