@@ -194,7 +194,7 @@ height = 3.0
 transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.9999939, -0.0010153984, 1.6963656e-06, 0.0010153984, 0.99999946, 0, 0, 0)
 
 [node name="Player" parent="." unique_id=1604476955 instance=ExtResource("1_5qrpl")]
-transform = Transform3D(0.9671692, 0.006696071, 0.25404707, -0.0069589945, 0.99997634, 0.00013624871, -0.25403997, -0.0018996865, 0.9671923, 1.0985552, -1.6989647, 36.064873)
+transform = Transform3D(0.28011563, 0.0043045254, 0.9599575, -0.0053882543, 0.99998224, -0.0029117065, -0.95995194, -0.0043568756, 0.2801336, 2.6240234, -4.088735, 33.82845)
 
 [node name="Camera3D" parent="Player/HGimbal/VGimbal" parent_id_path=PackedInt32Array(1604476955, 1751187373) index="0" unique_id=1319838986]
 transform = Transform3D(0.9999999, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.9999999, 0, 0, 0)
@@ -202,7 +202,7 @@ transform = Transform3D(0.9999999, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0,
 [node name="ObjectAnchor" type="Node3D" parent="." unique_id=68011365]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=19835053]
-transform = Transform3D(0.92110914, -2.0149833e-09, 0.3893044, 6.1118044e-10, 1.0000011, 8.1490725e-10, -0.38930494, -1.0477379e-09, 0.9211102, 2.1833231, -0.9352982, 40.076298)
+transform = Transform3D(0.14045842, 0.0024858902, 0.9900846, 0.0019891255, 0.9999954, -0.0027929647, -0.990085, 0.0023616976, 0.14045371, 6.6233535, -3.3376908, 34.965443)
 material_override = SubResource("StandardMaterial3D_3s6yk")
 mesh = SubResource("SphereMesh_xgkeo")
 
@@ -212,7 +212,7 @@ mesh = SubResource("SphereMesh_xgkeo")
 shape = SubResource("SphereShape3D_4aj6w")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1844452883]
-transform = Transform3D(0.92110914, 0, 0.3893044, 0, 1, 0, -0.3893044, 0, 0.92110914, 0.13124678, 1.073317, 34.07907)
+transform = Transform3D(0.1404589, 0.00248589, 0.9900837, 0.0019891239, 0.9999944, -0.0027929624, -0.990085, 0.0023616957, 0.14045317, 0.43050894, -1.3105431, 33.64195)
 material_override = SubResource("StandardMaterial3D_2nke2")
 mesh = SubResource("SphereMesh_tw38q")
 
@@ -223,7 +223,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 shape = SubResource("SphereShape3D_4aj6w")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="ObjectAnchor" unique_id=2091754835]
-transform = Transform3D(0.92110914, 0, 0.3893044, 0, 1, 0, -0.3893044, 0, 0.92110914, 2.8945742, 1.073317, 32.911156)
+transform = Transform3D(0.1404589, 0.00248589, 0.9900837, 0.0019891239, 0.9999944, -0.0027929624, -0.990085, 0.0023616957, 0.14045317, 0.85188246, -1.3045753, 30.671692)
 material_override = SubResource("StandardMaterial3D_km7bn")
 mesh = SubResource("SphereMesh_hgi55")
 
@@ -234,7 +234,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 shape = SubResource("SphereShape3D_4aj6w")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1420310411]
-transform = Transform3D(0.92110914, 0, 0.3893044, 0, 1, 0, -0.3893044, 0, 0.92110914, -2.6320806, 1.073317, 35.246983)
+transform = Transform3D(0.1404589, 0.00248589, 0.9900837, 0.0019891239, 0.9999944, -0.0027929624, -0.990085, 0.0023616957, 0.14045317, 0.009131532, -1.31651, 36.61221)
 material_override = SubResource("StandardMaterial3D_w0wra")
 mesh = SubResource("SphereMesh_ql4sk")
 
@@ -245,7 +245,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 shape = SubResource("SphereShape3D_4aj6w")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1508129858]
-transform = Transform3D(0.92110914, 0, 0.3893044, 0, 1, 0, -0.3893044, 0, 0.92110914, -3.147832, -1.5358548, 34.026695)
+transform = Transform3D(0.1404589, 0.00248589, 0.9900837, 0.0019891239, 0.9999944, -0.0027929624, -0.990085, 0.0023616957, 0.14045317, -1.3090202, -3.921967, 36.41997)
 mesh = SubResource("SphereMesh_gpudr")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D3" unique_id=591749071]
@@ -255,7 +255,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 shape = SubResource("SphereShape3D_4aj6w")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="ObjectAnchor" unique_id=947018232]
-transform = Transform3D(0.92110914, 0, 0.3893044, 0, 1, 0, -0.3893044, 0, 0.92110914, 2.3788228, -1.5358548, 31.69087)
+transform = Transform3D(0.1404589, 0.00248589, 0.9900837, 0.0019891239, 0.9999944, -0.0027929624, -0.990085, 0.0023616957, 0.14045317, -0.46626672, -3.9100323, 30.479456)
 mesh = SubResource("SphereMesh_i1lg7")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D4" unique_id=1849605507]
@@ -265,7 +265,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 shape = SubResource("SphereShape3D_4aj6w")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="ObjectAnchor" unique_id=392389412]
-transform = Transform3D(0.92110914, -0.3893044, -1.7017035e-08, 0, -4.371139e-08, 1, -0.3893044, -0.92110914, -4.026296e-08, -0.38450462, -3.167472, 32.858784)
+transform = Transform3D(0.1404589, -0.9900837, 0.0024858466, 0.0019891234, 0.002792919, 0.9999944, -0.990085, -0.14045317, 0.0023616892, -0.8916984, -5.5476074, 33.445854)
 mesh = SubResource("PlaneMesh_ck1kb")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D5" unique_id=961146282]
@@ -274,7 +274,7 @@ mesh = SubResource("PlaneMesh_ck1kb")
 shape = SubResource("BoxShape3D_4aj6w")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1010371556]
-transform = Transform3D(0.92110914, 0.3893044, 2.9391662e-08, 0, 7.5497894e-08, -1, -0.3893044, 0.92110914, 6.95418e-08, -0.38450462, 6.832528, 32.858784)
+transform = Transform3D(0.1404589, 0.9900837, -0.0024858147, 0.0019891234, -0.002792887, -0.9999944, -0.990085, 0.14045317, -0.0023616846, -0.8668388, 4.4523354, 33.46947)
 mesh = SubResource("PlaneMesh_5rbu3")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D9" unique_id=1623367842]
@@ -283,11 +283,11 @@ mesh = SubResource("PlaneMesh_5rbu3")
 shape = SubResource("BoxShape3D_4aj6w")
 
 [node name="MeshInstance3D10" type="MeshInstance3D" parent="ObjectAnchor" unique_id=2018835539]
-transform = Transform3D(0.92110914, 0.3893044, 2.9391662e-08, 0, 7.5497894e-08, -1, -0.3893044, 0.92110914, 6.95418e-08, -0.38450462, 6.7975636, 32.858784)
+transform = Transform3D(0.1404589, 0.9900837, -0.0024858147, 0.0019891234, -0.002792887, -0.9999944, -0.990085, 0.14045317, -0.0023616846, -0.86692804, 4.4173694, 33.46939)
 mesh = SubResource("PlaneMesh_eexdy")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1789043171]
-transform = Transform3D(1.7017037e-08, -0.38930443, 0.92110914, -1, -4.371139e-08, 0, 4.026296e-08, -0.92110914, -0.38930443, -4.9900503, 1.8325281, 34.805305)
+transform = Transform3D(-0.0024858473, -0.99008393, 0.1404589, -0.9999944, 0.0027929198, 0.0019891234, -0.0023616888, -0.14045316, -0.990085, -1.5815634, -0.5575816, 38.408108)
 mesh = SubResource("PlaneMesh_k28is")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D6" unique_id=1299022]
@@ -296,7 +296,7 @@ mesh = SubResource("PlaneMesh_k28is")
 shape = SubResource("BoxShape3D_4aj6w")
 
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="ObjectAnchor" unique_id=91723261]
-transform = Transform3D(-1.701704e-08, 0.38930452, -0.9211091, -1, -4.371139e-08, 0, -4.0262957e-08, 0.9211091, 0.38930452, 4.2210407, 1.8325281, 30.912262)
+transform = Transform3D(-0.0024859332, 0.9900837, -0.14045875, -0.9999944, -0.0027930054, -0.001989123, -0.0023617, 0.14045306, 0.99008477, -0.17697509, -0.5376901, 28.50725)
 mesh = SubResource("PlaneMesh_yocc6")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D7" unique_id=1259271232]
@@ -305,7 +305,7 @@ mesh = SubResource("PlaneMesh_yocc6")
 shape = SubResource("BoxShape3D_4aj6w")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="ObjectAnchor" unique_id=895136146]
-transform = Transform3D(-4.0262957e-08, 0.9211091, 0.38930455, -1, -4.371139e-08, 0, 1.7017042e-08, -0.38930455, 0.9211091, -2.3310266, 1.8325281, 28.253237)
+transform = Transform3D(-0.002485896, 0.14045873, 0.9900837, -0.99999446, 0.00198908, -0.0027929617, -0.002361651, -0.9900849, 0.14045301, -5.829688, -0.5336711, 32.755394)
 mesh = SubResource("PlaneMesh_tfipi")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="ObjectAnchor/MeshInstance3D8" unique_id=2127876101]
