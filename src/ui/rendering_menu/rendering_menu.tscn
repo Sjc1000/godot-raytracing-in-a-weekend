@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cmfh046kuwsvt" path="res://src/ui/rendering_menu/rendering_menu.gd" id="1_n56fp"]
 [ext_resource type="PackedScene" uid="uid://ccjqbjmpwy71i" path="res://src/ui/rendering_menu/render_settings.tscn" id="2_gjdss"]
 [ext_resource type="PackedScene" uid="uid://caqsw07c8hqbc" path="res://src/ui/rendering_menu/camera_settings.tscn" id="3_ivpn5"]
+[ext_resource type="PackedScene" uid="uid://u5g3t13bs11q" path="res://src/ui/rendering_menu/render_output_anchor.tscn" id="4_n4pim"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfuxt"]
 bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
@@ -34,7 +35,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_n56fp")
-render_output = NodePath("RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2/MarginContainer/RenderOutput")
+render_output = NodePath("RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2/MarginContainer/RenderOutputAnchor")
 render_settings_ui = NodePath("RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/RenderSettings")
 camera_settings_ui = NodePath("RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/CameraSettings")
 
@@ -110,19 +111,15 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_n4pim")
 
-[node name="MarginContainer" type="MarginContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2" unique_id=1021536537]
+[node name="MarginContainer" type="MarginContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2" unique_id=522875644]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="RenderOutput" type="TextureRect" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2/MarginContainer" unique_id=1434323914]
-unique_name_in_owner = true
+[node name="RenderOutputAnchor" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2/MarginContainer" unique_id=691252025 instance=ExtResource("4_n4pim")]
 layout_mode = 2
-size_flags_vertical = 3
-expand_mode = 5
-stretch_mode = 4
 
 [node name="PanelContainer" type="PanelContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer" unique_id=1017085803]
 layout_mode = 2
@@ -139,20 +136,33 @@ theme_override_constants/margin_bottom = 4
 [node name="VBoxContainer" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer" unique_id=684054519]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=466685053]
+[node name="HBoxContainer3" type="HBoxContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2009234532]
 layout_mode = 2
 
-[node name="RenderedFrames" type="Label" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1246517937]
+[node name="HBoxContainer2" type="VBoxContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=466685053]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RenderedFrames" type="Label" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/HBoxContainer2" unique_id=1246517937]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Frame:"
 
-[node name="Fps" type="Label" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1704197162]
+[node name="Fps" type="Label" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/HBoxContainer2" unique_id=1704197162]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Average Fps:"
+
+[node name="Compare" type="Button" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1184654149]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+disabled = true
+toggle_mode = true
+text = "Compare"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1398372742]
 layout_mode = 2
@@ -185,6 +195,7 @@ text = "Show Game View"
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Fullscreen" to="." method="_on_toggle_fullscreen_pressed"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/ControlWorld" to="." method="_on_control_world_pressed"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/VBoxContainer/Screenshot" to="." method="_on_screenshot_pressed"]
+[connection signal="toggled" from="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/Compare" to="." method="_on_compare_toggled"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/StartTracing" to="." method="_on_start_tracing_pressed"]
 [connection signal="pressed" from="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/StopTracing" to="." method="_on_stop_tracing_pressed"]
 [connection signal="toggled" from="RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TogglePause" to="." method="_on_toggle_pause_toggled"]

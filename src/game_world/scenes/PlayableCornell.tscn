@@ -41,7 +41,7 @@ radius = 1.0
 height = 2.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_djufw"]
-albedo_color = Color(0, 1, 0, 1)
+albedo_color = Color(0.0627451, 1, 0.07450981, 1)
 metallic = 1.0
 roughness = 0.0
 
@@ -51,7 +51,7 @@ radius = 1.0
 height = 2.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jqarl"]
-albedo_color = Color(0, 0, 1, 1)
+albedo_color = Color(0.050980393, 0.06666667, 1, 1)
 metallic = 1.0
 roughness = 0.0
 
@@ -194,7 +194,7 @@ height = 3.0
 transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.9999939, -0.0010153984, 1.6963656e-06, 0.0010153984, 0.99999946, 0, 0, 0)
 
 [node name="Player" parent="." unique_id=1604476955 instance=ExtResource("1_5qrpl")]
-transform = Transform3D(0.28011563, 0.0043045254, 0.9599575, -0.0053882543, 0.99998224, -0.0029117065, -0.95995194, -0.0043568756, 0.2801336, 2.6240234, -4.088735, 33.82845)
+transform = Transform3D(0.15681112, 0.0038753187, 0.987622, -0.0050058085, 0.9999838, -0.0031290203, -0.98761684, -0.004453175, 0.1568278, 4.0552278, -4.0931277, 34.1979)
 
 [node name="Camera3D" parent="Player/HGimbal/VGimbal" parent_id_path=PackedInt32Array(1604476955, 1751187373) index="0" unique_id=1319838986]
 transform = Transform3D(0.9999999, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.9999999, 0, 0, 0)

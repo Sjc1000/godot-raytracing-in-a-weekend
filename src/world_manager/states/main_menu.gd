@@ -10,6 +10,7 @@ extends State
 func enter() -> void:
 	if not world_manager.render_world.is_stopped():
 		world_manager.render_world.stop()
+		ui.rendering_menu.compare.disabled = true
 
 	ui.main_menu.show()
 	ui.main_menu.game_scene_texture.texture = world_manager.game_viewport.get_texture()
@@ -20,8 +21,7 @@ func enter() -> void:
 
 func exit() -> void:
 	var tex: ViewportTexture = world_manager.game_viewport.get_texture()
-	ui.rendering_menu.render_output.texture = tex
-	ui.fullscreen_output.texture = tex
+	ui.rendering_menu.render_output.set_fallback_texture(tex)
 	
 	ui.main_menu.hide()
 	ui.main_menu.selected_scene.disconnect(_on_main_menu_select_scene)

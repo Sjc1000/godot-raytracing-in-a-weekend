@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://c3h817t5kuvd7"]
+
+[ext_resource type="Script" uid="uid://g7dj0as7wgy2" path="res://src/ui/rendering_menu/view_compare.gd" id="1_a3nmm"]
+[ext_resource type="Shader" uid="uid://sq0qn5duiwk4" path="res://assets/shaders/view_compare.gdshader" id="1_ujw4f"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_awfxw"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a3nmm"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ujw4f"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_a3nmm")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_awfxw"]
+resource_local_to_scene = true
+shader = ExtResource("1_ujw4f")
+shader_parameter/left = SubResource("PlaceholderTexture2D_awfxw")
+shader_parameter/right = SubResource("NoiseTexture2D_ujw4f")
+shader_parameter/position = 0.5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_a3nmm"]
+color = Color(0.67058825, 0.67058825, 0.67058825, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 3
+vertical = true
+
+[node name="ViewCompare" type="Control" unique_id=1538085988 node_paths=PackedStringArray("v_separator")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_a3nmm")
+v_separator = NodePath("VSeparator")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2101128947]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_awfxw")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VSeparator" type="VSeparator" parent="." unique_id=1896239466]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_a3nmm")
+
+[connection signal="gui_input" from="VSeparator" to="." method="_on_v_separator_gui_input"]

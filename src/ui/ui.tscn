@@ -10,9 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://co0gs868tu6jy" path="res://src/game_world/scenes/SuzanneTest.tscn" id="7_wwjrv"]
 [ext_resource type="PackedScene" uid="uid://bt6mqpnvbvoja" path="res://src/game_world/scenes/RingsWorking.tscn" id="8_ri2wq"]
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_qemve"]
-
-[node name="Ui" type="Control" unique_id=1333882891 node_paths=PackedStringArray("main_menu", "rendering_menu", "fullscreen_output")]
+[node name="Ui" type="Control" unique_id=1333882891 node_paths=PackedStringArray("main_menu", "rendering_menu")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +21,6 @@ mouse_filter = 1
 script = ExtResource("1_sp1ie")
 main_menu = NodePath("MainMenu")
 rendering_menu = NodePath("RenderingMenu")
-fullscreen_output = NodePath("FullscreenOutput")
 
 [node name="MainMenu" parent="." unique_id=1307295637 instance=ExtResource("2_qemve")]
 unique_name_in_owner = true
@@ -32,19 +29,7 @@ scenes = Array[PackedScene]([ExtResource("3_t30i7"), ExtResource("4_1mh4k"), Ext
 
 [node name="RenderingMenu" parent="." unique_id=154796527 instance=ExtResource("3_qemve")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
-
-[node name="FullscreenOutput" type="TextureRect" parent="." unique_id=183354653]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("CanvasTexture_qemve")
 
 [connection signal="load_selected" from="MainMenu" to="." method="_on_main_menu_load_selected"]
 [connection signal="selected_scene" from="MainMenu" to="." method="_on_main_menu_selected_scene"]

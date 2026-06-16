@@ -9,7 +9,7 @@ signal load_selected()
 
 @export var main_menu: MainMenu
 @export var rendering_menu: RenderingMenu
-@export var fullscreen_output: TextureRect
+@export var fullscreen_output_anchor: Control
 
 
 func _ready() -> void:
@@ -34,8 +34,7 @@ func show_rendering_menu() -> void:
 
 
 func toggle_render_fullscreen() -> void:
-	fullscreen_output.visible = not fullscreen_output.visible
-	rendering_menu.visible = not fullscreen_output.visible
+	rendering_menu.render_output.toggle_fullscreen()
 
 
 func _on_main_menu_selected_scene(selection: SceneSelection) -> void:

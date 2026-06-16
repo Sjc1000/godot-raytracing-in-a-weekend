@@ -15,7 +15,7 @@ signal control_world()
 signal exit()
 
 
-@export var render_output: TextureRect
+@export var render_output: RenderOutputAnchor
 @export var render_settings_ui: RenderSettingsContainer
 @export var camera_settings_ui: CameraSettingsContainer
 
@@ -24,6 +24,7 @@ signal exit()
 @onready var start_tracing_ui: Button = %StartTracing
 @onready var rendered_frames: Label = %RenderedFrames
 @onready var fps: Label = %Fps
+@onready var compare: Button = %Compare
 
 
 var world_status: WorldStatusResource:
@@ -82,3 +83,7 @@ func _on_screenshot_pressed() -> void:
 func _on_counters_changed() -> void:
 	rendered_frames.text = "Frame: %d" % [world_status.counts.rendered_frames]
 	fps.text = "Average Fps: %f" % [world_status.counts.avg_fps]
+
+
+func _on_compare_toggled(toggled_on: bool) -> void:
+	render_output.toggle_view_compare(toggled_on)

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://u5g3t13bs11q"]
+
+[ext_resource type="Script" uid="uid://bjep8gj2tkdha" path="res://src/ui/rendering_menu/render_output_anchor.gd" id="1_5vp5c"]
+[ext_resource type="PackedScene" uid="uid://c3h817t5kuvd7" path="res://src/ui/rendering_menu/view_compare.tscn" id="2_2eqvi"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_548iw"]
+width = 200
+height = 100
+
+[node name="RenderOutputAnchor" type="PanelContainer" unique_id=853453431 node_paths=PackedStringArray("view_compare", "render_output")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_5vp5c")
+view_compare = NodePath("ViewCompare")
+render_output = NodePath("RenderOutput")
+
+[node name="RenderOutput" type="TextureRect" parent="." unique_id=568510535]
+unique_name_in_owner = true
+layout_mode = 2
+texture = SubResource("NoiseTexture2D_548iw")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="ViewCompare" parent="." unique_id=1538085988 instance=ExtResource("2_2eqvi")]
+visible = false
+layout_mode = 2

@@ -23,6 +23,7 @@ func enter() -> void:
 
 
 func exit() -> void:
+
 	ui.rendering_menu.hide()
 	ui.rendering_menu.exit.disconnect(_on_rendering_menu_exit)
 	ui.rendering_menu.start_tracing.disconnect(start_tracing)
@@ -61,8 +62,9 @@ func control_world() -> void:
 func start_tracing() -> void:
 	world_manager.render_world.start()
 	var tex := world_manager.render_world.render_viewport.get_texture()
-	ui.rendering_menu.render_output.texture = tex
-	ui.fullscreen_output.texture = tex
+	ui.rendering_menu.render_output.set_raytrace_texture(tex)
+	ui.rendering_menu.render_output.set_output_texture(tex)
+	ui.rendering_menu.compare.disabled = false
 
 
 func stop_tracing() -> void:
@@ -78,12 +80,7 @@ func unpause_tracing() -> void:
 
 
 func toggle_fullscreen() -> void:
-	if not ui.fullscreen_output.visible:
-		ui.rendering_menu.hide()
-		ui.fullscreen_output.show()
-	else:
-		ui.rendering_menu.show()
-		ui.fullscreen_output.hide()
+	ui.toggle_render_fullscreen()
 
 
 func _on_rendering_menu_exit() -> void:

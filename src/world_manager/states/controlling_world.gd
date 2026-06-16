@@ -12,6 +12,9 @@ func enter() -> void:
 	restart_on_exit = not world_manager.render_world.status.paused and not world_manager.render_world.status.stopped
 	world_manager.world_enabled = true
 	world_manager.render_world.stop()
+	if not restart_on_exit:
+		ui.rendering_menu.render_output.set_fallback_texture(world_manager.game_viewport.get_texture())
+		ui.rendering_menu.compare.disabled = true
 
 
 func exit() -> void:
@@ -35,11 +38,10 @@ func unhandled_input(event: InputEvent) -> void:
 			state_change_request.emit(rendering_menu)
 			get_viewport().set_input_as_handled()
 		
-		elif event.is_action_pressed("toggle_render_paused"):
-			if not ui.fullscreen_output.visible:
-				ui.toggle_render_fullscreen()
-			var tex := world_manager.render_world.render_viewport.get_texture()
-			ui.rendering_menu.render_output.texture = tex
-			ui.fullscreen_output.texture = tex
-			restart_on_exit = true
-			state_change_request.emit(rendering_menu)
+		#elif event.is_action_pressed("toggle_render_paused"):
+			#if not ui.fullscreen_output_anchor.visible:
+				#ui.toggle_render_fullscreen()
+			#var tex := world_manager.render_world.render_viewport.get_texture()
+			#ui.rendering_menu.render_output.texture = tex
+			#restart_on_exit = true
+			#state_change_request.emit(rendering_menu)
