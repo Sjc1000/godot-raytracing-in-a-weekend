@@ -62,4 +62,5 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 theme_override_styles/separator = SubResource("StyleBoxLine_a3nmm")
 
+[connection signal="gui_input" from="ColorRect" to="." method="_on_color_rect_gui_input"]
 [connection signal="gui_input" from="VSeparator" to="." method="_on_v_separator_gui_input"]

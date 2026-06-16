@@ -32,3 +32,8 @@ func _on_v_separator_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		dragging = event.pressed
 		mouse_offset_x = get_local_mouse_position().x - v_separator.position.x
+
+
+func _on_color_rect_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		dragging = event.pressed
