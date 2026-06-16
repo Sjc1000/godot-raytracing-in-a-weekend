@@ -26,7 +26,7 @@ bg_color = Color(0.27450982, 0.27450982, 0.27450982, 0)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4pim"]
 bg_color = Color(0.6, 0.6, 0.6, 0.5176471)
 
-[node name="RenderingMenu" type="PanelContainer" unique_id=154796527 node_paths=PackedStringArray("render_output", "render_settings_ui", "camera_settings_ui")]
+[node name="RenderingMenu" type="PanelContainer" unique_id=154796527 node_paths=PackedStringArray("render_output", "render_settings_ui", "camera_settings_ui", "compare")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -38,6 +38,7 @@ script = ExtResource("1_n56fp")
 render_output = NodePath("RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer2/MarginContainer/RenderOutputAnchor")
 render_settings_ui = NodePath("RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/RenderSettings")
 camera_settings_ui = NodePath("RenderingContainer/RenderingMenu/Sidebar/MarginContainer/VBoxContainer/CameraSettings")
+compare = NodePath("RenderingContainer/RenderingMenu/Render/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/Compare")
 
 [node name="RenderingContainer" type="MarginContainer" parent="." unique_id=599354483]
 unique_name_in_owner = true

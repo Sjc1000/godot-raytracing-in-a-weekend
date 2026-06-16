@@ -23,7 +23,6 @@ func enter() -> void:
 
 
 func exit() -> void:
-
 	ui.rendering_menu.hide()
 	ui.rendering_menu.exit.disconnect(_on_rendering_menu_exit)
 	ui.rendering_menu.start_tracing.disconnect(start_tracing)

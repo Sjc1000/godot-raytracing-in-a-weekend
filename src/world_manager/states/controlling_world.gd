@@ -14,7 +14,8 @@ func enter() -> void:
 	world_manager.render_world.stop()
 	if not restart_on_exit:
 		ui.rendering_menu.render_output.set_fallback_texture(world_manager.game_viewport.get_texture())
-		ui.rendering_menu.compare.disabled = true
+		ui.rendering_menu.toggle_compare(false)
+		ui.rendering_menu.reset_compare_button()
 
 
 func exit() -> void:

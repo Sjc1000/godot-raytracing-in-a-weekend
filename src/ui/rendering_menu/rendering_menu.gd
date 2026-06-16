@@ -18,13 +18,13 @@ signal exit()
 @export var render_output: RenderOutputAnchor
 @export var render_settings_ui: RenderSettingsContainer
 @export var camera_settings_ui: CameraSettingsContainer
+@export var compare: Button
 
 @onready var stop_tracing_ui: Button = %StopTracing
 @onready var toggle_pause_ui: Button = %TogglePause
 @onready var start_tracing_ui: Button = %StartTracing
 @onready var rendered_frames: Label = %RenderedFrames
 @onready var fps: Label = %Fps
-@onready var compare: Button = %Compare
 
 
 var world_status: WorldStatusResource:
@@ -47,6 +47,15 @@ func update_status() -> void:
 
 func reset_render_output() -> void:
 	render_output.texture = CanvasTexture.new()
+
+
+func toggle_compare(toggled_on: bool) -> void:
+	render_output.toggle_view_compare(toggled_on)
+
+
+func reset_compare_button() -> void:
+	compare.disabled = true
+	compare.button_pressed = false
 
 
 func _on_back_pressed() -> void:
@@ -86,4 +95,4 @@ func _on_counters_changed() -> void:
 
 
 func _on_compare_toggled(toggled_on: bool) -> void:
-	render_output.toggle_view_compare(toggled_on)
+	toggle_compare(toggled_on)
