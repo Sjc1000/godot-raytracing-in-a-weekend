@@ -1,6 +1,7 @@
 const int MAX_OBJECT_COUNT = 100;
 const int MAX_DATA_COUNT = 20000;
-const int MAX_TEXTURE_COUNT = 64;
+const int MAX_MATERIAL_COUNT = 100;
+const int MAX_TEXTURE_COUNT = 32;
 
 
 // Kinds
@@ -25,11 +26,11 @@ uniform float data[MAX_DATA_COUNT];
 uniform float aabbs[MAX_OBJECT_COUNT * 6];
 
 
-uniform vec3 colours[MAX_TEXTURE_COUNT];
-uniform vec3 emission_colours[MAX_TEXTURE_COUNT];
-uniform float emission_strengths[MAX_TEXTURE_COUNT];
-uniform float percent_specular[MAX_TEXTURE_COUNT];
-uniform float roughness[MAX_TEXTURE_COUNT];
+uniform vec3 colours[MAX_MATERIAL_COUNT];
+uniform vec3 emission_colours[MAX_MATERIAL_COUNT];
+uniform float emission_strengths[MAX_MATERIAL_COUNT];
+uniform float percent_specular[MAX_MATERIAL_COUNT];
+uniform float roughness[MAX_MATERIAL_COUNT];
 uniform sampler2D textures[MAX_TEXTURE_COUNT] : source_color;
 
 
@@ -46,7 +47,7 @@ struct Plane {
 
 struct Ring {
 	float inner;
-	float outter;
+	float outer;
 	Plane plane;
 };
 
@@ -68,7 +69,7 @@ Plane unpack_plane(int i) {
 Ring unpack_ring(int i) {
 	Ring ring;
 	ring.inner = data[i];
-	ring.outter = data[i + 1];
+	ring.outer = data[i + 1];
 	ring.plane = unpack_plane(i + 2);
 	return ring;
 }
