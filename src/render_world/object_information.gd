@@ -79,7 +79,7 @@ func set_ring_data(world: WorldData, instance: MeshInstance3D, data: RaytraceRin
 	var mat := get_material(instance.material_override, data.surface_get_material(0))
 	
 	world.pack_float(data.inner)
-	world.pack_float(data.outter)
+	world.pack_float(data.outer)
 	set_oriented_plane_data(world, instance, data.size, data.orientation)
 	set_object_data(world, kind, object_index, 1, mat)
 

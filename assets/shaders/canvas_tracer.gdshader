@@ -160,7 +160,7 @@ bool ring_is_interior(Ring ring, float a, float b) {
 	float x = (a - 0.5) * 2.0;
 	float y = (b - 0.5) * 2.0;
 	float s = sqrt(x*x + y*y);
-	return s < ring.outter && s > ring.inner;
+	return s < ring.outer && s > ring.inner;
 }
 
 bool tri_is_interior(float a, float b) {
