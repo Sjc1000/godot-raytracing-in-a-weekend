@@ -54,7 +54,7 @@ func pack_float(v: float) -> void:
 	data_size += 1
 
 
-func push_object(kind: ObjectKind, index: int, data_count: int, material_index: int, albedo_texture_index: int):
+func pack_object(kind: ObjectKind, index: int, data_count: int, material_index: int, albedo_texture_index: int):
 	objects.push_back(kind)
 	objects.push_back(index)
 	objects.push_back(data_count)
@@ -62,7 +62,7 @@ func push_object(kind: ObjectKind, index: int, data_count: int, material_index: 
 	objects.push_back(albedo_texture_index)
 
 
-func push_aabb(x_min: float, x_max: float, y_min: float, y_max: float, z_min: float, z_max: float) -> void:
+func pack_aabb(x_min: float, x_max: float, y_min: float, y_max: float, z_min: float, z_max: float) -> void:
 	aabbs.push_back(x_min)
 	aabbs.push_back(x_max)
 	aabbs.push_back(y_min)

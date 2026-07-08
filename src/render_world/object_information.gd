@@ -142,8 +142,8 @@ func set_bounding_box_data(world: WorldData, instance: VisualInstance3D, childre
 	
 	var kind: WorldData.ObjectKind = WorldData.ObjectKind.BoundingBox
 	var object_index: int = world.aabbs.size()
-	world.push_aabb(x_min, x_max, y_min, y_max, z_min, z_max)
-	world.push_object(kind, object_index, 1, children_size, -1)
+	world.pack_aabb(x_min, x_max, y_min, y_max, z_min, z_max)
+	world.pack_object(kind, object_index, 1, children_size, -1)
 
 
 func set_box_data(world: WorldData, instance: MeshInstance3D, data: BoxMesh) -> void:
@@ -305,7 +305,7 @@ func set_object_data(world_data: WorldData, kind: WorldData.ObjectKind, object_i
 		
 		world_data.visited_materials.set(material, material_index)
 	
-	world_data.push_object(kind, object_index, data_count, material_index, albedo_texture)
+	world_data.pack_object(kind, object_index, data_count, material_index, albedo_texture)
 
 
 
