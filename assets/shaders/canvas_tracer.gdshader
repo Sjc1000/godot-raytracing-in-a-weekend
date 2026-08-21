@@ -506,6 +506,7 @@ void fragment() {
 	
 	switch (filter) {
 		case FILTER_NONE:
+			colour = clamp(colour, 0.0, 1.0);
 			break;
 		case FILTER_ACES:
 			colour = ACESFilm(colour);
