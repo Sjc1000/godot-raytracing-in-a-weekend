@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://cfimc0qffy1a3"]
 
 [ext_resource type="PackedScene" uid="uid://dbbqn3rv6ix4c" path="res://src/game_world/controllers/flycam/player_flycam.tscn" id="1_4aj6w"]
+[ext_resource type="PackedScene" uid="uid://cvkf4wc7mnqtd" path="res://assets/meshes/props.glb" id="2_v40oh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tw38q"]
 albedo_color = Color(0.06666667, 1, 0.07450981, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_584bw"]
-size = Vector2(10, 8)
+size = Vector2(40, 30)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxicx"]
 albedo_color = Color(0.9490196, 0.039215688, 0.05490196, 1)
@@ -24,13 +25,14 @@ orientation = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ql4sk"]
 emission_enabled = true
-emission = Color(1, 1, 1, 1)
+emission = Color(1, 0.79607844, 0.6784314, 1)
+emission_energy_multiplier = 3.53
 
 [sub_resource type="QuadMesh" id="QuadMesh_584bw"]
 size = Vector2(10, 2)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4ae0v"]
-energy_multiplier = 0.1
+energy_multiplier = 0.0
 
 [sub_resource type="Sky" id="Sky_jkpqq"]
 sky_material = SubResource("ProceduralSkyMaterial_4ae0v")
@@ -45,7 +47,6 @@ transform = Transform3D(0.99999446, -0.003329457, 1.6963656e-06, 0.003329457, 0.
 [node name="ObjectAnchor" type="Node3D" parent="." unique_id=68011365]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectAnchor" unique_id=1346415407]
-transform = Transform3D(1, 0, 0, 0, 0.89505506, -0.4459557, 0, 0.4459557, 0.89505506, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_tw38q")
 mesh = SubResource("PlaneMesh_584bw")
 
@@ -60,7 +61,7 @@ material_override = SubResource("StandardMaterial3D_hgi55")
 mesh = SubResource("PlaneMesh_v40oh")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="ObjectAnchor" unique_id=2025603974]
-transform = Transform3D(1, -1.5233803e-10, 1.1368684e-13, 9.267287e-11, 1.0000001, 0, -1.1368684e-13, -1.1641532e-10, 1.0000001, 0.011438217, 8.334442, -6.9672604)
+transform = Transform3D(-0.9989456, 0.0041866517, -0.045727704, 0.045151755, 0.2708335, -0.96156776, 0.008358839, -0.96261793, -0.2707369, 0.45737538, 12.16091, 3.5832746)
 material_override = SubResource("StandardMaterial3D_ql4sk")
 mesh = SubResource("QuadMesh_584bw")
 
@@ -69,3 +70,6 @@ environment = SubResource("Environment_arl5o")
 
 [node name="PlayerFlycam" parent="." unique_id=94538943 instance=ExtResource("1_4aj6w")]
 transform = Transform3D(0.9671782, 0.0003673039, 0.2541043, -0.00014873425, 1.0000043, -0.0008793634, -0.25410444, 0.00081270805, 0.96717787, 5.0218034, 3.3195314, 13.086452)
+
+[node name="props" parent="." unique_id=209151313 instance=ExtResource("2_v40oh")]
+transform = Transform3D(0.9731558, 0.0033294593, -0.23012508, -0.0030064252, 0.999995, 0.0017543476, 0.23012927, -0.0010153999, 0.97315973, 1.7819948, -1.2813385, 2.6292055)
