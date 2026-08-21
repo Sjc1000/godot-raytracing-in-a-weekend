@@ -45,7 +45,7 @@ func unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		
 		elif event.is_action_pressed("ui_cancel"):
-			if ui.fullscreen_output.visible:
+			if ui.rendering_menu.render_output.is_fullscreen():
 				toggle_fullscreen()
 				get_viewport().set_input_as_handled()
 		

@@ -46,3 +46,7 @@ func toggle_fullscreen() -> void:
 	
 	await get_tree().process_frame
 	view_compare.update_separator_position()
+
+
+func is_fullscreen() -> bool:
+	return top_level
