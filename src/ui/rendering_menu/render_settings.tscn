@@ -43,5 +43,25 @@ unique_name_in_owner = true
 layout_mode = 2
 rounded = true
 
+[node name="Filters" type="HBoxContainer" parent="FoldableContainer/RenderSettings" unique_id=1145081698]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FoldableContainer/RenderSettings/Filters" unique_id=1838838188]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Filters"
+
+[node name="FilterOptions" type="OptionButton" parent="FoldableContainer/RenderSettings/Filters" unique_id=1097236712]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+allow_reselect = true
+item_count = 2
+popup/item_0/text = "None"
+popup/item_0/id = 1
+popup/item_1/text = "ACES Film"
+popup/item_1/id = 0
+
 [connection signal="value_changed" from="FoldableContainer/RenderSettings/MaxBounces/MaxBouncesEdit" to="." method="_on_max_bounces_edit_value_changed"]
 [connection signal="value_changed" from="FoldableContainer/RenderSettings/RaysPerPixel/RaysPerPixelEdit" to="." method="_on_rays_per_pixel_edit_value_changed"]
+[connection signal="item_selected" from="FoldableContainer/RenderSettings/Filters/FilterOptions" to="." method="_on_filter_options_item_selected"]

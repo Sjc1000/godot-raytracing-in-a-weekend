@@ -7,12 +7,17 @@ shader_type canvas_item;
 #include "colours.gdshaderinc"
 
 
+const int FILTER_NONE = 0;
+const int FILTER_ACES = 1;
+
+
 const float RAY_POS_NORMAL_NUDGE = 0.01;
 //const float ENVIRONMENT_STRENGTH = 0.33;
 
 
 uniform int max_bounces = 2;
 uniform int num_rays_per_pixel = 1;
+uniform int filter = 0;
 
 
 uniform vec3 camera_position = vec3(0.0, 0.0, 4.0);
@@ -498,7 +503,14 @@ void fragment() {
 	vec3 colour = sample(cam, uv, pixradius, rand);
 	colour *= camera_exposure;
 	colour = pow(colour, vec3(1.0 / camera_gamma));
-	colour = ACESFilm(colour);
+	
+	switch (filter) {
+		case FILTER_NONE:
+			break;
+		case FILTER_ACES:
+			colour = ACESFilm(colour);
+			break;
+	}
 	
 	vec3 old = srgb_to_linear(texture(SCREEN_TEXTURE, SCREEN_UV).rgb);
 	vec3 mixed = linear_to_srgb(mix(old, colour, 1.0 / max(1.0, frame)));

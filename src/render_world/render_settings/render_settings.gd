@@ -9,4 +9,4 @@ class_name RenderSettingsUniforms
 func update_settings(settings: RenderSettings) -> void:
 	shader.set_shader_parameter("max_bounces", settings.max_bounces)
 	shader.set_shader_parameter("num_rays_per_pixel", settings.num_rays_per_pixel)
-	
+	shader.set_shader_parameter("filter", settings.filter)
